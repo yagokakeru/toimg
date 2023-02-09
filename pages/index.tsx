@@ -3,7 +3,8 @@
 import Head from 'next/head'
 import Image from 'next/image'
 import { Inter } from '@next/font/google'
-import styles from '@/styles/Home.module.css'
+import styles from '@/styles/Home.module.scss'
+import topStyles from '../styles/top.module.scss'
 import Header from 'components/header/header'
 import Footer from 'components/footer/footer'
 
@@ -21,7 +22,7 @@ export default function Home() {
 
 			<Header />
 
-			<h1>TOPページ</h1>
+			<h1 className={topStyles.title}>TOPページ</h1>
 
 			<h2 id="feature" style={{marginTop: '500px', height: '300vh'}}>特徴</h2>
 			<h2 id="plan" style={{marginTop: '500px', height: '300vh'}}>プラン</h2>

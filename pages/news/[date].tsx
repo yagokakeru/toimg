@@ -8,10 +8,3 @@ export default function NewsSingle() {
         </>
     )
 }
-
-// export async function getServerSideProps(context: any) {
-//     const { query } = context;
-//     return {
-//         props: { query }
-//     }
-// }
