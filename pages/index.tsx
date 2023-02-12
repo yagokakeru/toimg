@@ -7,6 +7,7 @@ import styles from '@/styles/Home.module.scss'
 import topStyles from '../styles/top.module.scss'
 import Header from 'components/header/header'
 import Footer from 'components/footer/footer'
+import Product from 'components/product/product'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -29,6 +30,7 @@ export default function Home() {
 			<h2 id="contact" style={{marginTop: '500px', height: '300vh'}}>お問い合わせ</h2>
 
 			<Footer />
+			<Product />
 
 			{/* <main className={styles.main}>
 				<div className={styles.description}>
