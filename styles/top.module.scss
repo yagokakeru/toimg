@@ -1,3 +1,140 @@
 .title{
     font-size: 40px;
 }
+
+.section_mv{
+    height: 100%;
+    min-height: 650px;
+}
+
+.mv_container{
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    width: 96%;
+    height: 100%;
+    position: relative;
+}
+
+.mv_info_news_inner{
+    background-color: var(--GRAY3);
+    border-radius: 1000px;
+    display: flex;
+    align-items: center;
+    padding: .7% 0 .7% 1.9%;
+    width: 44%;
+}
+
+.mv_info_news_icon{
+    display: block;
+    width: 4%;
+    height: auto;
+}
+
+.mv_info_news_box{
+    border-top-right-radius: 1000px;
+    border-bottom-right-radius: 1000px;
+    overflow: hidden;
+    width: 96%;
+    height: 100%;
+    position: relative;
+
+    &::before, &::after{
+        content: "";
+        display: block;
+        width: 9%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        z-index: 1;
+    }
+    &::before{
+        background: linear-gradient(to right, var(--GRAY3) 20%, transparent);
+        left: 0;
+    }
+    &::after{
+        background: linear-gradient(to left, var(--GRAY3) 20%, transparent);
+        border-top-right-radius: 1000px;
+        border-bottom-right-radius: 1000px;
+        right: 0;
+    }
+}
+
+.mv_info_news_list{
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.mv_info_news_line{
+    display: flex;
+    align-items: center;
+
+    &:nth-child(n+2){
+        margin-left: 11%;
+    }
+}
+
+.mv_info_news_img{
+    display: block;
+    border-radius: .2vw;
+    width: 15%;
+    height: auto;
+}
+
+.mv_info_news_title{
+    color: var(--GRAY1);
+    font-size: var(--Text-Normal);
+    font-weight: 500;
+    margin-left: 2.3%;
+    white-space: nowrap;
+}
+
+.mv_info_title{
+    color: var(--BLACK);
+    font-size: var(--Heading-H1);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: 2.7%;
+}
+
+.mv_info_text{
+    color: var(--GRAY1);
+    font-size: var(--Text-Medium);
+    font-weight: 500;
+    line-height: 2;
+    margin-top: 1.3%;
+}
+
+.mv_info_btn_inner{
+    display: flex;
+    align-items: center;
+    margin-top: 2%;
+}
+
+.mv_info_btn{
+    border-radius: 1000px;
+    font-size: var(--Text-Normal);
+    font-weight: 700;
+    padding: 1.3%;
+
+    &:nth-child(1){
+        background-color: var(--LINK);
+        color: var(--WHITE);
+    }
+    &:nth-child(2){
+        border: 1px solid var(--LINK);
+        color: var(--LINK);
+        margin-left: 2%;
+    }
+}
+
+.mv_img{
+    display: block;
+    width: 60%;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+}
