@@ -4,6 +4,7 @@
     position: fixed;
     top: 0;
     left: 0;
+    z-index: 100;
 }
 
 .wrap{
@@ -30,7 +31,7 @@
     color: var(--BLACK);
     font-size: var(--Text-Normal);
     font-weight: 700;
-    margin-left: 32px;
+    margin-left: 2.6%;
 }
 
 .btn_inner{

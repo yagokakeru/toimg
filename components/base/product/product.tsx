@@ -9,7 +9,7 @@ export default function Product() {
             <div className={product.container}>
                 <h3 className={product.title}>Tools</h3>
                 <div className={product.nav_inner}>
-                    <Link className={product.nav} href={{ pathname: '/' }}>
+                    <Link className={product.nav} href={{ pathname: '/to_compression' }}>
                         <Image className={product.nav_logo} src="/comp_logo.svg" alt="画像を圧縮" width={1} height={1} priority />
                         <p className={product.nav_text}>画像を圧縮</p>
                     </Link>

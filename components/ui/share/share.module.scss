@@ -1,0 +1,25 @@
+.container{
+    display: flex;
+    flex-direction: column;
+    width: 1.5%;
+    position: fixed;
+    top: 15%;
+    right: 5%;
+}
+
+.text{
+    color: var(--GRAY1);
+    font-size: var(--Text-Normal);
+    writing-mode: vertical-rl;
+}
+
+.link{
+    display: block;
+}
+
+.img{
+    display: block;
+    margin-top: 40%;
+    width: 100%;
+    height: auto;
+}

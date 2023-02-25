@@ -1,7 +1,20 @@
+import Header from '@/components/base/header/header'
+import Footer from '@/components/base/footer/footer'
+import Product from '@/components/base/product/product'
+import Share from '@/components/ui/share/share'
+import Index from '@/components/page/to_compression/index'
+
 export default function ToCompression() {
     return (
         <>
-            <h1>画像を圧縮</h1>
+            <Header />
+
+            <Index />
+
+            <Footer />
+
+            <Share />
+            <Product />
         </>
     )
 }

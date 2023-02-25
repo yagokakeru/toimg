@@ -5,11 +5,15 @@
   --GRAY1: #665E5C;
   --GRAY3: #E6E6E6;
   --GRAY4: #F7F7F7;
+  --COMP-MAIN: #1A4CA7;
+  --COMP-DARK: #050F21;
+  --COMP-LIGTH: #E6EAF2;
 
   --WHITE-RGB: 255, 255, 255;
   --BLACK-RGB: 34, 36, 38;
 
   --Heading-H1: 5.6rem;
+  --Heading-H4: 3.2rem;
   --Text-Normal: 1.6rem;
   --Text-Medium: 1.8rem;
   --Text-Small: 1.4rem;
@@ -112,7 +116,9 @@ main,
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
+  color: var(--BLACK);
+  font-weight: 500;
+  // color: rgb(var(--foreground-rgb));
   /* background: linear-gradient(
       to bottom,
       transparent,
