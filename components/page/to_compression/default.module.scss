@@ -1,0 +1,25 @@
+.drag_text{
+    font-size: var(--Text-Normal);
+    margin-top: 7%;
+    text-align: center;
+}
+
+.drag_sub_text{
+    font-size: var(--Text-Small);
+    margin-top: 1.8%;
+    text-align: center;
+}
+
+.btn{
+    background-color: var(--COMP-MAIN);
+    border-radius: 1000px;
+    cursor: pointer;
+    color: var(--WHITE);
+    font-size: var(--Text-Normal);
+    font-weight: 700;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 1.8%;
+    padding: 1.2%;
+    width: fit-content;
+}
