@@ -41,7 +41,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -67,7 +67,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -93,7 +93,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -119,7 +119,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -145,7 +145,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -171,7 +171,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -197,7 +197,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -223,7 +223,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -249,7 +249,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -275,7 +275,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -301,7 +301,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -327,7 +327,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -353,7 +353,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -379,7 +379,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -405,7 +405,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -431,7 +431,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -457,7 +457,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -483,7 +483,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -509,7 +509,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -535,7 +535,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -561,7 +561,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -587,7 +587,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -613,7 +613,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -639,7 +639,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -665,7 +665,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>
@@ -691,7 +691,7 @@ export default function Select() {
                             <p className={Styles.file_info_data_text}>変換前</p>
                             <p className={Styles.file_info_data_size}>80KB</p>
                         </div>
-                        <Image className={Styles.file_info_data_arrow} src="right_arrow_icon.svg" alt="☛" width={5} height={4} priority />
+                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.file_info_data}>
                             <p className={Styles.file_info_data_text}>変換後</p>
                             <p className={Styles.file_info_data_size}>5KB</p>

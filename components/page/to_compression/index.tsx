@@ -2,6 +2,7 @@ import Image from 'next/image'
 
 import Default from './default'
 import Select from './select'
+import Setting from './setting'
 
 import Styles from './index.module.scss'
 
@@ -18,6 +19,8 @@ export default function Index() {
                 <Select />
 
                 <p className={Styles.conversion_text}>これまでに<span>1234567</span>ファイル変換しました。</p>
+
+                <Setting />
             </section>
         </>
     )
