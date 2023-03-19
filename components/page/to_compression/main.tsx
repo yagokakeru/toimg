@@ -1,15 +1,25 @@
+// Hook
 import { useEffect, useState } from 'react'
 
+// Component
 import Image from 'next/image'
 
-import { byteUnitChange } from '@/functions/img_comp/fileSize'
-import { fileTypeJudgment } from '@/functions/img_comp/fileType'
-import { compressionRatio } from '@/functions/img_comp/compressionRatio'
+// Function
+import { dragover, dragleave, fileSelect } from '@/functions/img_comp/dnd'
+import { changeFile } from '@/functions/img_comp/changeFile'
+import { fileDelete, fileAllDelete } from '@/functions/img_comp/fileDelete'
 
+// Style
 import Styles from './main.module.scss'
 
+
 export default function Main() {
+    /**
+     * Type
+     */
     interface fileInfoList {
+        id: number;
+
         originalFileUrl: string,
         originalFileName: string,
         originFileType: string,
@@ -21,153 +31,34 @@ export default function Main() {
 
         compressionRatio: string
     }
+
+    /**
+     * Setting
+     */
     const [ isDragging, setIsDragging ] = useState(false);
     const [ selectFiles, setSelectFiles ] = useState<FileList>();
     const [ fileInfoList, setFileInfoList ] = useState<fileInfoList[]>([]);
 
-
-    function dragover(event: React.DragEvent<HTMLDivElement>): void {
-        event.preventDefault();
-        setIsDragging(true);
-    }
-    function dragleave(event: React.DragEvent<HTMLDivElement>): void {
-        event.preventDefault();
-        setIsDragging(false);
-    }
-    function fileSelect(event: React.DragEvent<HTMLDivElement> & React.ChangeEvent<HTMLInputElement>): boolean | void {
-        event.preventDefault();
-        switch(event.type) {
-            case 'drop':
-                setSelectFiles(event.dataTransfer.files);
-                setIsDragging(false);
-                break;
-            case 'change':
-                setSelectFiles(event.target.files!);
-                break;
-            default:
-                console.log('ファイルアップロードミス');
-                console.log(event.type);
-                return false;
-        }
-    }
-
+    /**
+     * UseEffect
+     */
     useEffect(() => {
         if (selectFiles !== undefined) {
-            aaa(selectFiles);
+            changeFile(selectFiles, fileInfoList, setFileInfoList);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectFiles]);
 
-    function aaa(selectFiles: any): any{
-        let abc: any = [];
-        for (const selectFile of selectFiles) {
-            const regExtension = /(.*)(?:\.([^.]+$))/; // ファイル名と拡張子を分離するための正規表現
-            const fileFullName = selectFile.name; // 拡張子付のファイル名
-            const fileNameMatch = fileFullName.match(regExtension) //  拡張子抜きのファイル名を抽出
-            let fileName: string;
-            if (fileNameMatch) {
-                fileName = fileNameMatch[1] // 拡張子抜きのファイル名
-            } else {
-                window.alert('ファイル名の取得に失敗しました🙏')
-            }
-            const blobUrl = window.URL.createObjectURL(selectFile) // Blob URLを取得
-
-            // const image = new Image(); // img要素を生成
-            const image = document.createElement('img'); // img要素を生成
-            image.src = blobUrl // 画像のURLを指定
-
-            image.onload = () => {
-                // canvas要素の生成
-                const newCanvas = document.createElement('canvas');
-                newCanvas.width = image.naturalWidth;
-                newCanvas.height = image.naturalHeight;
-                const ctx2D = newCanvas.getContext('2d');
-                if (ctx2D) {
-                    ctx2D.drawImage(image, 0, 0);
-                } else {
-                    window.alert('二次元描画コンテキストを生成できませんでした🙏');
-                }
-
-                //Webp画像の操作
-                function blobCallback(fileName: string): any {
-                    // 返り値の型がわからないためanyに設定している
-                    return function (blob: Blob) {
-                        const originFileSize = byteUnitChange(selectFile.size);
-                        const originFileType = fileTypeJudgment(selectFile.type);
-                        const newFileSize = byteUnitChange(blob.size);
-                        const fileSizeRate = compressionRatio(selectFile.size, blob.size);
-                        const newFileUrl = window.URL.createObjectURL(blob);
-                        const newFileName = fileName + '.webp';
-    
-                        // setFileInfoList([
-                        //     {
-                        //         originalFileUrl: blobUrl,
-                        //         originalFileName: fileName,
-                        //         originFileType: originFileType,
-                        //         originFileSize: originFileSize,
-
-                        //         newFileUrl: newFileUrl,
-                        //         newFileSize: newFileSize,
-                        //         newFileName: newFileName,
-
-                        //         compressionRatio: fileSizeRate
-                        //     },
-                        //     ...fileInfoList
-                        // ]);
-                        // upFileCount()
-
-                        abc.unshift(
-                            {
-                                originalFileUrl: blobUrl,
-                                originalFileName: fileName,
-                                originFileType: originFileType,
-                                originFileSize: originFileSize,
-
-                                newFileUrl: newFileUrl,
-                                newFileSize: newFileSize,
-                                newFileName: newFileName,
-
-                                compressionRatio: fileSizeRate
-                            }
-                        )
-                    }
-                }
-    
-                newCanvas.toBlob(blobCallback(fileName), 'image/webp', 0.75)
-
-            }
-        }
-        console.log(...abc);
-        setTimeout(() => {
-            setFileInfoList([
-                ...abc,
-                ...fileInfoList
-            ]);
-        }, 1000);
-        // console.log(abc);
-        // console.log(fileInfoList);
-        // setFileInfoList([
-        //     {
-        //         compressionRatio: "-56",
-        //         newFileName: "bird-g937aa0875_1920.webp",
-        //         newFileSize: "152 KB",
-        //         newFileUrl: "blob:http://localhost:3000/e060e310-ca1f-4b95-b3db-ac27cf01c202",
-        //         originFileSize: "344 KB",
-        //         originFileType: "JPEG",
-        //         originalFileName: "bird-g937aa0875_1920",
-        //         originalFileUrl: "blob:http://localhost:3000/3ba278d5-6b91-43b3-98"
-        //     },
-        //     ...fileInfoList
-        // ]);
-    }
-
-
+    /**
+     * Render
+     */
     return (
         <>
             <section
                 className={Styles.section}
-                onDragOver={dragover}
-                onDragLeave={dragleave}
-                onDrop={fileSelect}
+                onDragOver={dragover(setIsDragging)}
+                onDragLeave={dragleave(setIsDragging)}
+                onDrop={fileSelect(setSelectFiles, setIsDragging)}
             >
                 <div className={Styles.title_wrap}>
                     <Image className={Styles.title_img} src="/comp_logo.svg" alt="画像を圧縮" width={1} height={1} priority />
@@ -181,7 +72,7 @@ export default function Main() {
                         <p className={Styles.drag_sub_text}>もしくは</p>
                         <label className={Styles.btn}>
                             画像を選択
-                            <input className={Styles.input} name="myFile[]" type="file" accept=".png, .jpg, .jpeg, .gif, .svg" multiple onChange={fileSelect}></input>
+                            <input className={Styles.input} name="myFile[]" type="file" accept=".png, .jpg, .jpeg, .gif, .svg" multiple onChange={fileSelect(setSelectFiles, setIsDragging)} />
                         </label>
                     </div>
                 }
@@ -191,13 +82,13 @@ export default function Main() {
                         <div className={Styles.btn_wrap}>
                             <div className={Styles.btn}>
                                 <Image className={Styles.btn_img} src="/delete_icon.svg" alt="すべて削除" width={1} height={1} priority />
-                                <p className={Styles.btn_text}>すべて削除</p>
+                                <p className={Styles.btn_text} onClick={() => fileAllDelete(setFileInfoList)}>すべて削除</p>
                             </div>
-                            <label className={Styles.btn} >
+                            <label className={Styles.btn}>
                                 <Image className={Styles.btn_img} src="/plus_icon.svg" alt="画像を追加" width={1} height={1} priority />
                                 <p className={Styles.btn_text}>画像を追加</p>
-                                <p className={Styles.btn_number}>12</p>
-                                <input className={Styles.input} name="File[]" type="file" accept=".png, .jpg, .jpeg, .gif" multiple={true} />
+                                <p className={Styles.btn_number}>{fileInfoList.length}</p>
+                                <input className={Styles.input} name="File[]" type="file" accept=".png, .jpg, .jpeg, .gif, .svg" multiple onChange={fileSelect(setSelectFiles, setIsDragging)} />
                             </label>
                             <button className={Styles.btn} >
                                 <Image className={Styles.btn_img} src="/download_white_icon.svg" alt="一括ダウンロード" width={1} height={1} priority />
@@ -206,8 +97,8 @@ export default function Main() {
                         </div>
 
                         <div className={Styles.file_wrap}>
-                            {fileInfoList.map(fileInfo => (
-                                <div className={Styles.file_inner} key={fileInfo.originalFileName}>
+                            {fileInfoList.map((fileInfo, index) => (
+                                <div className={Styles.file_inner} key={index}>
                                     <div className={Styles.file_btn_box}>
                                         <div className={Styles.file_btn}>
                                             <Image className={Styles.file_btn_img} src="/setting_icon.svg" alt="詳細設定" width={1} height={1} priority />
@@ -215,7 +106,7 @@ export default function Main() {
                                         <a className={Styles.file_btn} href={fileInfo.newFileUrl} download={fileInfo.newFileName}>
                                             <Image className={Styles.file_btn_img} src="/download_gray_icon.svg" alt="個別ダウンロード" width={1} height={1} priority />
                                         </a>
-                                        <div className={Styles.file_btn}>
+                                        <div className={Styles.file_btn} onClick={() => fileDelete(fileInfo.id, fileInfoList, setFileInfoList)}>
                                             <Image className={Styles.file_btn_img} src="/delete_icon.svg" alt="削除" width={1} height={1} priority />
                                         </div>
                                     </div>
