@@ -15,24 +15,6 @@ import Styles from './main.module.scss'
 
 export default function Main() {
     /**
-     * Type
-     */
-    interface fileInfoList {
-        id: number;
-
-        originalFileUrl: string,
-        originalFileName: string,
-        originFileType: string,
-        originFileSize: string,
-
-        newFileUrl: string,
-        newFileSize: string,
-        newFileName: string,
-
-        compressionRatio: string
-    }
-
-    /**
      * Setting
      */
     const [ isDragging, setIsDragging ] = useState(false);

@@ -8,24 +8,6 @@ import { compressionRatio } from '@/functions/img_comp/compressionRatio'
 import { extensionRemove } from '@/functions/img_comp/extensionRemove'
 
 /**
- * Type
- */
-interface fileInfoList {
-    id: number;
-
-    originalFileUrl: string,
-    originalFileName: string,
-    originFileType: string,
-    originFileSize: string,
-
-    newFileUrl: string,
-    newFileSize: string,
-    newFileName: string,
-
-    compressionRatio: string
-}
-
-/**
  * ファイル変換関数
  * stateにファイル情報を追加する
  */
