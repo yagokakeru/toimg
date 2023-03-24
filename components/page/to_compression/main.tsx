@@ -1,6 +1,10 @@
 // Hook
 import { useEffect, useState } from 'react'
 
+// Recoil
+import { useRecoilState, useSetRecoilState } from 'recoil';
+import { DraggingStart, SelectFiles, FileInfoList } from '@/recoil/globalState';
+
 // Component
 import Image from 'next/image'
 
@@ -17,17 +21,19 @@ export default function Main() {
     /**
      * Setting
      */
-    const [ isDragging, setIsDragging ] = useState(false);
-    const [ selectFiles, setSelectFiles ] = useState<FileList>();
-    const [ fileInfoList, setFileInfoList ] = useState<fileInfoList[]>([]);
+    // const [ isDragging, setIsDragging ] = useState(false);
+    // const [ selectFiles, setSelectFiles ] = useState<File[]>();
+    // const [ fileInfoList, setFileInfoList ] = useState<fileInfoList[]>([]);
+
+    const [ draggingStart ] = useRecoilState(DraggingStart);
+    const [ selectFiles ] = useRecoilState(SelectFiles);
+    const [ fileInfoList, setFileInfoList ] = useRecoilState(FileInfoList);
 
     /**
      * UseEffect
      */
     useEffect(() => {
-        if (selectFiles !== undefined) {
-            changeFile(selectFiles, fileInfoList, setFileInfoList);
-        }
+        changeFile(selectFiles, fileInfoList, setFileInfoList);
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectFiles]);
 
@@ -38,9 +44,9 @@ export default function Main() {
         <>
             <section
                 className={Styles.section}
-                onDragOver={dragover(setIsDragging)}
-                onDragLeave={dragleave(setIsDragging)}
-                onDrop={fileSelect(setSelectFiles, setIsDragging)}
+                onDragOver={dragover()}
+                onDragLeave={dragleave()}
+                onDrop={fileSelect()}
             >
                 <div className={Styles.title_wrap}>
                     <Image className={Styles.title_img} src="/comp_logo.svg" alt="画像を圧縮" width={1} height={1} priority />
@@ -54,7 +60,7 @@ export default function Main() {
                         <p className={Styles.drag_sub_text}>もしくは</p>
                         <label className={Styles.btn}>
                             画像を選択
-                            <input className={Styles.input} name="myFile[]" type="file" accept=".png, .jpg, .jpeg, .gif, .svg" multiple onChange={fileSelect(setSelectFiles, setIsDragging)} />
+                            <input className={Styles.input} name="myFile[]" type="file" accept=".png, .jpg, .jpeg, .gif, .svg" multiple onChange={fileSelect()} />
                         </label>
                     </div>
                 }
@@ -70,7 +76,7 @@ export default function Main() {
                                 <Image className={Styles.btn_img} src="/plus_icon.svg" alt="画像を追加" width={1} height={1} priority />
                                 <p className={Styles.btn_text}>画像を追加</p>
                                 <p className={Styles.btn_number}>{fileInfoList.length}</p>
-                                <input className={Styles.input} name="File[]" type="file" accept=".png, .jpg, .jpeg, .gif, .svg" multiple onChange={fileSelect(setSelectFiles, setIsDragging)} />
+                                <input className={Styles.input} name="File[]" type="file" accept=".png, .jpg, .jpeg, .gif, .svg" multiple onChange={fileSelect()} />
                             </label>
                             <button className={Styles.btn} >
                                 <Image className={Styles.btn_img} src="/download_white_icon.svg" alt="一括ダウンロード" width={1} height={1} priority />
@@ -88,7 +94,7 @@ export default function Main() {
                                         <a className={Styles.file_btn} href={fileInfo.newFileUrl} download={fileInfo.newFileName}>
                                             <Image className={Styles.file_btn_img} src="/download_gray_icon.svg" alt="個別ダウンロード" width={1} height={1} priority />
                                         </a>
-                                        <div className={Styles.file_btn} onClick={() => fileDelete(fileInfo.id, fileInfoList, setFileInfoList)}>
+                                        <div className={Styles.file_btn} onClick={() => fileDelete(fileInfo.id, fileInfoList)}>
                                             <Image className={Styles.file_btn_img} src="/delete_icon.svg" alt="削除" width={1} height={1} priority />
                                         </div>
                                     </div>
@@ -175,7 +181,7 @@ export default function Main() {
                 }
 
                 <p className={Styles.conversion_text}>これまでに<span>1234567</span>ファイル変換しました。</p>
-                {isDragging && <div className={Styles.drop_area} >ここにドラッグ＆ドロップ</div>}
+                {draggingStart && <div className={Styles.drop_area} >ここにドラッグ＆ドロップ</div>}
             </section>
         </>
     )

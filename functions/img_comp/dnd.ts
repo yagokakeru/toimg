@@ -1,31 +1,44 @@
-// React
-import { Dispatch, SetStateAction } from "react";
+/* eslint-disable react-hooks/rules-of-hooks */
+// Recoil
+import { useSetRecoilState } from 'recoil';
+import { DraggingStart, SelectFiles } from '@/recoil/globalState';
+
+// Function
+import { fileUpLimit } from '@/functions/img_comp/conversionLimit'
+import { extensionValidation } from '@/functions/img_comp/extensionValidation'
 
 /**
  * ドラッグアンドドロップ処理
  */
-export function dragover(setIsDragging: Dispatch<SetStateAction<boolean>>): any {
+export function dragover(): any {
+    const setDraggingStart = useSetRecoilState(DraggingStart);
     return function(event: React.DragEvent<HTMLDivElement>) {
         event.preventDefault();
-        setIsDragging(true);
+        setDraggingStart(true);
     }
 }
-export function dragleave(setIsDragging: Dispatch<SetStateAction<boolean>>): any {
+export function dragleave(): any {
+    const setDraggingStart = useSetRecoilState(DraggingStart);
     return function(event: React.DragEvent<HTMLDivElement>) {
         event.preventDefault();
-        setIsDragging(false);
+        setDraggingStart(false);
     }
 }
-export function fileSelect(setSelectFiles: Dispatch<SetStateAction<FileList | undefined>>, setIsDragging: Dispatch<SetStateAction<boolean>>): any {
+export function fileSelect(): any {
+    const setDraggingStart = useSetRecoilState(DraggingStart);
+    const setSelectFiles = useSetRecoilState(SelectFiles);
     return function(event: React.DragEvent<HTMLDivElement> & React.ChangeEvent<HTMLInputElement>) {
         event.preventDefault();
+        let selectFiles: File[] = [];
         switch(event.type) {
             case 'drop':
-                setSelectFiles(event.dataTransfer.files);
-                setIsDragging(false);
+                selectFiles = extensionValidation(event.dataTransfer.files);
+                setSelectFiles(selectFiles);
+                setDraggingStart(false);
                 break;
             case 'change':
-                setSelectFiles(event.target.files!);
+                selectFiles = extensionValidation(event.target.files!);
+                setSelectFiles(selectFiles);
                 break;
             default:
                 console.log('ファイルアップロードミス');
