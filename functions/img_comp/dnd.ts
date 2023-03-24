@@ -1,11 +1,11 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 // Recoil
-import { useSetRecoilState } from 'recoil';
-import { DraggingStart, SelectFiles } from '@/recoil/globalState';
+import { useRecoilState, useSetRecoilState } from 'recoil';
+import { DraggingStart, SelectFiles, FileInfoList } from '@/recoil/globalState';
 
 // Function
-import { fileUpLimit } from '@/functions/img_comp/conversionLimit'
 import { extensionValidation } from '@/functions/img_comp/extensionValidation'
+import { fileUpLimit } from '@/functions/img_comp/conversionLimit'
 
 /**
  * ドラッグアンドドロップ処理
@@ -27,17 +27,18 @@ export function dragleave(): any {
 export function fileSelect(): any {
     const setDraggingStart = useSetRecoilState(DraggingStart);
     const setSelectFiles = useSetRecoilState(SelectFiles);
+    const [ fileInfoList ] = useRecoilState(FileInfoList);
     return function(event: React.DragEvent<HTMLDivElement> & React.ChangeEvent<HTMLInputElement>) {
         event.preventDefault();
         let selectFiles: File[] = [];
         switch(event.type) {
             case 'drop':
-                selectFiles = extensionValidation(event.dataTransfer.files);
+                selectFiles = extensionValidation(fileUpLimit(event.dataTransfer.files, fileInfoList));
                 setSelectFiles(selectFiles);
                 setDraggingStart(false);
                 break;
             case 'change':
-                selectFiles = extensionValidation(event.target.files!);
+                selectFiles = extensionValidation(fileUpLimit(event.target.files!, fileInfoList));
                 setSelectFiles(selectFiles);
                 break;
             default:

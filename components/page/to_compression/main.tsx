@@ -1,8 +1,8 @@
 // Hook
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 
 // Recoil
-import { useRecoilState, useSetRecoilState } from 'recoil';
+import { useRecoilState } from 'recoil';
 import { DraggingStart, SelectFiles, FileInfoList } from '@/recoil/globalState';
 
 // Component
@@ -21,10 +21,6 @@ export default function Main() {
     /**
      * Setting
      */
-    // const [ isDragging, setIsDragging ] = useState(false);
-    // const [ selectFiles, setSelectFiles ] = useState<File[]>();
-    // const [ fileInfoList, setFileInfoList ] = useState<fileInfoList[]>([]);
-
     const [ draggingStart ] = useRecoilState(DraggingStart);
     const [ selectFiles ] = useRecoilState(SelectFiles);
     const [ fileInfoList, setFileInfoList ] = useRecoilState(FileInfoList);
@@ -94,7 +90,7 @@ export default function Main() {
                                         <a className={Styles.file_btn} href={fileInfo.newFileUrl} download={fileInfo.newFileName}>
                                             <Image className={Styles.file_btn_img} src="/download_gray_icon.svg" alt="個別ダウンロード" width={1} height={1} priority />
                                         </a>
-                                        <div className={Styles.file_btn} onClick={() => fileDelete(fileInfo.id, fileInfoList)}>
+                                        <div className={Styles.file_btn} onClick={() => fileDelete(fileInfo.id, fileInfoList, setFileInfoList)}>
                                             <Image className={Styles.file_btn_img} src="/delete_icon.svg" alt="削除" width={1} height={1} priority />
                                         </div>
                                     </div>
