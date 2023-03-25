@@ -1,5 +1,6 @@
 // Hook
 import { useEffect } from 'react'
+import useModal from '@/hooks/useModal'
 
 // Recoil
 import { useRecoilState } from 'recoil';
@@ -7,11 +8,13 @@ import { DraggingStart, SelectFiles, FileInfoList } from '@/recoil/globalState';
 
 // Component
 import Image from 'next/image'
+import Setting from '@/components/page/to_compression/setting';
 
 // Function
 import { dragover, dragleave, fileSelect } from '@/functions/img_comp/dnd'
 import { changeFile } from '@/functions/img_comp/changeFile'
 import { fileDelete, fileAllDelete } from '@/functions/img_comp/fileDelete'
+import { zipDownload } from '@/functions/img_comp/zipDownload'
 
 // Style
 import Styles from './main.module.scss'
@@ -22,16 +25,29 @@ export default function Main() {
      * Setting
      */
     const [ draggingStart ] = useRecoilState(DraggingStart);
-    const [ selectFiles ] = useRecoilState(SelectFiles);
+    const [ selectFiles, setSelectFiles ] = useRecoilState(SelectFiles);
     const [ fileInfoList, setFileInfoList ] = useRecoilState(FileInfoList);
+    const [ isVisible, setIsVisible ] = useModal('faq');
 
     /**
      * UseEffect
      */
     useEffect(() => {
         changeFile(selectFiles, fileInfoList, setFileInfoList);
+
+        // 再レンダリング時にファイルが追加されないよう処理が終わったら空にしておく
+        if(selectFiles.length !== 0){
+            setSelectFiles([]);
+        }
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectFiles]);
+
+
+
+    function modalOpen() {
+        console.log('open');
+    }
+
 
     /**
      * Render
@@ -64,17 +80,17 @@ export default function Main() {
                 {(fileInfoList.length >= 1) && 
                     <div className={Styles.select_container}>
                         <div className={Styles.btn_wrap}>
-                            <div className={Styles.btn}>
+                            <button className={Styles.btn} onClick={() => fileAllDelete(setFileInfoList)}>
                                 <Image className={Styles.btn_img} src="/delete_icon.svg" alt="すべて削除" width={1} height={1} priority />
-                                <p className={Styles.btn_text} onClick={() => fileAllDelete(setFileInfoList)}>すべて削除</p>
-                            </div>
+                                <p className={Styles.btn_text}>すべて削除</p>
+                            </button>
                             <label className={Styles.btn}>
                                 <Image className={Styles.btn_img} src="/plus_icon.svg" alt="画像を追加" width={1} height={1} priority />
                                 <p className={Styles.btn_text}>画像を追加</p>
                                 <p className={Styles.btn_number}>{fileInfoList.length}</p>
                                 <input className={Styles.input} name="File[]" type="file" accept=".png, .jpg, .jpeg, .gif, .svg" multiple onChange={fileSelect()} />
                             </label>
-                            <button className={Styles.btn} >
+                            <button className={Styles.btn} onClick={() => zipDownload(fileInfoList)}>
                                 <Image className={Styles.btn_img} src="/download_white_icon.svg" alt="一括ダウンロード" width={1} height={1} priority />
                                 <p className={Styles.btn_text}>一括ダウンロード</p>
                             </button>
@@ -84,7 +100,7 @@ export default function Main() {
                             {fileInfoList.map((fileInfo, index) => (
                                 <div className={Styles.file_inner} key={index}>
                                     <div className={Styles.file_btn_box}>
-                                        <div className={Styles.file_btn}>
+                                        <div className={Styles.file_btn} onClick={() => setIsVisible(true)}>
                                             <Image className={Styles.file_btn_img} src="/setting_icon.svg" alt="詳細設定" width={1} height={1} priority />
                                         </div>
                                         <a className={Styles.file_btn} href={fileInfo.newFileUrl} download={fileInfo.newFileName}>
@@ -108,7 +124,7 @@ export default function Main() {
                                         <p className={Styles.file_info_data_ratio}>{fileInfo.compressionRatio}%</p>
                                     </div>
 
-                                    <div className={Styles.setting_modal}>
+                                    {/* <div className={Styles.setting_modal}>
                                         <Image className={Styles.img} src="/sample01.jpg" alt='画像' width={16} height={11} priority />
                                         <div className={Styles.bar}>
                                             <Image className={Styles.icon} src="/comp_bar_icon.svg" alt='<>' width={1} height={1} priority />
@@ -169,12 +185,14 @@ export default function Main() {
                                                 <p className={Styles.ratio}>-95%</p>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div> */}
                                 </div>
                             ))}
                         </div>
                     </div>
                 }
+
+                {isVisible && <Setting />}
 
                 <p className={Styles.conversion_text}>これまでに<span>1234567</span>ファイル変換しました。</p>
                 {draggingStart && <div className={Styles.drop_area} >ここにドラッグ＆ドロップ</div>}

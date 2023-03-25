@@ -1,10 +1,6 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 // React
 import { Dispatch, SetStateAction } from 'react'
 
-// Recoil
-// import { useRecoilState, useSetRecoilState } from 'recoil'
-// import { FileInfoList } from '@/recoil/globalState'
 
 // Function
 import { byteUnitChange } from '@/functions/img_comp/fileSize'
@@ -17,9 +13,6 @@ import { extensionRemove } from '@/functions/img_comp/extensionRemove'
  * stateにファイル情報を追加する
  */
 export function changeFile(selectFiles: File[], fileInfoList: fileInfoList[], setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>): void{
-    // const [ selectFiles ] = useRecoilState(SelectFiles);
-    // const [ fileInfoList, setFileInfoList ] = useRecoilState(FileInfoList);
-
     let selectFileslength = selectFiles.length;
     let count = 1;
     let addFileInfoList: fileInfoList[] = [];
@@ -54,8 +47,6 @@ export function changeFile(selectFiles: File[], fileInfoList: fileInfoList[], se
                     const fileSizeRate = compressionRatio(selectFile.size, blob.size);
                     const newFileUrl = window.URL.createObjectURL(blob);
                     const newFileName = fileName + '.webp';
-
-                    // upFileCount()
 
                     addFileInfoList.unshift(
                         {

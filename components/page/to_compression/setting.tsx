@@ -1,17 +1,19 @@
 import Image from 'next/image'
+import useModal from '@/hooks/useModal'
 
 import Styles from './setting.module.scss'
 
 
 export default function Setting() {
+    const [ , setIsVisible ] = useModal('faq');
     return (
         <>
-            <div className={Styles.container}>
+            <div className={Styles.setting_modal}>
                 <Image className={Styles.img} src="/sample01.jpg" alt='画像' width={16} height={11} priority />
                 <div className={Styles.bar}>
                     <Image className={Styles.icon} src="/comp_bar_icon.svg" alt='<>' width={1} height={1} priority />
                 </div>
-                <div className={Styles.close}>
+                <div className={Styles.close} onClick={() => setIsVisible(false)}>
                     <Image className={Styles.icon} src="/delete_icon.svg" alt='×' width={1} height={1} priority />
                 </div>
                 <p className={Styles.before_text}>変換前</p>
