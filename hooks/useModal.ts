@@ -1,9 +1,9 @@
 import { useRecoilState, SetterOrUpdater } from 'recoil'
-import { ModalVisibilityState, ModalType } from '@/recoil/globalState'
+import { ModalVisibilityState } from '@/recoil/globalState'
 
 type Response = [
-    boolean,
-    SetterOrUpdater<boolean>
+    number,
+    SetterOrUpdater<number>
 ]
 
 const useModal = (modalType: ModalType): Response => {

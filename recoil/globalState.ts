@@ -15,17 +15,7 @@ export const FileInfoList = atom<fileInfoList[]>({
     default: [],
 });
 
-// export const ModalStatus = atom<boolean>({
-//     key: 'ModalStatus',
-//     default: false,
-// })
-
-
-export type ModalType =
-    | 'contact'
-    | 'faq'
-    | 'confirm'
 export const ModalVisibilityState = atomFamily({
     key: 'ModalVisibilityState',
-    default: false,
+    default: 0,
 })

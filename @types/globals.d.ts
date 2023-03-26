@@ -11,5 +11,7 @@ interface fileInfoList {
     newFileSize: string,
     newFileName: string,
 
-    compressionRatio: string
+    compressionRatio: string,
 }
+
+type ModalType = 'to_compression' | 'to_webp' | 'to_avif';

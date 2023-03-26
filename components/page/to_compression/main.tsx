@@ -1,4 +1,4 @@
-// Hook
+// Hooks
 import { useEffect } from 'react'
 import useModal from '@/hooks/useModal'
 
@@ -27,7 +27,7 @@ export default function Main() {
     const [ draggingStart ] = useRecoilState(DraggingStart);
     const [ selectFiles, setSelectFiles ] = useRecoilState(SelectFiles);
     const [ fileInfoList, setFileInfoList ] = useRecoilState(FileInfoList);
-    const [ isVisible, setIsVisible ] = useModal('faq');
+    const [ isVisible, setIsVisible ] = useModal('to_webp');
 
     /**
      * UseEffect
@@ -41,12 +41,6 @@ export default function Main() {
         }
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectFiles]);
-
-
-
-    function modalOpen() {
-        console.log('open');
-    }
 
 
     /**
@@ -100,7 +94,7 @@ export default function Main() {
                             {fileInfoList.map((fileInfo, index) => (
                                 <div className={Styles.file_inner} key={index}>
                                     <div className={Styles.file_btn_box}>
-                                        <div className={Styles.file_btn} onClick={() => setIsVisible(true)}>
+                                        <div className={Styles.file_btn} onClick={() => setIsVisible(fileInfo.id)}>
                                             <Image className={Styles.file_btn_img} src="/setting_icon.svg" alt="詳細設定" width={1} height={1} priority />
                                         </div>
                                         <a className={Styles.file_btn} href={fileInfo.newFileUrl} download={fileInfo.newFileName}>
@@ -192,7 +186,7 @@ export default function Main() {
                     </div>
                 }
 
-                {isVisible && <Setting />}
+                {isVisible && <Setting fileId={isVisible} />}
 
                 <p className={Styles.conversion_text}>これまでに<span>1234567</span>ファイル変換しました。</p>
                 {draggingStart && <div className={Styles.drop_area} >ここにドラッグ＆ドロップ</div>}

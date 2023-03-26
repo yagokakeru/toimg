@@ -1,34 +1,93 @@
-import Image from 'next/image'
+// Hooks
+import { useState } from 'react'
 import useModal from '@/hooks/useModal'
 
+// Recoil
+import { useRecoilState } from 'recoil';
+import { FileInfoList } from '@/recoil/globalState'
+
+// Component
+import Image from 'next/image'
+
+// Style
 import Styles from './setting.module.scss'
 
 
-export default function Setting() {
-    const [ , setIsVisible ] = useModal('faq');
+export default function Setting({fileId}: {fileId: number}) {
+    /**
+     * Setting
+     */
+    const [ fileInfoList ] = useRecoilState(FileInfoList);
+    const [ , setIsVisible ] = useModal('to_webp');
+    const [ scaleText, setScaleText ] = useState<number>(100);
+    const [ isScaleVisible, setIsScaleVisible ] = useState(false);
+
+    const modalContent = fileInfoList.filter((fileInfo) => fileInfo.id == fileId);
+
+    /**
+     * Function
+     */
+    function scaleChange(event:any) {
+        const scaleVal = Number(event.target.value);
+        setScaleText(scaleMinMax(scaleVal));
+    }
+
+    function scaleUp() {
+        setScaleText(scaleMinMax(scaleText + 1));
+    }
+
+    function scaleDown() {
+        setScaleText(scaleMinMax(scaleText - 1));
+    }
+
+    function scaleMinMax(scaleNum: number): number {
+        if ( scaleNum > 10000 ) {
+            return 10000;
+        } else if ( scaleNum < 1 ) {
+            return 1;
+        } else {
+            return scaleNum;
+        }
+    }
+
+    function scaleInputSwich(event:any) {
+        const data = event.target.dataset.scaleVisible;
+
+        if ( data == 'true' ) {
+            setIsScaleVisible(true);
+        } else {
+            setIsScaleVisible(false);
+        }
+    }
+
+
+    /**
+     * Render
+     */
     return (
         <>
-            <div className={Styles.setting_modal}>
-                <Image className={Styles.img} src="/sample01.jpg" alt='画像' width={16} height={11} priority />
+            <div className={Styles.setting_modal} onClick={scaleInputSwich}>
+                <Image className={Styles.img} src={modalContent[0].newFileUrl} alt='画像' width={16} height={11} priority />
+                <Image className={Styles.img} src={modalContent[0].originalFileUrl} alt='画像' width={16} height={11} priority />
                 <div className={Styles.bar}>
                     <Image className={Styles.icon} src="/comp_bar_icon.svg" alt='<>' width={1} height={1} priority />
                 </div>
-                <div className={Styles.close} onClick={() => setIsVisible(false)}>
+                <div className={Styles.close} onClick={() => setIsVisible(0)}>
                     <Image className={Styles.icon} src="/delete_icon.svg" alt='×' width={1} height={1} priority />
                 </div>
                 <p className={Styles.before_text}>変換前</p>
                 <p className={Styles.after_text}>変換後</p>
                 <div className={Styles.menu}>
                     <div className={Styles.box}>
-                        <div className={Styles.btn}>
+                        <div className={Styles.btn} onClick={scaleUp}>
                             <Image className={Styles.icon} src="/plus_icon.svg" alt='+' width={1} height={1} priority />
                             <p className={Styles.title}>拡大</p>
                         </div>
                         <label className={Styles.label}>
-                            <input className={Styles.input} name="scale" type="number" />
-                            <p className={Styles.text}>%</p>
+                            {!isScaleVisible && <p className={Styles.text} data-scale-visible='true'>{scaleText}<span>%</span></p>}
+                            {isScaleVisible && <input className={Styles.input} name="scale" type="number" min={1} max={10000} step={1} onChange={scaleChange} value={scaleText} data-scale-visible='true' />}
                         </label>
-                        <div className={Styles.btn}>
+                        <div className={Styles.btn} onClick={scaleDown}>
                             <Image className={Styles.icon} src="/minus_icon.svg" alt='-' width={1} height={1} priority />
                             <p className={Styles.title}>縮小</p>
                         </div>
@@ -44,10 +103,10 @@ export default function Setting() {
                         </div>
                     </div>
                     <div className={Styles.box}>
-                        <div className={`${Styles.btn} ${Styles.gray}`}>
+                        <a className={`${Styles.btn} ${Styles.gray}`} href={modalContent[0].newFileUrl} download={modalContent[0].newFileName}>
                             <Image className={Styles.icon} src="/download_gray_icon.svg" alt='個別でダウンロード' width={1} height={1} priority />
                             <p className={Styles.title}>個別でダウンロード</p>
-                        </div>
+                        </a>
                     </div>
                 </div>
                 <div className={Styles.status}>
@@ -58,15 +117,15 @@ export default function Setting() {
                     </div>
                     <div className={Styles.result}>
                         <div className={Styles.data}>
-                            <p className={Styles.text}>変換前</p>
-                            <p className={Styles.size}>80KB</p>
+                            <p className={Styles.text}>{modalContent[0].originFileType}</p>
+                            <p className={Styles.size}>{modalContent[0].originFileSize}</p>
                         </div>
                         <Image className={Styles.arrow} src="/right_arrow_white_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.data}>
-                            <p className={Styles.text}>変換後</p>
-                            <p className={Styles.size}>5KB</p>
+                            <p className={Styles.text}>WEBP</p>
+                            <p className={Styles.size}>{modalContent[0].newFileSize}</p>
                         </div>
-                        <p className={Styles.ratio}>-95%</p>
+                        <p className={Styles.ratio}>{modalContent[0].compressionRatio}%</p>
                     </div>
                 </div>
             </div>

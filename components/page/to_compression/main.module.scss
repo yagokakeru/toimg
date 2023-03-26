@@ -115,16 +115,21 @@
         }
     
         .btn_number{
+            aspect-ratio: 1/1;
             background-color: var(--GRAY4);
-            color: var(--GRAY1);
             border-radius: 50%;
+            color: var(--GRAY1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: var(--Text-Small);
-            padding: var(--Margin8);
+            // padding: var(--Margin8);
+            width: 25%;
             position: absolute;
             top: -40%;
             right: -7%;
         }
-    
+
         .input{
             display: none;
         }
