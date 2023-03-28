@@ -1,9 +1,13 @@
+/* eslint-disable @next/next/no-img-element */
+// Dependencies
+import { css } from '@emotion/react'
+
 // Hooks
 import { useState } from 'react'
 import useModal from '@/hooks/useModal'
 
 // Recoil
-import { useRecoilState } from 'recoil';
+import { useRecoilState } from 'recoil'
 import { FileInfoList } from '@/recoil/globalState'
 
 // Component
@@ -13,52 +17,73 @@ import Image from 'next/image'
 import Styles from './setting.module.scss'
 
 
-export default function Setting({fileId}: {fileId: number}) {
+export default function Setting({ fileId }: { fileId: number }) {
     /**
      * Setting
      */
-    const [ fileInfoList ] = useRecoilState(FileInfoList);
-    const [ , setIsVisible ] = useModal('to_webp');
-    const [ scaleText, setScaleText ] = useState<number>(100);
-    const [ isScaleVisible, setIsScaleVisible ] = useState(false);
+    const [fileInfoList, setFileInfoList] = useRecoilState(FileInfoList);
+    const [, setIsVisible] = useModal('to_webp');
+    const [isScaleVisible, setIsScaleVisible] = useState(false);
 
     const modalContent = fileInfoList.filter((fileInfo) => fileInfo.id == fileId);
+    const scaleStyle = modalContent[0].scale / 100;
 
     /**
      * Function
      */
-    function scaleChange(event:any) {
+    function scaleChange(event: any) {
         const scaleVal = Number(event.target.value);
-        setScaleText(scaleMinMax(scaleVal));
+        setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: scaleVal } : obj)));
     }
 
     function scaleUp() {
-        setScaleText(scaleMinMax(scaleText + 1));
+        const scaleVal = scaleMinMax(modalContent[0].scale + 1);
+        setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: scaleVal } : obj)));
     }
 
     function scaleDown() {
-        setScaleText(scaleMinMax(scaleText - 1));
+        const scaleVal = scaleMinMax(modalContent[0].scale - 1);
+        setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: scaleVal } : obj)));
+    }
+
+    let tmr: any, flg = false;
+    function consecutiveScaleDown(event:any) {
+        // const aaa = event.currentTarget;
+        flg = true;
+        tmr = setInterval( () => {
+            if( !flg ){ clearInterval( tmr ) }
+            // scaleUp();
+        }, 500 );
+    }
+
+    function consecutiveScaleUp(event:any) {
+        flg = false;
     }
 
     function scaleMinMax(scaleNum: number): number {
-        if ( scaleNum > 10000 ) {
+        if (scaleNum > 10000) {
             return 10000;
-        } else if ( scaleNum < 1 ) {
+        } else if (scaleNum < 1) {
             return 1;
         } else {
             return scaleNum;
         }
     }
 
-    function scaleInputSwich(event:any) {
+    function scaleInputSwich(event: any) {
         const data = event.target.dataset.scaleVisible;
 
-        if ( data == 'true' ) {
+        if (data == 'true') {
             setIsScaleVisible(true);
         } else {
             setIsScaleVisible(false);
         }
     }
+
+    // Styles
+    const Img = css({
+        transform: `scale(${scaleStyle})`,
+    })
 
 
     /**
@@ -67,8 +92,8 @@ export default function Setting({fileId}: {fileId: number}) {
     return (
         <>
             <div className={Styles.setting_modal} onClick={scaleInputSwich}>
-                <Image className={Styles.img} src={modalContent[0].newFileUrl} alt='画像' width={16} height={11} priority />
-                <Image className={Styles.img} src={modalContent[0].originalFileUrl} alt='画像' width={16} height={11} priority />
+                <img className={Styles.img} css={Img} src={modalContent[0].newFileUrl} alt='画像' width={16} height={11} />
+                <img className={Styles.img} css={Img} src={modalContent[0].originalFileUrl} alt='画像' width={16} height={11} />
                 <div className={Styles.bar}>
                     <Image className={Styles.icon} src="/comp_bar_icon.svg" alt='<>' width={1} height={1} priority />
                 </div>
@@ -79,13 +104,13 @@ export default function Setting({fileId}: {fileId: number}) {
                 <p className={Styles.after_text}>変換後</p>
                 <div className={Styles.menu}>
                     <div className={Styles.box}>
-                        <div className={Styles.btn} onClick={scaleUp}>
+                        <div className={Styles.btn} onClick={scaleUp} onMouseDown={consecutiveScaleDown} onMouseUp={consecutiveScaleUp}>
                             <Image className={Styles.icon} src="/plus_icon.svg" alt='+' width={1} height={1} priority />
                             <p className={Styles.title}>拡大</p>
                         </div>
                         <label className={Styles.label}>
-                            {!isScaleVisible && <p className={Styles.text} data-scale-visible='true'>{scaleText}<span>%</span></p>}
-                            {isScaleVisible && <input className={Styles.input} name="scale" type="number" min={1} max={10000} step={1} onChange={scaleChange} value={scaleText} data-scale-visible='true' />}
+                            {!isScaleVisible && <p className={Styles.text} data-scale-visible='true'>{modalContent[0].scale}<span>%</span></p>}
+                            {isScaleVisible && <input className={Styles.input} name="scale" type="number" min={1} max={10000} step={1} onChange={scaleChange} value={modalContent[0].scale} data-scale-visible='true' />}
                         </label>
                         <div className={Styles.btn} onClick={scaleDown}>
                             <Image className={Styles.icon} src="/minus_icon.svg" alt='-' width={1} height={1} priority />

@@ -62,6 +62,7 @@ export function changeFile(selectFiles: File[], fileInfoList: fileInfoList[], se
                             newFileName: newFileName,
 
                             compressionRatio: fileSizeRate,
+                            scale: 100,
                         }
                     );
 
