@@ -12,7 +12,7 @@ import Setting from '@/components/page/to_compression/setting';
 
 // Function
 import { dragover, dragleave, fileSelect } from '@/functions/img_comp/dnd'
-import { changeFile } from '@/functions/img_comp/changeFile'
+import { fileConversion } from '@/functions/img_comp/fileConversion'
 import { fileDelete, fileAllDelete } from '@/functions/img_comp/fileDelete'
 import { zipDownload } from '@/functions/img_comp/zipDownload'
 
@@ -33,7 +33,7 @@ export default function Main() {
      * UseEffect
      */
     useEffect(() => {
-        changeFile(selectFiles, fileInfoList, setFileInfoList);
+        fileConversion(selectFiles, fileInfoList, setFileInfoList);
 
         // 再レンダリング時にファイルが追加されないよう処理が終わったら空にしておく
         if(selectFiles.length !== 0){

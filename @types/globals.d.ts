@@ -13,6 +13,8 @@ interface fileInfoList {
 
     compressionRatio: string,
     scale: number,
+    rotate: number,
+    bgSwitch: string,
 }
 
 type ModalType = 'to_compression' | 'to_webp' | 'to_avif';

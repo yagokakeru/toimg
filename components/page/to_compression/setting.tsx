@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 // Dependencies
-import { css } from '@emotion/react'
+import { css, jsx } from '@emotion/react'
 
 // Hooks
 import { useState } from 'react'
@@ -13,6 +13,9 @@ import { FileInfoList } from '@/recoil/globalState'
 // Component
 import Image from 'next/image'
 
+// Function
+import { changeFile } from '@/functions/img_comp/changeFile'
+
 // Style
 import Styles from './setting.module.scss'
 
@@ -21,43 +24,33 @@ export default function Setting({ fileId }: { fileId: number }) {
     /**
      * Setting
      */
-    const [fileInfoList, setFileInfoList] = useRecoilState(FileInfoList);
-    const [, setIsVisible] = useModal('to_webp');
-    const [isScaleVisible, setIsScaleVisible] = useState(false);
+    const [ fileInfoList, setFileInfoList ] = useRecoilState(FileInfoList);
+    const [ , setIsVisible ] = useModal('to_webp');
+    const [ isScaleVisible, setIsScaleVisible ] = useState(false);
 
     const modalContent = fileInfoList.filter((fileInfo) => fileInfo.id == fileId);
     const scaleStyle = modalContent[0].scale / 100;
+    const rotateStyle = modalContent[0].rotate;
+    const bgStyle = modalContent[0].bgSwitch;
+
 
     /**
      * Function
      */
+    // スケール処理
     function scaleChange(event: any) {
         const scaleVal = Number(event.target.value);
         setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: scaleVal } : obj)));
     }
 
     function scaleUp() {
-        const scaleVal = scaleMinMax(modalContent[0].scale + 1);
+        const scaleVal = scaleMinMax(modalContent[0].scale + 5);
         setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: scaleVal } : obj)));
     }
 
     function scaleDown() {
-        const scaleVal = scaleMinMax(modalContent[0].scale - 1);
+        const scaleVal = scaleMinMax(modalContent[0].scale - 5);
         setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: scaleVal } : obj)));
-    }
-
-    let tmr: any, flg = false;
-    function consecutiveScaleDown(event:any) {
-        // const aaa = event.currentTarget;
-        flg = true;
-        tmr = setInterval( () => {
-            if( !flg ){ clearInterval( tmr ) }
-            // scaleUp();
-        }, 500 );
-    }
-
-    function consecutiveScaleUp(event:any) {
-        flg = false;
     }
 
     function scaleMinMax(scaleNum: number): number {
@@ -80,10 +73,34 @@ export default function Setting({ fileId }: { fileId: number }) {
         }
     }
 
-    // Styles
-    const Img = css({
+    // 背景切り替え処理
+    function bgSwitch() {
+        const nowBg = modalContent[0].bgSwitch == '--BLACK-RGB' ? '--WHITE-RGB' : '--BLACK-RGB';
+        setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, bgSwitch: nowBg  } : obj)));
+    }
+
+    // 回転処理
+    function rotate(){
+        changeFile(modalContent, setFileInfoList, fileId);
+    }
+
+    /**
+     * Styles
+     */
+    const BeforeImg = css({
+        transform: `scale(${scaleStyle}) rotate(${rotateStyle}deg)`,
+    });
+
+    const AfterImg = css({
         transform: `scale(${scaleStyle})`,
-    })
+    });
+
+    const SettingModal = css({
+        '&::before': {
+            backgroundColor: `rgba(var(${bgStyle}), .8)`
+        }
+    });
+    
 
 
     /**
@@ -91,9 +108,9 @@ export default function Setting({ fileId }: { fileId: number }) {
      */
     return (
         <>
-            <div className={Styles.setting_modal} onClick={scaleInputSwich}>
-                <img className={Styles.img} css={Img} src={modalContent[0].newFileUrl} alt='画像' width={16} height={11} />
-                <img className={Styles.img} css={Img} src={modalContent[0].originalFileUrl} alt='画像' width={16} height={11} />
+            <div className={Styles.setting_modal} css={SettingModal} onClick={scaleInputSwich}>
+                <img className={Styles.img} css={AfterImg} src={modalContent[0].newFileUrl} alt='画像' width={16} height={11} />
+                <img className={Styles.img} css={BeforeImg} src={modalContent[0].originalFileUrl} alt='画像' width={16} height={11} />
                 <div className={Styles.bar}>
                     <Image className={Styles.icon} src="/comp_bar_icon.svg" alt='<>' width={1} height={1} priority />
                 </div>
@@ -104,7 +121,7 @@ export default function Setting({ fileId }: { fileId: number }) {
                 <p className={Styles.after_text}>変換後</p>
                 <div className={Styles.menu}>
                     <div className={Styles.box}>
-                        <div className={Styles.btn} onClick={scaleUp} onMouseDown={consecutiveScaleDown} onMouseUp={consecutiveScaleUp}>
+                        <div className={Styles.btn} onClick={scaleUp}>
                             <Image className={Styles.icon} src="/plus_icon.svg" alt='+' width={1} height={1} priority />
                             <p className={Styles.title}>拡大</p>
                         </div>
@@ -118,11 +135,11 @@ export default function Setting({ fileId }: { fileId: number }) {
                         </div>
                     </div>
                     <div className={Styles.box}>
-                        <div className={Styles.btn}>
+                        <div className={Styles.btn} onClick={rotate}>
                             <Image className={Styles.icon} src="/rotate_icon.svg" alt='回転' width={1} height={1} priority />
                             <p className={Styles.title}>回転</p>
                         </div>
-                        <div className={Styles.btn}>
+                        <div className={Styles.btn} onClick={bgSwitch}>
                             <Image className={Styles.icon} src="/background_icon.svg" alt='背景切り替え' width={1} height={1} priority />
                             <p className={Styles.title}>背景切り替え</p>
                         </div>

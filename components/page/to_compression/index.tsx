@@ -40,16 +40,16 @@ export default function Index() {
     //         if (!files.length && this.files) {
     //             // input要素から選択したら
     //             // unificationFiles = fileUpLimit(extensionValidation(this.files))
-    //             // changeFileToWebp(unificationFiles)
+    //             // fileConversionToWebp(unificationFiles)
     //         } else {
     //             // ドラッグ&ドロップで選択したら
     //             // unificationFiles = fileUpLimit(extensionValidation(files))
-    //             // changeFileToWebp(unificationFiles)
+    //             // fileConversionToWebp(unificationFiles)
     //         }
     
     //         // convSelectWrapDOM.style.display = 'none'
     //         // convFilesWrapDOM.style.display = 'flex'
-    //         // changeFileToWebp(unificationFiles);
+    //         // fileConversionToWebp(unificationFiles);
     //     } else {
     //         window.alert('ファイルを選択してください🙏')
     //     }
