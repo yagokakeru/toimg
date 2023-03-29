@@ -117,8 +117,8 @@ export default function Setting({ fileId }: { fileId: number }) {
                 <div className={Styles.close} onClick={() => setIsVisible(0)}>
                     <Image className={Styles.icon} src="/delete_icon.svg" alt='×' width={1} height={1} priority />
                 </div>
-                <p className={Styles.before_text}>変換前</p>
-                <p className={Styles.after_text}>変換後</p>
+                <p className={Styles.before_text}>{modalContent[0].originFileType}</p>
+                <p className={Styles.after_text}>WEBP</p>
                 <div className={Styles.menu}>
                     <div className={Styles.box}>
                         <div className={Styles.btn} onClick={scaleUp}>
