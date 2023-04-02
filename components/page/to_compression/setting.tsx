@@ -33,7 +33,7 @@ export default function Setting({ fileId }: { fileId: number }) {
     const scaleStyle = modalContent[0].scale / 100;
     const rotateStyle = modalContent[0].rotate;
     const bgStyle = modalContent[0].bgSwitch;
-    let bbb:any[] = [{width: undefined, heigth: undefined}];
+    // let bbb:any[] = [{width: undefined, heigth: undefined}];
 
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
