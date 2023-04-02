@@ -12,7 +12,7 @@ import { extensionRemove } from '@/functions/img_comp/extensionRemove'
  * ファイル変換関数
  * stateにファイル情報を追加する
  */
-export function changeFile(modalContent: fileInfoList[], setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>, fileId: number): void{
+export function fileChange(modalContent: fileInfoList[], setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>, fileId: number): void{
     // let selectFileslength = modalContent.length;
     // let count = 1;
     let changeFileInfoList: fileInfoList[] = [];

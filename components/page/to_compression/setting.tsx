@@ -3,7 +3,7 @@
 import { css, jsx } from '@emotion/react'
 
 // Hooks
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import useModal from '@/hooks/useModal'
 
 // Recoil
@@ -14,7 +14,7 @@ import { FileInfoList } from '@/recoil/globalState'
 import Image from 'next/image'
 
 // Function
-import { changeFile } from '@/functions/img_comp/changeFile'
+import { fileChange } from '@/functions/img_comp/fileChange'
 
 // Style
 import Styles from './setting.module.scss'
@@ -24,15 +24,34 @@ export default function Setting({ fileId }: { fileId: number }) {
     /**
      * Setting
      */
-    const [ fileInfoList, setFileInfoList ] = useRecoilState(FileInfoList);
-    const [ , setIsVisible ] = useModal('to_webp');
-    const [ isScaleVisible, setIsScaleVisible ] = useState(false);
+    const [fileInfoList, setFileInfoList] = useRecoilState(FileInfoList);
+    const [, setIsVisible] = useModal('to_webp');
+    const [isScaleVisible, setIsScaleVisible] = useState(false);
+    const [aaa, setAaa] = useState<any[]>([{width: document.querySelector('#newFile')?.clientHeight, height: document.querySelector('#newFile')?.clientWidth}]);
 
     const modalContent = fileInfoList.filter((fileInfo) => fileInfo.id == fileId);
     const scaleStyle = modalContent[0].scale / 100;
     const rotateStyle = modalContent[0].rotate;
     const bgStyle = modalContent[0].bgSwitch;
+    let bbb:any[] = [{width: undefined, heigth: undefined}];
 
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // bbb = modalContent[0].rotate / 90 % 2 == 0 ? [{width: document.querySelector('#newFile')?.clientWidth, height: document.querySelector('#newFile')?.clientHeight}] : [{width: document.querySelector('#newFile')?.clientHeight, height: document.querySelector('#newFile')?.clientWidth}];
+        // setAaa(bbb);
+        // setTimeout(() => {
+        //     const newFileDOM: any = document.querySelector('#newFile');
+        //     const originalFile: any = document.querySelector('#originalFile');
+        //     const bbb = modalContent[0].rotate / 90 % 2 == 0 ? [{width: newFileDOM.clientWidth, height: newFileDOM.clientHeight}] : [{width: newFileDOM.clientHeight, height: newFileDOM.clientWidth}];
+        //     console.log(`width: ${newFileDOM.clientWidth}, height: ${newFileDOM.clientHeight}`);
+        //     originalFile.style.width = `${bbb[0].width}px`;
+        //     originalFile.style.height = `${bbb[0].height}px`;
+        // }, 500)
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [fileInfoList])
 
     /**
      * Function
@@ -76,18 +95,31 @@ export default function Setting({ fileId }: { fileId: number }) {
     // 背景切り替え処理
     function bgSwitch() {
         const nowBg = modalContent[0].bgSwitch == '--BLACK-RGB' ? '--WHITE-RGB' : '--BLACK-RGB';
-        setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, bgSwitch: nowBg  } : obj)));
+        setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, bgSwitch: nowBg } : obj)));
     }
 
     // 回転処理
-    function rotate(){
-        changeFile(modalContent, setFileInfoList, fileId);
+    function rotate() {
+        fileChange(modalContent, setFileInfoList, fileId);
+        console.log('rotate');
+        // setTimeout(() => {
+        //     // console.log(document.querySelector('#newFile')?.clientHeight);
+        //     // const bbb = modalContent[0].rotate / 90 % 2 == 0 ? [{width: document.querySelector('#newFile')?.clientHeight, height: document.querySelector('#newFile')?.clientWidth}] : [{width: document.querySelector('#newFile')?.clientWidth, height: document.querySelector('#newFile')?.clientHeight}];
+        //     // setAaa(bbb);
+        // }, 5000);
+        // console.log(modalContent[0].rotate);
+        // const bbb = modalContent[0].rotate / 90 % 2 == 0 ? [{width: document.querySelector('#newFile')?.clientHeight, height: document.querySelector('#newFile')?.clientWidth}] : [{width: document.querySelector('#newFile')?.clientWidth, height: document.querySelector('#newFile')?.clientHeight}];;
+        // setAaa(bbb);
     }
 
     /**
      * Styles
      */
     const BeforeImg = css({
+        // width: `${aaa[0].width}px`,
+        // height: `${aaa[0].height}px`,
+        // width: `${bbb[0].width}px`,
+        // height: `${bbb[0].height}px`,
         transform: `scale(${scaleStyle}) rotate(${rotateStyle}deg)`,
     });
 
@@ -100,7 +132,7 @@ export default function Setting({ fileId }: { fileId: number }) {
             backgroundColor: `rgba(var(${bgStyle}), .8)`
         }
     });
-    
+
 
 
     /**
@@ -109,8 +141,8 @@ export default function Setting({ fileId }: { fileId: number }) {
     return (
         <>
             <div className={Styles.setting_modal} css={SettingModal} onClick={scaleInputSwich}>
-                <img className={Styles.img} css={AfterImg} src={modalContent[0].newFileUrl} alt='画像' width={16} height={11} />
-                <img className={Styles.img} css={BeforeImg} src={modalContent[0].originalFileUrl} alt='画像' width={16} height={11} />
+                <img className={Styles.img} id="newFile" css={AfterImg} src={modalContent[0].newFileUrl} alt='画像' />
+                <img className={Styles.img} id="originalFile" css={BeforeImg} src={modalContent[0].originalFileUrl} alt='画像' />
                 <div className={Styles.bar}>
                     <Image className={Styles.icon} src="/comp_bar_icon.svg" alt='<>' width={1} height={1} priority />
                 </div>
