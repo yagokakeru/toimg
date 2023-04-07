@@ -27,7 +27,8 @@ export default function Setting({ fileId }: { fileId: number }) {
     const [fileInfoList, setFileInfoList] = useRecoilState(FileInfoList);
     const [, setIsVisible] = useModal('to_webp');
     const [isScaleVisible, setIsScaleVisible] = useState(false);
-    const [aaa, setAaa] = useState<any[]>([{width: document.querySelector('#newFile')?.clientHeight, height: document.querySelector('#newFile')?.clientWidth}]);
+    // const [aaa, setAaa] = useState<any[]>([{width: document.querySelector('#newFile')?.clientHeight, height: document.querySelector('#newFile')?.clientWidth}]);
+    const [aaa, setAaa] = useState<any>('30');
 
     const modalContent = fileInfoList.filter((fileInfo) => fileInfo.id == fileId);
     const scaleStyle = modalContent[0].scale / 100;
@@ -51,6 +52,20 @@ export default function Setting({ fileId }: { fileId: number }) {
         // }, 500)
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
+
+        const newFileW: any = document.querySelector('#newFile')?.clientWidth;
+        const newFileH: any = document.querySelector('#newFile')?.clientHeight;
+        const winW = innerWidth;
+        const widthPercent = newFileW * (newFileW / newFileH) / winW * 100;
+        const bbb = modalContent[0].rotate / 90 % 2 == 0 ? '30%' : `${widthPercent}%`;
+        const asd = modalContent[0].rotate / 90 % 2 == 0 ? '横' : `縦`;
+        console.log(`width: ${newFileW}`);
+        console.log(`height: ${newFileH}`);
+        // console.log(`ブラウザ: ${winW}`);
+        // console.log(`アスペクト: ${newFileW / newFileH}`);
+        // console.log(`パーセント: ${widthPercent}`);
+        setAaa(bbb);
+
     }, [fileInfoList])
 
     /**
@@ -101,7 +116,11 @@ export default function Setting({ fileId }: { fileId: number }) {
     // 回転処理
     function rotate() {
         fileChange(modalContent, setFileInfoList, fileId);
-        console.log('rotate');
+
+        // console.log(`width: ${newFileW}`);
+        // console.log(`height: ${newFileH}`);
+        // console.log(`アスペクト: ${(newFileW / newFileH)}`);
+        // console.log(widthPercent);
         // setTimeout(() => {
         //     // console.log(document.querySelector('#newFile')?.clientHeight);
         //     // const bbb = modalContent[0].rotate / 90 % 2 == 0 ? [{width: document.querySelector('#newFile')?.clientHeight, height: document.querySelector('#newFile')?.clientWidth}] : [{width: document.querySelector('#newFile')?.clientWidth, height: document.querySelector('#newFile')?.clientHeight}];
@@ -120,6 +139,7 @@ export default function Setting({ fileId }: { fileId: number }) {
         // height: `${aaa[0].height}px`,
         // width: `${bbb[0].width}px`,
         // height: `${bbb[0].height}px`,
+        width: aaa,
         transform: `scale(${scaleStyle}) rotate(${rotateStyle}deg)`,
     });
 
