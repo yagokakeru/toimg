@@ -66,6 +66,7 @@ export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[]
                             scale: 100,
                             rotate: 0,
                             bgSwitch: '--BLACK-RGB',
+                            width: 30,
                         }
                     );
 
