@@ -21,19 +21,31 @@
     }
 }
 
+.img_wrap{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
 .img{
     display: block;
     width: 30%;
     // max-width: 100%;
     height: auto;
-    position: absolute;
+    // position: absolute;
     // top: 0;
     // bottom: 0;
     // left: 0;
     // right: 0;
     // margin: auto;
-    top: 50%;
-    left: 50%;
+    // top: 50%;
+    // left: 50%;
 }
 
 .bar{

@@ -53,6 +53,8 @@ export function fileChange(modalContent: fileInfoList[], setFileInfoList: Dispat
                 const fileSizeRate = modalContent[0].compressionRatio;
                 const newFileUrl = window.URL.createObjectURL(blob);
                 const newFileName = fileName + '.webp';
+                const barLeft = modalContent[0].barLeft;
+                const fileClipPath = modalContent[0].fileClipPath;
 
                 changeFileInfoList.unshift(
                     {
@@ -72,6 +74,8 @@ export function fileChange(modalContent: fileInfoList[], setFileInfoList: Dispat
                         rotate: rotate,
                         bgSwitch: modalContent[0].bgSwitch,
                         width: widthPercent,
+                        barLeft: barLeft,
+                        fileClipPath: fileClipPath,
                     }
                 );
 

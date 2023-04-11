@@ -15,6 +15,7 @@ import Image from 'next/image'
 
 // Function
 import { fileChange } from '@/functions/img_comp/fileChange'
+import { compBarDndStart } from '@/functions/img_comp/slideBar'
 
 // Style
 import Styles from './setting.module.scss'
@@ -33,6 +34,8 @@ export default function Setting({ fileId }: { fileId: number }) {
     const rotateStyle = modalContent[0].rotate;
     const bgStyle = modalContent[0].bgSwitch;
     const widthStyle = modalContent[0].width;
+    const barLeftStyle = modalContent[0].barLeft;
+    const fileClipPathStyle = modalContent[0].fileClipPath;
 
 
     /**
@@ -89,19 +92,35 @@ export default function Setting({ fileId }: { fileId: number }) {
     /**
      * Styles
      */
+    const BeforeImgWrap = css({
+        clipPath: `inset(0 calc(100% - ${fileClipPathStyle}) 0 0)`,
+    });
+
     const BeforeImg = css({
-        transform: `translate(-50%, -50%) scale(${scaleStyle}) rotate(${rotateStyle}deg)`,
+        // clipPath: `inset(0 0 0 ${fileClipPathStyle})`,
+        // transform: `translate(-50%, -50%) scale(${scaleStyle}) rotate(${rotateStyle}deg)`,
+        transform: `scale(${scaleStyle}) rotate(${rotateStyle}deg)`,
         width: `${widthStyle}%`,
     });
 
+    const AfterImgWrap = css({
+        clipPath: `inset(0 0 0 ${fileClipPathStyle})`,
+    });
+
     const AfterImg = css({
-        transform: `translate(-50%, -50%) scale(${scaleStyle})`,
+        // clipPath: `inset(0 calc(100% - ${fileClipPathStyle}) 0 0)`,
+        // transform: `translate(-50%, -50%) scale(${scaleStyle})`,
+        transform: `scale(${scaleStyle})`,
     });
 
     const SettingModal = css({
         '&::before': {
             backgroundColor: `rgba(var(${bgStyle}), .8)`
         }
+    });
+
+    const Bar = css({
+        left: barLeftStyle,
     });
 
 
@@ -111,9 +130,17 @@ export default function Setting({ fileId }: { fileId: number }) {
     return (
         <>
             <div className={Styles.setting_modal} css={SettingModal} onClick={scaleInputSwich}>
-                <img className={Styles.img} css={AfterImg} src={modalContent[0].newFileUrl} alt='画像' />
-                <img className={Styles.img} css={BeforeImg} src={modalContent[0].originalFileUrl} alt='画像' />
-                <div className={Styles.bar}>
+                <div className={Styles.img_wrap} css={AfterImgWrap}>
+                    <img className={Styles.img} css={AfterImg} src={modalContent[0].newFileUrl} alt='画像' />
+                </div>
+                <div className={Styles.img_wrap} css={BeforeImgWrap}>
+                    <img className={Styles.img} css={BeforeImg} src={modalContent[0].originalFileUrl} alt='画像' />
+                </div>
+                <div
+                    className={Styles.bar}
+                    css={Bar}
+                    onMouseDown={compBarDndStart(fileId, setFileInfoList)}
+                >
                     <Image className={Styles.icon} src="/comp_bar_icon.svg" alt='<>' width={1} height={1} priority />
                 </div>
                 <div className={Styles.close} onClick={() => setIsVisible(0)}>

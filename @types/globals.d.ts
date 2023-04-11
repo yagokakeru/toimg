@@ -16,6 +16,8 @@ interface fileInfoList {
     rotate: number,
     bgSwitch: string,
     width: number,
+    barLeft: string,
+    fileClipPath: string,
 }
 
 type ModalType = 'to_compression' | 'to_webp' | 'to_avif';
