@@ -97,9 +97,7 @@ export default function Setting({ fileId }: { fileId: number }) {
     });
 
     const BeforeImg = css({
-        // clipPath: `inset(0 0 0 ${fileClipPathStyle})`,
-        // transform: `translate(-50%, -50%) scale(${scaleStyle}) rotate(${rotateStyle}deg)`,
-        transform: `scale(${scaleStyle}) rotate(${rotateStyle}deg)`,
+        transform: `translate(-50%, -50%) scale(${scaleStyle}) rotate(${rotateStyle}deg)`,
         width: `${widthStyle}%`,
     });
 
@@ -108,9 +106,7 @@ export default function Setting({ fileId }: { fileId: number }) {
     });
 
     const AfterImg = css({
-        // clipPath: `inset(0 calc(100% - ${fileClipPathStyle}) 0 0)`,
-        // transform: `translate(-50%, -50%) scale(${scaleStyle})`,
-        transform: `scale(${scaleStyle})`,
+        transform: `translate(-50%, -50%) scale(${scaleStyle})`,
     });
 
     const SettingModal = css({

@@ -6,22 +6,20 @@ export function compBarDndStart(fileId: number, setFileInfoList: any): any{
     return function(event: any) {
         event.preventDefault();
         const barDOM = event.currentTarget;
-        const shiftX = event.clientX - barDOM.getBoundingClientRect().left;
+        const shiftX = event.clientX - (barDOM.getBoundingClientRect().left + barDOM.clientWidth / 2);
+
 
         const onMouseMove = function mouseMove(event: any): void {
             let barLeft = event.clientX - shiftX;
-            // const rightEdge = innerWidth - barDOM.clientWidth;
             const rightEdge = innerWidth;
-    
+
             if (barLeft < 0) {
                 barLeft = 0;
             }else if (barLeft > rightEdge) {
                 barLeft = rightEdge;
             }
-
-            const fileClipPath = barLeft + barDOM.clientWidth / 2;
     
-            setFileInfoList((prevState: any[]) => prevState.map((obj) => (obj.id == fileId ? { ...obj, barLeft: `${barLeft}px`, fileClipPath: `${fileClipPath}px` } : obj)));
+            setFileInfoList((prevState: any[]) => prevState.map((obj) => (obj.id == fileId ? { ...obj, barLeft: `${barLeft}px`, fileClipPath: `${barLeft}px` } : obj)));
         }
 
         const onMouseUp = function MouseUp() {
