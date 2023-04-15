@@ -16,6 +16,8 @@ import Image from 'next/image'
 // Function
 import { fileChange } from '@/functions/img_comp/fileChange'
 import { compBarDndStart } from '@/functions/img_comp/slideBar'
+import { scaleChange, scaleUp, scaleDown, scaleMousewheel, scaleInputSwich } from '@/functions/img_comp/scale'
+import { bgSwitch } from '@/functions/img_comp/bgSwitch'
 
 // Style
 import Styles from './setting.module.scss'
@@ -36,57 +38,6 @@ export default function Setting({ fileId }: { fileId: number }) {
     const widthStyle = modalContent[0].width;
     const barLeftStyle = modalContent[0].barLeft;
     const fileClipPathStyle = modalContent[0].fileClipPath;
-
-
-    /**
-     * Function
-     */
-    // スケール処理
-    function scaleChange(event: any) {
-        const scaleVal = Number(event.target.value);
-        setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: scaleVal } : obj)));
-    }
-
-    function scaleUp() {
-        const scaleVal = scaleMinMax(modalContent[0].scale + 5);
-        setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: scaleVal } : obj)));
-    }
-
-    function scaleDown() {
-        const scaleVal = scaleMinMax(modalContent[0].scale - 5);
-        setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: scaleVal } : obj)));
-    }
-
-    function scaleMinMax(scaleNum: number): number {
-        if (scaleNum > 10000) {
-            return 10000;
-        } else if (scaleNum < 1) {
-            return 1;
-        } else {
-            return scaleNum;
-        }
-    }
-
-    function scaleInputSwich(event: any) {
-        const data = event.target.dataset.scaleVisible;
-
-        if (data == 'true') {
-            setIsScaleVisible(true);
-        } else {
-            setIsScaleVisible(false);
-        }
-    }
-
-    // 背景切り替え処理
-    function bgSwitch() {
-        const nowBg = modalContent[0].bgSwitch == '--BLACK-RGB' ? '--WHITE-RGB' : '--BLACK-RGB';
-        setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, bgSwitch: nowBg } : obj)));
-    }
-
-    // 回転処理
-    function rotate() {
-        fileChange(modalContent, setFileInfoList, fileId);
-    }
 
 
     /**
@@ -125,7 +76,16 @@ export default function Setting({ fileId }: { fileId: number }) {
      */
     return (
         <>
-            <div className={Styles.setting_modal} css={SettingModal} onClick={scaleInputSwich}>
+            <div
+                className={Styles.setting_modal}
+                css={SettingModal}
+                onClick={(event) => {
+                    if (event.target instanceof HTMLElement) {
+                        scaleInputSwich(event.target.dataset.scaleVisible, setIsScaleVisible);
+                    }
+                }}
+                onWheel={(event) => scaleMousewheel(event.deltaY, modalContent[0].scale, setFileInfoList, fileId)}
+            >
                 <div className={Styles.img_wrap} css={AfterImgWrap}>
                     <img className={Styles.img} css={AfterImg} src={modalContent[0].newFileUrl} alt='画像' />
                 </div>
@@ -146,25 +106,25 @@ export default function Setting({ fileId }: { fileId: number }) {
                 <p className={Styles.after_text}>WEBP</p>
                 <div className={Styles.menu}>
                     <div className={Styles.box}>
-                        <div className={Styles.btn} onClick={scaleUp}>
+                        <div className={Styles.btn} onClick={() => scaleUp(modalContent[0].scale, setFileInfoList, fileId)}>
                             <Image className={Styles.icon} src="/plus_icon.svg" alt='+' width={1} height={1} priority />
                             <p className={Styles.title}>拡大</p>
                         </div>
                         <label className={Styles.label}>
                             {!isScaleVisible && <p className={Styles.text} data-scale-visible='true'>{modalContent[0].scale}<span>%</span></p>}
-                            {isScaleVisible && <input className={Styles.input} name="scale" type="number" min={1} max={10000} step={1} onChange={scaleChange} value={modalContent[0].scale} data-scale-visible='true' />}
+                            {isScaleVisible && <input className={Styles.input} name="scale" type="number" min={1} max={10000} step={1} onChange={(event) => scaleChange(event.target.value,setFileInfoList, fileId)} value={modalContent[0].scale} data-scale-visible='true' />}
                         </label>
-                        <div className={Styles.btn} onClick={scaleDown}>
+                        <div className={Styles.btn} onClick={() => scaleDown(modalContent[0].scale, setFileInfoList, fileId)}>
                             <Image className={Styles.icon} src="/minus_icon.svg" alt='-' width={1} height={1} priority />
                             <p className={Styles.title}>縮小</p>
                         </div>
                     </div>
                     <div className={Styles.box}>
-                        <div className={Styles.btn} onClick={rotate}>
+                        <div className={Styles.btn} onClick={() => fileChange(modalContent, setFileInfoList, fileId)}>
                             <Image className={Styles.icon} src="/rotate_icon.svg" alt='回転' width={1} height={1} priority />
                             <p className={Styles.title}>回転</p>
                         </div>
-                        <div className={Styles.btn} onClick={bgSwitch}>
+                        <div className={Styles.btn} onClick={() => bgSwitch(modalContent[0].bgSwitch, setFileInfoList, fileId)}>
                             <Image className={Styles.icon} src="/background_icon.svg" alt='背景切り替え' width={1} height={1} priority />
                             <p className={Styles.title}>背景切り替え</p>
                         </div>
