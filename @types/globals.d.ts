@@ -1,6 +1,7 @@
 // ファイル情報を格納するState用
 interface fileInfoList {
     id: number;
+    selectFileSizebyte: number;
 
     originalFileUrl: string,
     originalFileName: string,
@@ -12,6 +13,7 @@ interface fileInfoList {
     newFileName: string,
 
     compressionRatio: string,
+    quality: number,
     scale: number,
     rotate: number,
     bgSwitch: string,

@@ -1,20 +1,21 @@
 // React
 import { Dispatch, SetStateAction } from 'react'
 
+// Function
+import { byteUnitChange } from '@/functions/img_comp/fileSize'
+import { compressionRatio } from '@/functions/img_comp/compressionRatio'
 
 /**
  * ファイル変換関数
  * stateにファイル情報を追加する
  */
 export function fileChange(modalContent: fileInfoList[], setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>, fileId: number): void{
-    let changeFileInfoList: fileInfoList[] = [];
-
     const fileName = modalContent[0].originalFileName;
-    const blobUrl = modalContent[0].originalFileUrl;
+    const selectFileSizebyte = modalContent[0].selectFileSizebyte;
     const rotate = modalContent[0].rotate + 90;
 
     const image = document.createElement('img');
-    image.src = blobUrl;
+    image.src = modalContent[0].originalFileUrl;
 
     image.onload = () => {
         // canvas要素の生成
@@ -47,39 +48,20 @@ export function fileChange(modalContent: fileInfoList[], setFileInfoList: Dispat
         function blobCallback(fileName: string): any {
             // 返り値の型がわからないためanyに設定している
             return function (blob: Blob) {
-                const originFileSize = modalContent[0].originFileSize;
-                const originFileType = modalContent[0].originFileType;
-                const newFileSize = modalContent[0].newFileSize;
-                const fileSizeRate = modalContent[0].compressionRatio;
+                const newFileSize = byteUnitChange(blob.size);
+                const fileSizeRate = compressionRatio(selectFileSizebyte, blob.size);
                 const newFileUrl = window.URL.createObjectURL(blob);
-                const newFileName = fileName + '.webp';
-                const barLeft = modalContent[0].barLeft;
-                const fileClipPath = modalContent[0].fileClipPath;
 
-                changeFileInfoList.unshift(
-                    {
-                        id: fileId,
-
-                        originalFileUrl: blobUrl,
-                        originalFileName: fileName,
-                        originFileType: originFileType,
-                        originFileSize: originFileSize,
-
-                        newFileUrl: newFileUrl,
+                setFileInfoList((prevState) => prevState.map((obj) => (
+                    obj.id == fileId ? {
+                        ...obj,
                         newFileSize: newFileSize,
-                        newFileName: newFileName,
-
+                        newFileUrl: newFileUrl,
                         compressionRatio: fileSizeRate,
-                        scale: modalContent[0].scale,
                         rotate: rotate,
-                        bgSwitch: modalContent[0].bgSwitch,
-                        width: widthPercent,
-                        barLeft: barLeft,
-                        fileClipPath: fileClipPath,
-                    }
-                );
-
-                setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...changeFileInfoList[0] } : obj)));
+                        width: widthPercent
+                    } : obj)
+                ));
             }
         }
 

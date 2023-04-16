@@ -42,16 +42,18 @@ export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[]
             function blobCallback(fileName: string): any {
                 // 返り値の型がわからないためanyに設定している
                 return function (blob: Blob) {
-                    const originFileSize = byteUnitChange(selectFile.size);
+                    const selectFileSizebyte = selectFile.size;
+                    const originFileSize = byteUnitChange(selectFileSizebyte);
                     const originFileType = fileTypeJudgment(selectFile.type);
                     const newFileSize = byteUnitChange(blob.size);
-                    const fileSizeRate = compressionRatio(selectFile.size, blob.size);
+                    const fileSizeRate = compressionRatio(selectFileSizebyte, blob.size);
                     const newFileUrl = window.URL.createObjectURL(blob);
                     const newFileName = fileName + '.webp';
 
                     addFileInfoList.unshift(
                         {
                             id: new Date().getTime(),
+                            selectFileSizebyte: selectFileSizebyte,
 
                             originalFileUrl: blobUrl,
                             originalFileName: fileName,
@@ -63,6 +65,7 @@ export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[]
                             newFileName: newFileName,
 
                             compressionRatio: fileSizeRate,
+                            quality: 75,
                             scale: 100,
                             rotate: 0,
                             bgSwitch: '--BLACK-RGB',

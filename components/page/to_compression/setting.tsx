@@ -18,6 +18,7 @@ import { fileChange } from '@/functions/img_comp/fileChange'
 import { compBarDndStart } from '@/functions/img_comp/slideBar'
 import { scaleChange, scaleUp, scaleDown, scaleMousewheel, scaleInputSwich } from '@/functions/img_comp/scale'
 import { bgSwitch } from '@/functions/img_comp/bgSwitch'
+import { qualityChange } from '@/functions/img_comp/quality'
 
 // Style
 import Styles from './setting.module.scss'
@@ -38,6 +39,11 @@ export default function Setting({ fileId }: { fileId: number }) {
     const widthStyle = modalContent[0].width;
     const barLeftStyle = modalContent[0].barLeft;
     const fileClipPathStyle = modalContent[0].fileClipPath;
+    const qualityStyle = modalContent[0].quality;
+
+    /**
+     * Function
+     */
 
 
     /**
@@ -69,6 +75,10 @@ export default function Setting({ fileId }: { fileId: number }) {
     const Bar = css({
         left: barLeftStyle,
     });
+
+    const Range = css({
+        background: `linear-gradient(to right, var(--COMP-MAIN) ${qualityStyle}%, var(--WHITE) ${qualityStyle}% 100%)`
+    })
 
 
     /**
@@ -139,8 +149,29 @@ export default function Setting({ fileId }: { fileId: number }) {
                 <div className={Styles.status}>
                     <div className={Styles.quality}>
                         <p className={Styles.text}>クオリティ：</p>
-                        <input className={Styles.input} type="number" name="quality" />
-                        <input className={Styles.range} type="range" name="quality" min="1" max="100" step="1" />
+                        <label className={Styles.label}>
+                            <input
+                                className={Styles.input}
+                                type="number"
+                                name="quality"
+                                min="1"
+                                max="100"
+                                step="1"
+                                value={modalContent[0].quality}
+                                onChange={(event) => qualityChange(event.target.value, modalContent, setFileInfoList, fileId)}
+                            />
+                        </label>
+                        <input
+                            className={Styles.range}
+                            css={Range}
+                            type="range"
+                            name="quality"
+                            min="1"
+                            max="100"
+                            step="1"
+                            value={modalContent[0].quality}
+                            onChange={(event) => qualityChange(event.target.value, modalContent, setFileInfoList, fileId)}
+                        />
                     </div>
                     <div className={Styles.result}>
                         <div className={Styles.data}>

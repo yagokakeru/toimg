@@ -5,7 +5,7 @@ import { SetterOrUpdater } from 'recoil'
  * スケール処理
  */
 export function scaleChange(eTargetVal: string ,setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number) {
-    const scaleVal = Number(eTargetVal);
+    const scaleVal = scaleMinMax(Number(eTargetVal));
     setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: scaleVal } : obj)));
 }
 
