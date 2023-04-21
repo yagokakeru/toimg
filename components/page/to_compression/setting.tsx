@@ -18,7 +18,7 @@ import { fileChange } from '@/functions/img_comp/fileChange'
 import { compBarDndStart } from '@/functions/img_comp/slideBar'
 import { scaleChange, scaleUp, scaleDown, scaleMousewheel, scaleInputSwich } from '@/functions/img_comp/scale'
 import { bgSwitch } from '@/functions/img_comp/bgSwitch'
-import { qualityChange } from '@/functions/img_comp/quality'
+import { qualityUpdate } from '@/functions/img_comp/quality'
 
 // Style
 import Styles from './setting.module.scss'
@@ -158,7 +158,7 @@ export default function Setting({ fileId }: { fileId: number }) {
                                 max="100"
                                 step="1"
                                 value={modalContent[0].quality}
-                                onChange={(event) => qualityChange(event.target.value, modalContent, setFileInfoList, fileId)}
+                                onChange={(event) => qualityUpdate(event.target.value, modalContent, setFileInfoList, fileId)}
                             />
                         </label>
                         <input
@@ -170,7 +170,7 @@ export default function Setting({ fileId }: { fileId: number }) {
                             max="100"
                             step="1"
                             value={modalContent[0].quality}
-                            onChange={(event) => qualityChange(event.target.value, modalContent, setFileInfoList, fileId)}
+                            onChange={(event) => qualityUpdate(event.target.value, modalContent, setFileInfoList, fileId)}
                         />
                     </div>
                     <div className={Styles.result}>

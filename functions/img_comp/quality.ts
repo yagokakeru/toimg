@@ -9,10 +9,20 @@ import { compressionRatio } from '@/functions/img_comp/compressionRatio'
  * クオリティ変更時のファイル変換関数
  * stateにファイル情報を追加する
  */
-export function qualityChange(eTargetVal: string, modalContent: fileInfoList[],  setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number) {
+export function qualityUpdate(eTargetVal: string, modalContent: fileInfoList[],  setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number){
+    const quality = qualityMinMax(Number(eTargetVal));
+    setFileInfoList((prevState) => prevState.map((obj) =>  (obj.id == fileId ? { ...obj, quality: quality } : obj)));
+
+    let timeout;
+    clearTimeout(timeout);
+    timeout = setTimeout(() => {
+        qualityChange(quality, modalContent, setFileInfoList, fileId)
+    }, 500);
+}
+
+function qualityChange(quality: number, modalContent: fileInfoList[],  setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number) {
     const fileName = modalContent[0].originalFileName;
     const selectFileSizebyte = modalContent[0].selectFileSizebyte;
-    const quality = qualityMinMax(Number(eTargetVal));
     const qualityArgument = quality / 100;
     const rotate = modalContent[0].rotate;
 
@@ -50,7 +60,6 @@ export function qualityChange(eTargetVal: string, modalContent: fileInfoList[], 
                         newFileSize: newFileSize,
                         newFileUrl: newFileUrl,
                         compressionRatio: fileSizeRate,
-                        quality: quality
                     } : obj)
                 ));
             }
