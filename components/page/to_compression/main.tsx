@@ -19,8 +19,12 @@ import { zipDownload } from '@/functions/img_comp/zipDownload'
 // Style
 import Styles from './main.module.scss'
 
+// Type
+type Props = {
+    path: string
+}
 
-export default function Main() {
+export default function Main({ path }: Props) {
     /**
      * Setting
      */
@@ -28,6 +32,30 @@ export default function Main() {
     const [ selectFiles, setSelectFiles ] = useRecoilState(SelectFiles);
     const [ fileInfoList, setFileInfoList ] = useRecoilState(FileInfoList);
     const [ isVisible, setIsVisible ] = useModal('to_webp');
+
+    
+    const root = (process.browser) && document.querySelector(':root') as any;
+    switch(path) {
+        case 'to_compression':
+            root.style.setProperty('--COMP-MAIN', '#1A4CA7');
+            root.style.setProperty('--COMP-DARK', '#050F21');
+            root.style.setProperty('--COMP-LIGTH', '#E6EAF2');
+            root.style.setProperty('--COMP-MAIN-RGB', '26, 76, 167');
+            break;
+        case 'to_webp':
+            root.style.setProperty('--COMP-MAIN', '#2EA71A');
+            root.style.setProperty('--COMP-DARK', '#092105');
+            root.style.setProperty('--COMP-LIGTH', '#E8F2E6');
+            root.style.setProperty('--COMP-MAIN-RGB', '46, 167, 26');
+            break;
+        case 'to_avif':
+            root.style.setProperty('--COMP-MAIN', '#FF003F');
+            root.style.setProperty('--COMP-DARK', '#210008');
+            root.style.setProperty('--COMP-LIGTH', '#F2E6E9');
+            root.style.setProperty('--COMP-MAIN-RGB', '255, 0, 63');
+            break;
+        default:
+    }
 
     /**
      * UseEffect
