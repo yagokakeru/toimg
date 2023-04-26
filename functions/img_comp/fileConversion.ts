@@ -12,7 +12,7 @@ import { extensionRemove } from '@/functions/img_comp/extensionRemove'
  * ファイル変換関数
  * stateにファイル情報を追加する
  */
-export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[], setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>): void{
+export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[], setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>, compType: string): void{
     let selectFileslength = selectFiles.length;
     let count = 1;
     let addFileInfoList: fileInfoList[] = [];
@@ -21,6 +21,9 @@ export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[]
         count++;
         const fileName = extensionRemove(selectFile.name);
         const blobUrl = window.URL.createObjectURL(selectFile); // Blob URLを取得
+        const mimeType = (compType == 'to_compression') ? selectFile.type : compType;
+        const extension = (compType == 'to_compression') ? fileTypeJudgment(selectFile.type).toLowerCase() : fileTypeJudgment(compType).toLowerCase();
+        console.log(compType);
 
         const image = document.createElement('img');
         image.src = blobUrl; // 画像のURLを指定
@@ -48,7 +51,7 @@ export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[]
                     const newFileSize = byteUnitChange(blob.size);
                     const fileSizeRate = compressionRatio(selectFileSizebyte, blob.size);
                     const newFileUrl = window.URL.createObjectURL(blob);
-                    const newFileName = fileName + '.webp';
+                    const newFileName = `${fileName}.${extension}`;
 
                     addFileInfoList.unshift(
                         {
@@ -84,7 +87,7 @@ export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[]
                 }
             }
 
-            newCanvas.toBlob(blobCallback(fileName), 'image/webp', 0.75);
+            newCanvas.toBlob(blobCallback(fileName), mimeType, 0.75);
         }
     }
 }

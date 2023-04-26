@@ -9,6 +9,12 @@ export function fileTypeJudgment(type: string): string {
         case 'image/png':
             return 'PNG';
             break;
+        case 'image/webp':
+            return 'WEBP';
+            break;
+        case 'image/avif':
+            return 'AVIF';
+            break;
         case 'image/gif':
             return 'GIF';
             break;
