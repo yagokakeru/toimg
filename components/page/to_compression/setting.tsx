@@ -19,12 +19,23 @@ import { compBarDndStart } from '@/functions/img_comp/slideBar'
 import { scaleChange, scaleUp, scaleDown, scaleMousewheel, scaleInputSwich } from '@/functions/img_comp/scale'
 import { bgSwitch } from '@/functions/img_comp/bgSwitch'
 import { qualityUpdate } from '@/functions/img_comp/quality'
+import { fileTypeJudgment } from '@/functions/img_comp/fileType'
 
 // Style
 import Styles from './setting.module.scss'
 
+// Type
+type Props = {
+    fileId: number,
+    pageInfo: {
+        title: string,
+        logo: string,
+        compType: string,
+        firstQuality: number,
+    },
+}
 
-export default function Setting({ fileId }: { fileId: number }) {
+export default function Setting({ fileId, pageInfo }: Props) {
     /**
      * Setting
      */
@@ -113,7 +124,7 @@ export default function Setting({ fileId }: { fileId: number }) {
                     <Image className={Styles.icon} src="/delete_icon.svg" alt='×' width={1} height={1} priority />
                 </div>
                 <p className={Styles.before_text}>{modalContent[0].originFileType}</p>
-                <p className={Styles.after_text}>WEBP</p>
+                <p className={Styles.after_text}>{(pageInfo.compType == 'to_compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>
                 <div className={Styles.menu}>
                     <div className={Styles.box}>
                         <div className={Styles.btn} onClick={() => scaleUp(modalContent[0].scale, setFileInfoList, fileId)}>
@@ -158,7 +169,7 @@ export default function Setting({ fileId }: { fileId: number }) {
                                 max="100"
                                 step="1"
                                 value={modalContent[0].quality}
-                                onChange={(event) => qualityUpdate(event.target.value, modalContent, setFileInfoList, fileId)}
+                                onChange={(event) => qualityUpdate(event.target.value, modalContent, setFileInfoList, fileId, pageInfo.compType)}
                             />
                         </label>
                         <input
@@ -170,7 +181,7 @@ export default function Setting({ fileId }: { fileId: number }) {
                             max="100"
                             step="1"
                             value={modalContent[0].quality}
-                            onChange={(event) => qualityUpdate(event.target.value, modalContent, setFileInfoList, fileId)}
+                            onChange={(event) => qualityUpdate(event.target.value, modalContent, setFileInfoList, fileId, pageInfo.compType)}
                         />
                     </div>
                     <div className={Styles.result}>
@@ -180,7 +191,7 @@ export default function Setting({ fileId }: { fileId: number }) {
                         </div>
                         <Image className={Styles.arrow} src="/right_arrow_white_icon.svg" alt="☛" width={5} height={4} priority />
                         <div className={Styles.data}>
-                            <p className={Styles.text}>WEBP</p>
+                            <p className={Styles.text}>{(pageInfo.compType == 'to_compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>
                             <p className={Styles.size}>{modalContent[0].newFileSize}</p>
                         </div>
                         <p className={Styles.ratio}>{modalContent[0].compressionRatio}%</p>

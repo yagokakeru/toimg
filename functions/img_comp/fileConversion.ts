@@ -12,7 +12,7 @@ import { extensionRemove } from '@/functions/img_comp/extensionRemove'
  * ファイル変換関数
  * stateにファイル情報を追加する
  */
-export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[], setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>, compType: string): void{
+export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[], setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>, compType: string, firstQuality: number): void{
     let selectFileslength = selectFiles.length;
     let count = 1;
     let addFileInfoList: fileInfoList[] = [];
@@ -23,7 +23,7 @@ export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[]
         const blobUrl = window.URL.createObjectURL(selectFile); // Blob URLを取得
         const mimeType = (compType == 'to_compression') ? selectFile.type : compType;
         const extension = (compType == 'to_compression') ? fileTypeJudgment(selectFile.type).toLowerCase() : fileTypeJudgment(compType).toLowerCase();
-        console.log(compType);
+        const quality = firstQuality * 100;
 
         const image = document.createElement('img');
         image.src = blobUrl; // 画像のURLを指定
@@ -46,8 +46,9 @@ export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[]
                 // 返り値の型がわからないためanyに設定している
                 return function (blob: Blob) {
                     const selectFileSizebyte = selectFile.size;
+                    const selectFileMimeType = selectFile.type;
                     const originFileSize = byteUnitChange(selectFileSizebyte);
-                    const originFileType = fileTypeJudgment(selectFile.type);
+                    const originFileType = fileTypeJudgment(selectFileMimeType);
                     const newFileSize = byteUnitChange(blob.size);
                     const fileSizeRate = compressionRatio(selectFileSizebyte, blob.size);
                     const newFileUrl = window.URL.createObjectURL(blob);
@@ -57,6 +58,7 @@ export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[]
                         {
                             id: new Date().getTime(),
                             selectFileSizebyte: selectFileSizebyte,
+                            selectFileMimeType: selectFileMimeType,
 
                             originalFileUrl: blobUrl,
                             originalFileName: fileName,
@@ -68,7 +70,7 @@ export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[]
                             newFileName: newFileName,
 
                             compressionRatio: fileSizeRate,
-                            quality: 75,
+                            quality: quality,
                             scale: 100,
                             rotate: 0,
                             bgSwitch: '--BLACK-RGB',
@@ -87,7 +89,7 @@ export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[]
                 }
             }
 
-            newCanvas.toBlob(blobCallback(fileName), mimeType, 0.75);
+            newCanvas.toBlob(blobCallback(fileName), mimeType, firstQuality);
         }
     }
 }

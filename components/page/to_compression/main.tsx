@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 // Hooks
 import { useEffect } from 'react'
 import useModal from '@/hooks/useModal'
@@ -15,6 +16,7 @@ import { dragover, dragleave, fileSelect } from '@/functions/img_comp/dnd'
 import { fileConversion } from '@/functions/img_comp/fileConversion'
 import { fileDelete, fileAllDelete } from '@/functions/img_comp/fileDelete'
 import { zipDownload } from '@/functions/img_comp/zipDownload'
+import { fileTypeJudgment } from '@/functions/img_comp/fileType'
 
 // Style
 import Styles from './main.module.scss'
@@ -22,10 +24,6 @@ import Styles from './main.module.scss'
 // Type
 type Props = {
     path: string
-}
-
-type pageInfo = {
-    title: string
 }
 
 export default function Main({ path }: Props) {
@@ -40,6 +38,7 @@ export default function Main({ path }: Props) {
         title: '',
         logo: '',
         compType: '',
+        firstQuality: 0,
     };
 
     
@@ -54,6 +53,7 @@ export default function Main({ path }: Props) {
                 title: '画像を圧縮',
                 logo: '/comp_logo.svg',
                 compType: path,
+                firstQuality: 0.75,
             };
             break;
         case 'to_webp':
@@ -64,7 +64,8 @@ export default function Main({ path }: Props) {
             pageInfo = {
                 title: 'WebPに変換',
                 logo: '/webp_logo.svg',
-                compType: 'image/webp'
+                compType: 'image/webp',
+                firstQuality: 0.75,
             };
             break;
         case 'to_avif':
@@ -75,7 +76,8 @@ export default function Main({ path }: Props) {
             pageInfo = {
                 title: 'AVIFに変換',
                 logo: '/avif_logo.svg',
-                compType: 'image/avif'
+                compType: 'image/avif',
+                firstQuality: 0.3
             };
             break;
         default:
@@ -85,7 +87,7 @@ export default function Main({ path }: Props) {
      * UseEffect
      */
     useEffect(() => {
-        fileConversion(selectFiles, fileInfoList, setFileInfoList, pageInfo.compType);
+        fileConversion(selectFiles, fileInfoList, setFileInfoList, pageInfo.compType, pageInfo.firstQuality);
 
         // 再レンダリング時にファイルが追加されないよう処理が終わったら空にしておく
         if(selectFiles.length !== 0){
@@ -107,7 +109,7 @@ export default function Main({ path }: Props) {
                 onDrop={fileSelect()}
             >
                 <div className={Styles.title_wrap}>
-                    <Image className={Styles.title_img} src={pageInfo.logo} alt={pageInfo.title} width={1} height={1} priority />
+                    <img className={Styles.title_img} src={pageInfo.logo} alt={pageInfo.title} width="1" height="1" />
                     <h1 className={Styles.title}>{pageInfo.title}</h1>
                 </div>
                 <p className={Styles.sub_title}>JPG/PNG/GIF/SVGに対応</p>
@@ -164,7 +166,7 @@ export default function Main({ path }: Props) {
                                         </div>
                                         <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
                                         <div className={Styles.file_info_data}>
-                                            <p className={Styles.file_info_data_text}>WEBP</p>
+                                            <p className={Styles.file_info_data_text}>{(pageInfo.compType == 'to_compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>
                                             <p className={Styles.file_info_data_size}>{fileInfo.newFileSize}</p>
                                         </div>
                                         <p className={Styles.file_info_data_ratio}>{fileInfo.compressionRatio}%</p>
@@ -175,7 +177,7 @@ export default function Main({ path }: Props) {
                     </div>
                 }
 
-                {isVisible && <Setting fileId={isVisible} />}
+                {isVisible && <Setting fileId={isVisible} pageInfo={pageInfo} />}
 
                 <p className={Styles.conversion_text}>これまでに<span>1234567</span>ファイル変換しました。</p>
                 {draggingStart && <div className={Styles.drop_area} >ここにドラッグ＆ドロップ</div>}

@@ -1,7 +1,8 @@
 // ファイル情報を格納するState用
 interface fileInfoList {
-    id: number;
-    selectFileSizebyte: number;
+    id: number,
+    selectFileSizebyte: number,
+    selectFileMimeType: string,
 
     originalFileUrl: string,
     originalFileName: string,
