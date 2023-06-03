@@ -4,7 +4,7 @@ import JSZip from 'jszip';
 /**
  * ZIPファイルで一括ダウンロード機能
  */
-export async function zipDownload(fileInfoList: fileInfoList[]) {
+export async function zipDownload(fileInfoList: fileInfoList[], compType: string) {
     // JSZip に追加するために非同期リクエストを Promise で wrap
     const imagePromises = fileInfoList.map((fileInfo) =>
             new Promise((resolve) => {
@@ -31,11 +31,11 @@ export async function zipDownload(fileInfoList: fileInfoList[]) {
 
     // すべての画像が取得できたら zip 生成
     const images = await Promise.all(imagePromises);
-    generateImagesZip(images, fileInfoList.length);
+    generateImagesZip(images, fileInfoList.length, compType);
 }
 
 // zip ファイルで画像をダウンロード
-function generateImagesZip(images: any, fileLength: number) {
+function generateImagesZip(images: any, fileLength: number, compType: string) {
     // 型定義がわからずany
     const zip = new JSZip();
 
@@ -54,7 +54,7 @@ function generateImagesZip(images: any, fileLength: number) {
         // blob から URL を生成
         const dataUrl = URL.createObjectURL(blob);
         dlLink.href = dataUrl;
-        dlLink.download = `${fileLength}件のWebP.zip`;
+        dlLink.download = (compType == 'to_compression') ? `${fileLength}件の圧縮画像.zip` : `${fileLength}件のWebP.zip`;
 
         // 設置/クリック/削除
         document.body.insertAdjacentElement('beforeend', dlLink);

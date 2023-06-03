@@ -1,0 +1,39 @@
+/* eslint-disable @next/next/no-img-element */
+// React
+import { useRef } from 'react'
+
+// Component
+// import Image from 'next/image'
+
+// Style
+import Styles from './setting.module.scss'
+
+// Type
+type Props = {
+    tooltipText: string,
+    src: string,
+}
+
+export default function ToolTip(props: Props) {
+    const ref = useRef<HTMLDivElement>(null);
+
+    const handleMouseEnter = () => {
+        if (!ref.current) return;
+        ref.current.style.opacity = '1';
+        ref.current.style.visibility = 'visible';
+    };
+
+    const handleMouseLeave = () => {
+        if (!ref.current) return;
+        ref.current.style.opacity = '0';
+        ref.current.style.visibility = 'hidden';
+    };
+
+    return (
+        <>
+            {/* <Image className={Styles.icon} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} src={props.src} alt={props.tooltipText} width={1} height={1} priority /> */}
+            <img className={Styles.icon} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} src={props.src} alt={props.tooltipText} width={1} height={1} />
+            <p className={Styles.title} ref={ref}>{props.tooltipText}</p>
+        </>
+    )
+}

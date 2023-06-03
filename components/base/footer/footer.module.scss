@@ -1,61 +1,95 @@
 .container{
     background-color: var(--BLACK);
-    border-top-right-radius: 5rem;
-    border-top-left-radius: 5rem;
-    padding: var(--Margin96) 4% var(--Margin56);
+    border-top-right-radius: 50px;
+    border-top-left-radius: 50px;
+    padding: 56px 4% 56px;
 }
 
-.title_inner{
-    width: fit-content;
-    position: relative;
-}
+// .title_inner{
+//     width: fit-content;
+//     position: relative;
+// }
 
-.title{
-    color: var(--WHITE);
-    font-size: var(--Heading-H1);
-    font-weight: 700;
-    line-height: 1.2;
-}
+// .title{
+//     color: var(--WHITE);
+//     font-size: var(--Heading-H1);
+//     font-weight: 700;
+//     line-height: 1.2;
+// }
 
-.title_btn{
-    background-color: var(--WHITE);
-    border-radius: 1000px;
-    font-size: var(--Text-Normal);
-    font-weight: 700;
-    padding: var(--Margin24) var(--Margin40);
-    position: absolute;
-    bottom: 0;
-    right: 0;
-}
+// .title_btn{
+//     background-color: var(--WHITE);
+//     border-radius: 1000px;
+//     font-size: var(--Text-Normal);
+//     font-weight: 700;
+//     padding: var(--Margin24) var(--Margin40);
+//     position: absolute;
+//     bottom: 0;
+//     right: 0;
+// }
 
-.bottom_inner{
-    border-top: 1px solid var(--WHITE);
-    margin-top: var(--Margin56);
-    padding-top: var(--Margin56);
-}
+// .bottom_inner{
+//     border-top: 1px solid var(--WHITE);
+//     margin-top: var(--Margin56);
+//     padding-top: var(--Margin56);
+// }
 
 .logo{
     display: block;
-    width: 13%;
+    width: 160px;
     height: auto;
 }
 
 .menu_list{
     display: flex;
     align-items: center;
-    gap: var(--Margin32);
-    margin-top: var(--Margin56);
+    gap: 32px;
+    margin-top: 56px;
 }
 
 .menu{
     color: var(--WHITE);
-    font-size: var(--Text-Normal);
+    font-size: 16px;
     font-weight: 700;
 }
 
 .copyright{
     color: var(--GRAY1);
-    font-size: var(--Text-Small);
+    font-size: 14px;
     font-weight: 500;
-    margin-top: var(--Margin56);
+    margin-top: 56px;
+}
+
+
+@media screen and (max-width: 768px) {
+    .container{
+        padding: 56px 4% 136px;
+    }
+}
+
+
+@media screen and (max-width: 500px) {
+    .container{
+        border-top-right-radius: 25px;
+        border-top-left-radius: 25px;
+        padding: 32px 5% 112px;
+    }
+    
+    .logo{
+        width: 110px;
+    }
+    
+    .menu_list{
+        gap: 16px;
+        margin-top: 24px;
+    }
+    
+    .menu{
+        font-size: 14px;
+    }
+    
+    .copyright{
+        font-size: 16px;
+        margin-top: 24px;
+    }
 }

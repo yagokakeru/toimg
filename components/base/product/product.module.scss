@@ -3,7 +3,7 @@
     border: 1px solid rgba(var(--WHITE-RGB), 0.4);
     border-right-color: rgba(var(--WHITE-RGB), 0.2);
     border-bottom-color: rgba(var(--WHITE-RGB), 0.2);
-    border-radius: 10px;
+    border-radius: 15px;
     box-shadow: 0 0 15px 1px rgba(var(--BLACK-RGB), 0.15);
     backdrop-filter: blur(10px);
     display: flex;
@@ -18,7 +18,7 @@
 .title{
     border-right: 2px solid var(--GRAY4);
     color: var(--BLACK);
-    font-size: var(--Text-Normal);
+    font-size: 16px;
     font-weight: 700;
     padding-top: 24px;
     padding-bottom: 24px;
@@ -52,12 +52,41 @@
     box-shadow: 0 0 15px 1px rgba(var(--BLACK-RGB), 0.15);
     backdrop-filter: blur(10px);
     color: var(--BLACK);
-    font-size: var(--Text-Small);
+    font-size: 12px;
     font-weight: 500;
+    opacity: 0;
     padding: 8px 8px;
+    visibility: hidden;
     white-space: nowrap;
     position: absolute;
     top: -125%;
     left: 50%;
     transform: translateX(-50%);
+}
+
+
+
+@media screen and (max-width: 500px) {
+    .container{
+        border-radius: 10px;
+        padding: 4px 16px;
+        bottom: 3.6%;
+    }
+    
+    .title{
+        font-size: 14px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        padding-right: 16px;
+    }
+    
+    .nav{
+        margin-left: 16px;
+        width: 30px;
+    }
+    
+    .nav_text{
+        font-size: 10px;
+        top: -155%;
+    }
 }

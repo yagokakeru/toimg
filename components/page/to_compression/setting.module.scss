@@ -147,7 +147,9 @@
             color: var(--WHITE);
             font-size: 10px;
             font-weight: 500;
+            opacity: 0;
             padding: 8px;
+            visibility: hidden;
             white-space: nowrap;
             position: absolute;
             top: -110%;
@@ -309,5 +311,113 @@
         font-weight: 700;
         margin-left: 16px;
         padding: 8px;
+    }
+}
+
+
+
+
+@media screen and (max-width: 1024px) {
+    .status{
+        bottom: 20%;
+    }
+}
+
+
+
+
+@media screen and (max-width: 500px) {
+    .bar{
+
+        .icon{
+            width: 50px;
+        }
+    }
+    
+    .close{
+        width: 30px;
+        top: 3%;
+        right: 5%;
+    }
+    
+    .before_text,
+    .after_text{
+        border-radius: 5px;
+        font-size: 20px;
+        top: 11%;
+    }
+    .before_text{
+        left: 5%;
+    }
+    .after_text{
+        right: 5%;
+    }
+    
+    .menu{
+        border-radius: 10px;
+        padding: 8px 16px;
+        bottom: 4%;
+    
+        .box{
+            gap: 8px;
+    
+            &:nth-child(n+2){
+                margin-left: 16px;
+                padding-left: 16px;
+            }
+        }
+    
+        .btn{
+            width: 25px;
+    
+            .title{
+                top: -160%;
+            }
+        }
+    
+        .label{
+            width: 60px;
+            height: 30px;
+    
+            .input{
+                font-size: 16px;
+            }
+    
+            .text{
+                font-size: 16px;
+            }
+        }
+    }
+    
+    .status{
+        border-bottom-left-radius: 10px;
+        border-top-left-radius: 10px;
+        padding: 16px;
+        width: 280px;
+        bottom: 17%;
+    }
+    
+    .quality{
+    
+        .text{
+            font-size: 14px;
+        }
+    
+        .label{
+            width: 50px;
+            height: 30px;
+        }
+    
+        .input{
+            font-size: 16px;
+        }
+    }
+    
+    .result{
+    
+        .arrow{
+            margin-left: 8px;
+            margin-right: 8px;
+        }
     }
 }

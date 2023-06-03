@@ -1,15 +1,17 @@
 /* eslint-disable @next/next/no-img-element */
 // Hooks
 import { useEffect } from 'react'
+import { useRouter } from 'next/router'
 import useModal from '@/hooks/useModal'
 
 // Recoil
-import { useRecoilState } from 'recoil';
-import { DraggingStart, SelectFiles, FileInfoList } from '@/recoil/globalState';
+import { useRecoilState } from 'recoil'
+import { DraggingStart, SelectFiles, FileInfoList } from '@/recoil/globalState'
 
 // Component
-import Image from 'next/image'
-import Setting from '@/components/page/to_compression/setting';
+// import Image from 'next/image'
+import Setting from '@/components/page/to_compression/setting'
+import GoogleAdsense from '@/components/ui/googleAdsense/googleAdsense'
 
 // Function
 import { dragover, dragleave, fileSelect } from '@/functions/img_comp/dnd'
@@ -30,6 +32,7 @@ export default function Main({ path }: Props) {
     /**
      * Setting
      */
+    const router = useRouter();
     const [ draggingStart ] = useRecoilState(DraggingStart);
     const [ selectFiles, setSelectFiles ] = useRecoilState(SelectFiles);
     const [ fileInfoList, setFileInfoList ] = useRecoilState(FileInfoList);
@@ -41,7 +44,6 @@ export default function Main({ path }: Props) {
         firstQuality: 0,
     };
 
-    
     const root = (process.browser) && document.querySelector(':root') as any;
     switch(path) {
         case 'to_compression':
@@ -68,18 +70,18 @@ export default function Main({ path }: Props) {
                 firstQuality: 0.75,
             };
             break;
-        case 'to_avif':
-            root.style.setProperty('--COMP-MAIN', '#FF003F');
-            root.style.setProperty('--COMP-DARK', '#210008');
-            root.style.setProperty('--COMP-LIGTH', '#F2E6E9');
-            root.style.setProperty('--COMP-MAIN-RGB', '255, 0, 63');
-            pageInfo = {
-                title: 'AVIFに変換',
-                logo: '/avif_logo.svg',
-                compType: 'image/avif',
-                firstQuality: 0.3
-            };
-            break;
+        // case 'to_avif':
+        //     root.style.setProperty('--COMP-MAIN', '#FF003F');
+        //     root.style.setProperty('--COMP-DARK', '#210008');
+        //     root.style.setProperty('--COMP-LIGTH', '#F2E6E9');
+        //     root.style.setProperty('--COMP-MAIN-RGB', '255, 0, 63');
+        //     pageInfo = {
+        //         title: 'AVIFに変換',
+        //         logo: '/avif_logo.svg',
+        //         compType: 'image/avif',
+        //         firstQuality: 0.3
+        //     };
+        //     break;
         default:
     }
 
@@ -95,7 +97,10 @@ export default function Main({ path }: Props) {
         }
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectFiles]);
-
+    
+    useEffect(() => {
+        setFileInfoList([]);
+    }, [router.query.imageConversion, setFileInfoList]);
 
     /**
      * Render
@@ -115,6 +120,7 @@ export default function Main({ path }: Props) {
                 <p className={Styles.sub_title}>JPG/PNG/GIF/SVGに対応</p>
 
                 {(fileInfoList.length < 1) &&
+                <>
                     <div className={Styles.default_container}>
                         <p className={Styles.drag_text}>画像をドラッグ＆ドロップ</p>
                         <p className={Styles.drag_sub_text}>もしくは</p>
@@ -123,23 +129,31 @@ export default function Main({ path }: Props) {
                             <input className={Styles.input} name="myFile[]" type="file" accept=".png, .jpg, .jpeg, .gif, .svg" multiple onChange={fileSelect()} />
                         </label>
                     </div>
+                    <div className={Styles.default_left_ads}>
+                        <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8316087999'} style={{display: 'block'}} />
+                    </div>
+                </>
+
                 }
 
                 {(fileInfoList.length >= 1) && 
                     <div className={Styles.select_container}>
                         <div className={Styles.btn_wrap}>
                             <button className={Styles.btn} onClick={() => fileAllDelete(setFileInfoList)}>
-                                <Image className={Styles.btn_img} src="/delete_icon.svg" alt="すべて削除" width={1} height={1} priority />
+                                {/* <Image className={Styles.btn_img} src="/delete_icon.svg" alt="すべて削除" width={1} height={1} priority /> */}
+                                <img className={Styles.btn_img} src="/delete_icon.svg" alt="すべて削除" width={1} height={1} />
                                 <p className={Styles.btn_text}>すべて削除</p>
                             </button>
                             <label className={Styles.btn}>
-                                <Image className={Styles.btn_img} src="/plus_icon.svg" alt="画像を追加" width={1} height={1} priority />
+                                {/* <Image className={Styles.btn_img} src="/plus_icon.svg" alt="画像を追加" width={1} height={1} priority /> */}
+                                <img className={Styles.btn_img} src="/plus_icon.svg" alt="画像を追加" width={1} height={1} />
                                 <p className={Styles.btn_text}>画像を追加</p>
                                 <p className={Styles.btn_number}>{fileInfoList.length}</p>
                                 <input className={Styles.input} name="File[]" type="file" accept=".png, .jpg, .jpeg, .gif, .svg" multiple onChange={fileSelect()} />
                             </label>
-                            <button className={Styles.btn} onClick={() => zipDownload(fileInfoList)}>
-                                <Image className={Styles.btn_img} src="/download_white_icon.svg" alt="一括ダウンロード" width={1} height={1} priority />
+                            <button className={Styles.btn} onClick={() => zipDownload(fileInfoList, pageInfo.compType)}>
+                                {/* <Image className={Styles.btn_img} src="/download_white_icon.svg" alt="一括ダウンロード" width={1} height={1} priority /> */}
+                                <img className={Styles.btn_img} src="/download_white_icon.svg" alt="一括ダウンロード" width={1} height={1} />
                                 <p className={Styles.btn_text}>一括ダウンロード</p>
                             </button>
                         </div>
@@ -149,22 +163,27 @@ export default function Main({ path }: Props) {
                                 <div className={Styles.file_inner} key={index}>
                                     <div className={Styles.file_btn_box}>
                                         <div className={Styles.file_btn} onClick={() => setIsVisible(fileInfo.id)}>
-                                            <Image className={Styles.file_btn_img} src="/setting_icon.svg" alt="詳細設定" width={1} height={1} priority />
+                                            {/* <Image className={Styles.file_btn_img} src="/setting_icon.svg" alt="詳細設定" width={1} height={1} priority /> */}
+                                            <img className={Styles.file_btn_img} src="/setting_icon.svg" alt="詳細設定" width={1} height={1} />
                                         </div>
                                         <a className={Styles.file_btn} href={fileInfo.newFileUrl} download={fileInfo.newFileName}>
-                                            <Image className={Styles.file_btn_img} src="/download_gray_icon.svg" alt="個別ダウンロード" width={1} height={1} priority />
+                                            {/* <Image className={Styles.file_btn_img} src="/download_gray_icon.svg" alt="個別ダウンロード" width={1} height={1} priority /> */}
+                                            <img className={Styles.file_btn_img} src="/download_gray_icon.svg" alt="個別ダウンロード" width={1} height={1} />
                                         </a>
                                         <div className={Styles.file_btn} onClick={() => fileDelete(fileInfo.id, fileInfoList, setFileInfoList)}>
-                                            <Image className={Styles.file_btn_img} src="/delete_icon.svg" alt="削除" width={1} height={1} priority />
+                                            {/* <Image className={Styles.file_btn_img} src="/delete_icon.svg" alt="削除" width={1} height={1} priority /> */}
+                                            <img className={Styles.file_btn_img} src="/delete_icon.svg" alt="削除" width={1} height={1} />
                                         </div>
                                     </div>
-                                    <Image className={Styles.file_img} src={fileInfo.newFileUrl} alt="ファイル" width={16} height={11} priority />
+                                    {/* <Image className={Styles.file_img} src={fileInfo.newFileUrl} alt="ファイル" width={16} height={11} priority /> */}
+                                    <img className={Styles.file_img} src={fileInfo.newFileUrl} alt="ファイル" width={16} height={11} />
                                     <div className={Styles.file_info_box}>
                                         <div className={Styles.file_info_data}>
                                             <p className={Styles.file_info_data_text}>{fileInfo.originFileType}</p>
                                             <p className={Styles.file_info_data_size}>{fileInfo.originFileSize}</p>
                                         </div>
-                                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority />
+                                        {/* <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} priority /> */}
+                                        <img className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} />
                                         <div className={Styles.file_info_data}>
                                             <p className={Styles.file_info_data_text}>{(pageInfo.compType == 'to_compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>
                                             <p className={Styles.file_info_data_size}>{fileInfo.newFileSize}</p>
@@ -177,9 +196,9 @@ export default function Main({ path }: Props) {
                     </div>
                 }
 
-                {isVisible && <Setting fileId={isVisible} pageInfo={pageInfo} />}
+                {(isVisible !== 0) && <Setting fileId={isVisible} pageInfo={pageInfo} />}
 
-                <p className={Styles.conversion_text}>これまでに<span>1234567</span>ファイル変換しました。</p>
+                {/* <p className={Styles.conversion_text}>これまでに<span>1234567</span>ファイル変換しました。</p> */}
                 {draggingStart && <div className={Styles.drop_area} >ここにドラッグ＆ドロップ</div>}
             </section>
         </>

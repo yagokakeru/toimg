@@ -1,9 +1,9 @@
+/* eslint-disable @next/next/no-img-element */
 import { useState } from 'react'
 
-import Image from 'next/image'
+// import Image from 'next/image'
 
 import Default from './default'
-import Select from './select'
 import Setting from './setting'
 
 import Styles from './index.module.scss'
@@ -65,7 +65,8 @@ export default function Index() {
                 onDrop={drop}
             >
                 <div className={Styles.title_wrap}>
-                    <Image className={Styles.title_img} src="/comp_logo.svg" alt="画像を圧縮" width={1} height={1} priority />
+                    {/* <Image className={Styles.title_img} src="/comp_logo.svg" alt="画像を圧縮" width={1} height={1} priority /> */}
+                    <img className={Styles.title_img} src="/comp_logo.svg" alt="画像を圧縮" width={1} height={1} />
                     <h1 className={Styles.title}>画像を圧縮</h1>
                 </div>
                 <p className={Styles.sub_title}>JPG/PNG/GIF/SVGに対応</p>

@@ -88,7 +88,6 @@ export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[]
                     }
                 }
             }
-
             newCanvas.toBlob(blobCallback(fileName), mimeType, firstQuality);
         }
     }

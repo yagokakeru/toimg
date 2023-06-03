@@ -1,7 +1,7 @@
 .container{
     display: flex;
     flex-direction: column;
-    width: 1.5%;
+    width: 20px;
     position: fixed;
     top: 15%;
     right: 5%;
@@ -9,7 +9,7 @@
 
 .text{
     color: var(--GRAY1);
-    font-size: var(--Text-Normal);
+    font-size: 16px;
     writing-mode: vertical-rl;
 }
 
@@ -19,7 +19,7 @@
 
 .img{
     display: block;
-    margin-top: 40%;
+    margin-top: 8px;
     width: 100%;
     height: auto;
 }
