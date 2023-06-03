@@ -55,7 +55,7 @@ export default function Main({ path }: Props) {
                 title: '画像を圧縮',
                 logo: '/comp_logo.svg',
                 compType: path,
-                firstQuality: 0.75,
+                firstQuality: 0.65,
             };
             break;
         case 'to_webp':

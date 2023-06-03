@@ -11,14 +11,22 @@ import { fileTypeJudgment } from '@/functions/img_comp/fileType'
  * stateにファイル情報を追加する
  */
 export function qualityUpdate(eTargetVal: string, modalContent: fileInfoList[],  setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number, compType: string){
-    const quality = qualityMinMax(Number(eTargetVal));
+    // const quality = qualityMinMax(Number(eTargetVal));
+    const quality = eTargetVal;
     setFileInfoList((prevState) => prevState.map((obj) =>  (obj.id == fileId ? { ...obj, quality: quality } : obj)));
 
     let timeout;
     clearTimeout(timeout);
     timeout = setTimeout(() => {
-        qualityChange(quality, modalContent, setFileInfoList, fileId, compType)
+        qualityChange(qualityMinMax(Number(quality)), modalContent, setFileInfoList, fileId, compType)
     }, 500);
+}
+
+export function qualityBlur(eTargetVal: string, modalContent: fileInfoList[],  setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number, compType: string) {
+    const quality = qualityMinMax(Number(eTargetVal));
+    setFileInfoList((prevState) => prevState.map((obj) =>  (obj.id == fileId ? { ...obj, quality: String(quality) } : obj)));
+
+    qualityChange(quality, modalContent, setFileInfoList, fileId, compType)
 }
 
 function qualityChange(quality: number, modalContent: fileInfoList[], setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number, compType: string) {
@@ -71,7 +79,8 @@ function qualityChange(quality: number, modalContent: fileInfoList[], setFileInf
     }
 }
 
-function qualityMinMax(qualityNum: number): number {
+export function qualityMinMax(qualityNum: number): number {
+    console.log(`qualityNum:${qualityNum}`);
     if (qualityNum > 100) {
         return 100;
     } else if (qualityNum < 1) {

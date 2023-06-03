@@ -18,9 +18,9 @@ import ToolTip from './toolTip'
 // Function
 import { fileChange } from '@/functions/img_comp/fileChange'
 import { compBarDndStart } from '@/functions/img_comp/slideBar'
-import { scaleChange, scaleUp, scaleDown, scaleMousewheel, scaleInputSwich } from '@/functions/img_comp/scale'
+import { scaleChange, scaleBlur, scaleUp, scaleDown, scaleMousewheel, scaleInputSwich, scaleMinMax } from '@/functions/img_comp/scale'
 import { bgSwitch } from '@/functions/img_comp/bgSwitch'
-import { qualityUpdate } from '@/functions/img_comp/quality'
+import { qualityUpdate, qualityBlur, qualityMinMax } from '@/functions/img_comp/quality'
 import { fileTypeJudgment } from '@/functions/img_comp/fileType'
 
 // Style
@@ -46,13 +46,14 @@ export default function Setting({ fileId, pageInfo }: Props) {
     const [isScaleVisible, setIsScaleVisible] = useState(false);
 
     const modalContent = fileInfoList.filter((fileInfo) => fileInfo.id == fileId);
-    const scaleStyle = modalContent[0].scale / 100;
+    const scaleStyle = scaleMinMax(Number(modalContent[0].scale)) / 100;
     const rotateStyle = modalContent[0].rotate;
     const bgStyle = modalContent[0].bgSwitch;
     const widthStyle = modalContent[0].width;
     const barLeftStyle = modalContent[0].barLeft;
     const fileClipPathStyle = modalContent[0].fileClipPath;
-    const qualityStyle = modalContent[0].quality;
+    const qualityStyle = qualityMinMax(Number(modalContent[0].quality));
+    console.log(`qualityStyle:${qualityStyle}`);
 
     /**
      * Function
@@ -119,6 +120,7 @@ export default function Setting({ fileId, pageInfo }: Props) {
                     className={Styles.bar}
                     css={Bar}
                     onMouseDown={compBarDndStart(fileId, setFileInfoList)}
+                    onTouchStart={compBarDndStart(fileId, setFileInfoList)}
                 >
                     {/* <Image className={Styles.icon} src="/comp_bar_icon.svg" alt='<>' width={1} height={1} priority /> */}
                     <img className={Styles.icon} src="/comp_bar_icon.svg" alt='<>' width={1} height={1} />
@@ -138,7 +140,7 @@ export default function Setting({ fileId, pageInfo }: Props) {
                         </div>
                         <label className={Styles.label}>
                             {!isScaleVisible && <p className={Styles.text} data-scale-visible='true'>{modalContent[0].scale}<span>%</span></p>}
-                            {isScaleVisible && <input className={Styles.input} name="scale" type="number" min={1} max={10000} step={1} onChange={(event) => scaleChange(event.target.value,setFileInfoList, fileId)} value={modalContent[0].scale} data-scale-visible='true' />}
+                            {isScaleVisible && <input className={Styles.input} name="scale" type="number" min={1} max={10000} step={1} onChange={(event) => scaleChange(event.target.value,setFileInfoList, fileId)} onBlur={(event) => scaleBlur(event.target.value,setFileInfoList, fileId)} value={modalContent[0].scale} data-scale-visible='true' />}
                         </label>
                         <div className={Styles.btn} onClick={() => scaleDown(modalContent[0].scale, setFileInfoList, fileId)}>
                             {/* <Image className={Styles.icon} src="/minus_icon.svg" alt='-' width={1} height={1} priority />
@@ -179,6 +181,7 @@ export default function Setting({ fileId, pageInfo }: Props) {
                                 step="1"
                                 value={modalContent[0].quality}
                                 onChange={(event) => qualityUpdate(event.target.value, modalContent, setFileInfoList, fileId, pageInfo.compType)}
+                                onBlur={(event) => {qualityBlur(event.target.value, modalContent, setFileInfoList, fileId, pageInfo.compType)}}
                             />
                         </label>
                         <input
@@ -189,7 +192,7 @@ export default function Setting({ fileId, pageInfo }: Props) {
                             min="1"
                             max="100"
                             step="1"
-                            value={modalContent[0].quality}
+                            value={qualityMinMax(Number(modalContent[0].quality))}
                             onChange={(event) => qualityUpdate(event.target.value, modalContent, setFileInfoList, fileId, pageInfo.compType)}
                         />
                     </div>

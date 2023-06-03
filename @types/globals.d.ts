@@ -14,8 +14,8 @@ interface fileInfoList {
     newFileName: string,
 
     compressionRatio: string,
-    quality: number,
-    scale: number,
+    quality: string,
+    scale: string,
     rotate: number,
     bgSwitch: string,
     width: number,

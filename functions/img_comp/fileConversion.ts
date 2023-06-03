@@ -71,7 +71,7 @@ export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[]
 
                             compressionRatio: fileSizeRate,
                             quality: quality,
-                            scale: 100,
+                            scale: '100',
                             rotate: 0,
                             bgSwitch: '--BLACK-RGB',
                             width: 30,
