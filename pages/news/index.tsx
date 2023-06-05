@@ -1,6 +1,10 @@
+// Component
 import Link from 'next/link'
 
 export default function News() {
+    /**
+     * Render
+     */
     return (
         <>
             <h1>ニュース一覧</h1>

@@ -1,11 +1,13 @@
+// React
 import { Dispatch, SetStateAction } from 'react'
+
+// Recoil
 import { SetterOrUpdater } from 'recoil'
 
 /**
  * スケール処理
  */
 export function scaleChange(eTargetVal: string, setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number) {
-    // const scaleVal = scaleMinMax(Number(eTargetVal));
     const scaleVal = eTargetVal;
     setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: scaleVal } : obj)));
 }

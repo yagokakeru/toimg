@@ -1,3 +1,4 @@
+// Component
 import Headmeta from '@/components/base/head'
 import Header from '@/components/base/header/header'
 import Footer from '@/components/base/footer/footer'
@@ -6,6 +7,9 @@ import Contents from '@/components/page/home/index'
 
 
 export default function Home() {
+	/**
+     * Render
+     */
 	return (
 		<>
 			<Headmeta pageName={undefined} pagePath={'/'} />

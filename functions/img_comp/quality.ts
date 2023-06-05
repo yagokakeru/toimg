@@ -4,14 +4,12 @@ import { SetterOrUpdater } from 'recoil'
 // Function
 import { byteUnitChange } from '@/functions/img_comp/fileSize'
 import { compressionRatio } from '@/functions/img_comp/compressionRatio'
-import { fileTypeJudgment } from '@/functions/img_comp/fileType'
 
 /**
  * クオリティ変更時のファイル変換関数
  * stateにファイル情報を追加する
  */
 export function qualityUpdate(eTargetVal: string, modalContent: fileInfoList[],  setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number, compType: string){
-    // const quality = qualityMinMax(Number(eTargetVal));
     const quality = eTargetVal;
     setFileInfoList((prevState) => prevState.map((obj) =>  (obj.id == fileId ? { ...obj, quality: quality } : obj)));
 

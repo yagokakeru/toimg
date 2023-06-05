@@ -1,6 +1,8 @@
+// Recoil
 import { useRecoilState, SetterOrUpdater } from 'recoil'
 import { ModalVisibilityState } from '@/recoil/globalState'
 
+// Type
 type Response = [
     number,
     SetterOrUpdater<number>

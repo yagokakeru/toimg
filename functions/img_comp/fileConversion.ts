@@ -1,7 +1,6 @@
 // React
 import { Dispatch, SetStateAction } from 'react'
 
-
 // Function
 import { byteUnitChange } from '@/functions/img_comp/fileSize'
 import { fileTypeJudgment } from '@/functions/img_comp/fileType'
@@ -70,7 +69,7 @@ export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[]
                             newFileName: newFileName,
 
                             compressionRatio: fileSizeRate,
-                            quality: quality,
+                            quality: String(quality),
                             scale: '100',
                             rotate: 0,
                             bgSwitch: '--BLACK-RGB',

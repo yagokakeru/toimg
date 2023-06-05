@@ -12,7 +12,6 @@ import { useRecoilState } from 'recoil'
 import { FileInfoList } from '@/recoil/globalState'
 
 // Component
-// import Image from 'next/image'
 import ToolTip from './toolTip'
 
 // Function
@@ -54,11 +53,6 @@ export default function Setting({ fileId, pageInfo }: Props) {
     const fileClipPathStyle = modalContent[0].fileClipPath;
     const qualityStyle = qualityMinMax(Number(modalContent[0].quality));
     console.log(`qualityStyle:${qualityStyle}`);
-
-    /**
-     * Function
-     */
-
 
     /**
      * Styles
@@ -122,11 +116,9 @@ export default function Setting({ fileId, pageInfo }: Props) {
                     onMouseDown={compBarDndStart(fileId, setFileInfoList)}
                     onTouchStart={compBarDndStart(fileId, setFileInfoList)}
                 >
-                    {/* <Image className={Styles.icon} src="/comp_bar_icon.svg" alt='<>' width={1} height={1} priority /> */}
                     <img className={Styles.icon} src="/comp_bar_icon.svg" alt='<>' width={1} height={1} />
                 </div>
                 <div className={Styles.close} onClick={() => setIsVisible(0)}>
-                    {/* <Image className={Styles.icon} src="/delete_icon.svg" alt='×' width={1} height={1} priority /> */}
                     <img className={Styles.icon} src="/delete_icon.svg" alt='×' width={1} height={1} />
                 </div>
                 <p className={Styles.before_text}>{modalContent[0].originFileType}</p>
@@ -134,8 +126,6 @@ export default function Setting({ fileId, pageInfo }: Props) {
                 <div className={Styles.menu}>
                     <div className={Styles.box}>
                         <div className={Styles.btn} onClick={() => scaleUp(modalContent[0].scale, setFileInfoList, fileId)}>
-                            {/* <Image className={Styles.icon} src="/plus_icon.svg" alt='+' width={1} height={1} priority />
-                            <p className={Styles.title}>拡大</p> */}
                             <ToolTip tooltipText={'拡大'} src={'/plus_icon.svg'} />
                         </div>
                         <label className={Styles.label}>
@@ -143,27 +133,19 @@ export default function Setting({ fileId, pageInfo }: Props) {
                             {isScaleVisible && <input className={Styles.input} name="scale" type="number" min={1} max={10000} step={1} onChange={(event) => scaleChange(event.target.value,setFileInfoList, fileId)} onBlur={(event) => scaleBlur(event.target.value,setFileInfoList, fileId)} value={modalContent[0].scale} data-scale-visible='true' />}
                         </label>
                         <div className={Styles.btn} onClick={() => scaleDown(modalContent[0].scale, setFileInfoList, fileId)}>
-                            {/* <Image className={Styles.icon} src="/minus_icon.svg" alt='-' width={1} height={1} priority />
-                            <p className={Styles.title}>縮小</p> */}
                             <ToolTip tooltipText={'縮小'} src={'/minus_icon.svg'} />
                         </div>
                     </div>
                     <div className={Styles.box}>
                         <div className={Styles.btn} onClick={() => fileChange(modalContent, setFileInfoList, fileId)}>
-                            {/* <Image className={Styles.icon} src="/rotate_icon.svg" alt='回転' width={1} height={1} priority />
-                            <p className={Styles.title}>回転</p> */}
                             <ToolTip tooltipText={'回転'} src={'/rotate_icon.svg'} />
                         </div>
                         <div className={Styles.btn} onClick={() => bgSwitch(modalContent[0].bgSwitch, setFileInfoList, fileId)}>
-                            {/* <Image className={Styles.icon} src="/background_icon.svg" alt='背景切り替え' width={1} height={1} priority />
-                            <p className={Styles.title}>背景切り替え</p> */}
                             <ToolTip tooltipText={'背景切り替え'} src={'/background_icon.svg'} />
                         </div>
                     </div>
                     <div className={Styles.box}>
                         <a className={`${Styles.btn} ${Styles.gray}`} href={modalContent[0].newFileUrl} download={modalContent[0].newFileName}>
-                            {/* <Image className={Styles.icon} src="/download_gray_icon.svg" alt='個別でダウンロード' width={1} height={1} priority />
-                            <p className={Styles.title}>個別でダウンロード</p> */}
                             <ToolTip tooltipText={'個別でダウンロード'} src={'/download_gray_icon.svg'} />
                         </a>
                     </div>
@@ -201,7 +183,6 @@ export default function Setting({ fileId, pageInfo }: Props) {
                             <p className={Styles.text}>{modalContent[0].originFileType}</p>
                             <p className={Styles.size}>{modalContent[0].originFileSize}</p>
                         </div>
-                        {/* <Image className={Styles.arrow} src="/right_arrow_white_icon.svg" alt="☛" width={5} height={4} priority /> */}
                         <img className={Styles.arrow} src="/right_arrow_white_icon.svg" alt="☛" width={5} height={4} />
                         <div className={Styles.data}>
                             <p className={Styles.text}>{(pageInfo.compType == 'to_compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>

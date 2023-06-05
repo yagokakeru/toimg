@@ -10,6 +10,9 @@ import Share from '@/components/ui/share/share'
 import Main from '@/components/page/to_compression/main'
 
 export default function imageConversion() {
+    /**
+     * Setting
+     */
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const router = useRouter();
 
@@ -26,6 +29,9 @@ export default function imageConversion() {
         default:
     }
 
+    /**
+     * Render
+     */
     return (
         <>
             <Headmeta pageName={pageName} pagePath={`/${path}/`} />
