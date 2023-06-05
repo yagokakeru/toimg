@@ -16,7 +16,7 @@ import ToolTip from './toolTip'
 
 // Function
 import { fileChange } from '@/functions/img_comp/fileChange'
-import { compBarDndStart } from '@/functions/img_comp/slideBar'
+import { compBarDndStart, compBarTouchStart } from '@/functions/img_comp/slideBar'
 import { scaleChange, scaleBlur, scaleUp, scaleDown, scaleMousewheel, scaleInputSwich, scaleMinMax } from '@/functions/img_comp/scale'
 import { bgSwitch } from '@/functions/img_comp/bgSwitch'
 import { qualityUpdate, qualityBlur, qualityMinMax } from '@/functions/img_comp/quality'
@@ -52,7 +52,6 @@ export default function Setting({ fileId, pageInfo }: Props) {
     const barLeftStyle = modalContent[0].barLeft;
     const fileClipPathStyle = modalContent[0].fileClipPath;
     const qualityStyle = qualityMinMax(Number(modalContent[0].quality));
-    console.log(`qualityStyle:${qualityStyle}`);
 
     /**
      * Styles
@@ -114,7 +113,7 @@ export default function Setting({ fileId, pageInfo }: Props) {
                     className={Styles.bar}
                     css={Bar}
                     onMouseDown={compBarDndStart(fileId, setFileInfoList)}
-                    onTouchStart={compBarDndStart(fileId, setFileInfoList)}
+                    onTouchStart={compBarTouchStart(fileId, setFileInfoList)}
                 >
                     <img className={Styles.icon} src="/comp_bar_icon.svg" alt='<>' width={1} height={1} />
                 </div>

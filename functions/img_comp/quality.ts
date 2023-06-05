@@ -78,7 +78,6 @@ function qualityChange(quality: number, modalContent: fileInfoList[], setFileInf
 }
 
 export function qualityMinMax(qualityNum: number): number {
-    console.log(`qualityNum:${qualityNum}`);
     if (qualityNum > 100) {
         return 100;
     } else if (qualityNum < 1) {
