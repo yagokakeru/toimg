@@ -11,3 +11,14 @@ export async function getDatabase(databaseId: string) {
     });
     return response.results;
 }
+
+export async function getPage(pageId: string) {
+    const response = await notion.pages.retrieve({
+        page_id: pageId
+    });
+    return response;
+}
+
+// export async function getBlocks(blockId: string) {
+//     const response = await notion.blocks
+// }

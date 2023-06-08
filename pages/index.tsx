@@ -29,22 +29,26 @@ export default function Home({ posts }: any) {
 				{posts.map((post: any) => {
 					const date = new Date(post.created_time).toISOString().split('T')[0].replace(/-/g, '.');
 
+					console.log(post);
+
 					return (
 						<>
 							<li key={post.id} style={{marginBottom: '30px'}}>
-								<p>{date}</p>
-								{post.properties.category.multi_select.map((cate: any) => {
-									return (
-										<p key={cate.id}>{cate.name}</p>
-									)
-								})}
-								{post.properties.thumbnail.files.map((file: any) => {
-									return (
-										<img key={file.file.expiry_time} src={file.file.url} alt={post.properties.title.title[0].plain_text} />
-									)
-								})}
-								<p>{post.properties.title.title[0].plain_text}</p>
-								<p>{post.properties.description.rich_text[0].plain_text}</p>
+								<a href={`/news/${post.id}`}>
+									<p>{date}</p>
+									{post.properties.category.multi_select.map((cate: any) => {
+										return (
+											<p key={cate.id}>{cate.name}</p>
+										)
+									})}
+									{post.properties.thumbnail.files.map((file: any) => {
+										return (
+											<img key={file.file.expiry_time} src={file.file.url} alt={post.properties.title.title[0].plain_text} />
+										)
+									})}
+									<p>{post.properties.title.title[0].plain_text}</p>
+									<p>{post.properties.description.rich_text[0].plain_text}</p>
+								</a>
 							</li>
 						</>
 
