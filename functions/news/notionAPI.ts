@@ -19,6 +19,23 @@ export async function getPage(pageId: string) {
     return response;
 }
 
-// export async function getBlocks(blockId: string) {
-//     const response = await notion.blocks
-// }
+export async function getBlocks(blockId: string) {
+    const blocks = [];
+    let cursor;
+
+    while( true ) {
+        const { results, next_cursor } = await notion.blocks.children.list({
+            start_cursor: cursor,
+            block_id: blockId
+        });
+
+        blocks.push(...results);
+
+        if( !next_cursor ) {
+            break;
+        }
+
+        cursor = next_cursor;
+    }
+    return blocks;
+}

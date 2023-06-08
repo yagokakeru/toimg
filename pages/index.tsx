@@ -29,8 +29,6 @@ export default function Home({ posts }: any) {
 				{posts.map((post: any) => {
 					const date = new Date(post.created_time).toISOString().split('T')[0].replace(/-/g, '.');
 
-					console.log(post);
-
 					return (
 						<>
 							<li key={post.id} style={{marginBottom: '30px'}}>
