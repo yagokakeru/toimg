@@ -20,22 +20,28 @@ export async function getPage(pageId: string) {
 }
 
 export async function getBlocks(blockId: string) {
-    const blocks = [];
-    let cursor;
+    const response = await notion.blocks.children.list({
+        block_id: blockId,
+        page_size: 50,
+    });
 
-    while( true ) {
-        const { results, next_cursor } = await notion.blocks.children.list({
-            start_cursor: cursor,
-            block_id: blockId
-        });
+    return response.results;
+    // const blocks = [];
+    // let cursor;
 
-        blocks.push(...results);
+    // while( true ) {
+    //     const { results, next_cursor } = await notion.blocks.children.list({
+    //         start_cursor: cursor,
+    //         block_id: blockId
+    //     });
 
-        if( !next_cursor ) {
-            break;
-        }
+    //     blocks.push(...results);
 
-        cursor = next_cursor;
-    }
-    return blocks;
+    //     if( !next_cursor ) {
+    //         break;
+    //     }
+
+    //     cursor = next_cursor;
+    // }
+    // return blocks;
 }
