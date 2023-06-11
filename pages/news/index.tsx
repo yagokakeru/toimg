@@ -55,6 +55,6 @@ export async function getStaticProps() {
 		props: {
 			posts: database,
 		},
-		revalidate: 1,
+		// revalidate: 1,
 	};
 }

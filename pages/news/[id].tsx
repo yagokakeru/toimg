@@ -1,4 +1,8 @@
+/* eslint-disable jsx-a11y/alt-text */
 /* eslint-disable @next/next/no-img-element */
+// React
+import { Fragment } from 'react'
+
 // Next
 // import { useRouter } from 'next/router'
 
@@ -7,7 +11,60 @@ export const databaseId = process.env.NEXT_PUBLIC_NOTION_DATABASE_ID!
 
 // function
 import { getDatabase, getPage, getBlocks } from '@/functions/news/notionAPI'
-import { renderBlock } from '@/functions/news/renderBlock'
+// import { renderBlock } from '@/functions/news/renderBlock'
+
+export function Text({ text }: any) {
+    if(!text) {
+        return null;
+    }
+
+    return text.map((value: any) => {
+        const { text } = value;
+        return (
+            <span key={text.content}>{text.content}</span>
+        )
+    })
+}
+
+function renderBlock(block: any) {
+    const { type, id } = block;
+    const value = block[type];
+
+    console.log(value);
+    console.log(type);
+
+    switch( type ) {
+        case 'paragraph':
+            return (
+                <p>
+                    <Text text={value.rich_text} />
+                </p>
+            );
+        case 'heading_1':
+            return (
+                <h1>
+                    <Text text={value.rich_text} />
+                </h1>
+            );
+        case 'heading_2':
+            return (
+                <h2>
+                    <Text text={value.rich_text} />
+                </h2>
+            );
+        case 'image':
+            const caption = value.caption ? value.caption[0]?.plain_text : '';
+            return (
+                <img src={value.external.url} alt={caption} />
+            );
+        case 'video':
+            return (
+                <video src={value.file.url}></video>
+            );
+        default:
+            return 'サポートしていない形式';
+    }
+}
 
 export default function NewsSingle({ page, blocks }: any) {
     /**
@@ -22,10 +79,12 @@ export default function NewsSingle({ page, blocks }: any) {
     // console.log(blocks[0]["paragraph"]);
     // console.log(blocks[0]["paragraph"].rich_text);
     // console.log(blocks[0]);
-    console.log(blocks);
-    console.log(page);
+    // console.log(blocks);
+    // console.log(page);
 
     // renderBlock(blocks[0]);
+
+
 
     /**
      * Render
@@ -41,6 +100,13 @@ export default function NewsSingle({ page, blocks }: any) {
                 )})}
             </ul>
             <img src={thumbnail} alt={title} />
+            {blocks.map((block: any) => {
+                return (
+                    <Fragment key={block.id}>
+                        {renderBlock(block)}
+                    </Fragment>
+                );
+            })}
         </>
     )
 }
@@ -48,7 +114,7 @@ export default function NewsSingle({ page, blocks }: any) {
 export async function getStaticPaths() {
     const database = await getDatabase(databaseId);
     return {
-        paths: database.map((page) => ({ params: { id: page.id } })),
+        paths: database.map((page: any) => ({ params: { id: page.id } })),
         fallback: false
     };
 }
@@ -81,6 +147,6 @@ export async function getStaticProps(context: any) {
             // blocks: blocksWithChildren
             blocks
         },
-        revalidate: 1,
+        // revalidate: 1,
     }
 }

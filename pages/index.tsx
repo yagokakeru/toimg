@@ -40,8 +40,10 @@ export default function Home({ posts }: any) {
 										)
 									})}
 									{post.properties.thumbnail.files.map((file: any) => {
+										const src = (file.type === 'file') ? file.file.url : file.external.url;
+										console.log(file);
 										return (
-											<img key={file.file.expiry_time} src={file.file.url} alt={post.properties.title.title[0].plain_text} />
+											<img key={file.name} src={src} alt={post.properties.title.title[0].plain_text} />
 										)
 									})}
 									<p>{post.properties.title.title[0].plain_text}</p>
@@ -67,6 +69,6 @@ export async function getStaticProps() {
 		props: {
 			posts: database,
 		},
-		revalidate: 1,
+		// revalidate: 1,
 	};
 }
