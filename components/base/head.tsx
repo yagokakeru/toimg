@@ -27,7 +27,7 @@ export default function Headmeta({pageName, pagePath}: MetaData) {
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content={`https://toimg.kakechimaru.com${pagePath}`} />
                 <meta property="og:title" content="toimg" />
-                <meta property="og:image" content="https://toimg.kakechimaru.com/ogp.jpg" />
+                <meta property="og:image" content="/ogp.jpg" />
                 <meta property="og:description" content="シンプルで使いやすい画像変換ツール" />
                 <meta property="og:site_name" content="toimg" />
                 <meta property="og:locale" content="ja_JP" />
@@ -40,12 +40,12 @@ export default function Headmeta({pageName, pagePath}: MetaData) {
                 <meta name="twitter:url" content={`https://toimg.kakechimaru.com${pagePath}`} />
                 <meta name="twitter:title" content="toimg" />
                 <meta name="twitter:description" content="" />
-                <meta name="twitter:image" content="https://toimg.kakechimaru.com/ogp.jpg" />
+                <meta name="twitter:image" content="/ogp.jpg" />
 
                 <link rel="canonical" href={`https://toimg.kakechimaru.com${pagePath}`} />
-                <meta name="thumbnail" content="https://toimg.kakechimaru.com/ogp.jpg" />
-                <link rel="icon" type="image/png" href="https://toimg.kakechimaru.com/favicon.ico" />
-                <link rel="apple-touch-icon" href="https://toimg.kakechimaru.com/apple_touch_icon.png" />
+                <meta name="thumbnail" content="/ogp.jpg" />
+                <link rel="icon" type="image/png" href="/favicon.ico" />
+                <link rel="apple-touch-icon" href="/apple_touch_icon.png" />
             </Head>
         </>
     );
