@@ -1,0 +1,15 @@
+.btn{
+    background-color: var(--BLACK);
+    border-radius: 1000px;
+    color: var(--WHITE);
+    font-size: var(--Text-Normal);
+    font-weight: 700;
+    padding: var(--Margin16) var(--Margin32);
+}
+
+@media screen and (max-width: 768px) {
+    .btn{
+        font-size: var(--Text-Small);
+        margin-top: var(--Margin16);
+    }
+}

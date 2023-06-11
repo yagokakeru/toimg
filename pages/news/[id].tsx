@@ -1,10 +1,15 @@
-/* eslint-disable jsx-a11y/alt-text */
-/* eslint-disable @next/next/no-img-element */
 // React
 import { Fragment } from 'react'
 
 // Next
 // import { useRouter } from 'next/router'
+
+// Component
+import Image from 'next/image'
+import Headmeta from '@/components/base/head'
+import Header from '@/components/base/header/header'
+import Footer from '@/components/base/footer/footer'
+import Product from '@/components/base/product/product'
 
 // env
 export const databaseId = process.env.NEXT_PUBLIC_NOTION_DATABASE_ID!
@@ -55,7 +60,7 @@ function renderBlock(block: any) {
         case 'image':
             const caption = value.caption ? value.caption[0]?.plain_text : '';
             return (
-                <img src={value.external.url} alt={caption} />
+                <Image src={value.external.url} width={120} height={63} alt={caption} />
             );
         case 'video':
             return (
@@ -91,6 +96,15 @@ export default function NewsSingle({ page, blocks }: any) {
      */
     return(
         <>
+            <Headmeta pageName={'お知らせ一覧'} pagePath={'/news'} />
+			<Header />
+
+
+
+
+
+
+
             <h1>{title}</h1>
             <p>{date}</p>
             <ul>
@@ -99,7 +113,7 @@ export default function NewsSingle({ page, blocks }: any) {
                     <li key={cate.id}>{cate.name}</li>
                 )})}
             </ul>
-            <img src={thumbnail} alt={title} />
+            <Image src={thumbnail} width={120} height={63} alt={title} />
             {blocks.map((block: any) => {
                 return (
                     <Fragment key={block.id}>
@@ -107,6 +121,15 @@ export default function NewsSingle({ page, blocks }: any) {
                     </Fragment>
                 );
             })}
+
+
+
+
+
+
+
+            <Footer />
+			<Product />
         </>
     )
 }

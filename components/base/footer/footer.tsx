@@ -1,11 +1,10 @@
-/* eslint-disable @next/next/no-img-element */
-
 // Component
-import Link from 'next/link';
-import { Link as Scroll } from 'react-scroll';
+import Link from 'next/link'
+import Image from 'next/image'
+import { Link as Scroll } from 'react-scroll'
 
 // Style
-import Styles from './footer.module.scss';
+import Styles from './footer.module.scss'
 
 export default function Footer() {
     /**
@@ -17,7 +16,7 @@ export default function Footer() {
                 <div className={Styles.wrap}>
                     <div className={Styles.bottom_inner}>
                         <Link href={{ pathname: '/' }}>
-                            <img className={Styles.logo} src="/footer_logo.svg" alt="toimg" width={18} height={5} />
+                            <Image className={Styles.logo} src="/footer_logo.svg" alt="toimg" width={18} height={5} />
                         </Link>
                         <div className={Styles.menu_list}>
                             <Link className={Styles.menu} href={{ pathname: '/news' }}>お知らせ</Link>

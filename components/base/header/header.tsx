@@ -1,10 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
-
 // React
 import { useRef, useState } from 'react'
 
 // Component
 import Link from 'next/link'
+import Image from 'next/image'
 import { Link as Scroll } from 'react-scroll'
 import header from './header.module.scss'
 
@@ -54,7 +53,7 @@ export default function Header() {
                 <div className={header.wrap}>
                     <h1>
                         <Link className={header.logo_inner} href={{ pathname: '/' }}>
-                            <img className={header.logo} src="/header_logo.svg" alt="toimg" width={1} height={1} />
+                            <Image className={header.logo} src="/header_logo.svg" alt="toimg" width={1} height={1} />
                         </Link>
                     </h1>
 

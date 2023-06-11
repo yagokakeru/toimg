@@ -1,7 +1,8 @@
-/* eslint-disable @next/next/no-img-element */
-
 // React
 import { useRef } from 'react'
+
+// Component
+import Image from 'next/image'
 
 // Style
 import product from './product.module.scss'
@@ -29,7 +30,7 @@ export default function ToolTip(props: Props) {
 
     return (
         <>
-            <img className={product.nav_logo} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} src={props.src} alt={props.tooltipText} width={1} height={1} />
+            <Image className={product.nav_logo} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} src={props.src} alt={props.tooltipText} width={1} height={1} />
             <p className={product.nav_text} ref={ref}>{props.tooltipText}</p>
         </>
     )

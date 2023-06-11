@@ -1,5 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
-
 // Dependencies
 import { css, jsx } from '@emotion/react'
 
@@ -12,6 +10,7 @@ import { useRecoilState } from 'recoil'
 import { FileInfoList } from '@/recoil/globalState'
 
 // Component
+import Image from 'next/image'
 import ToolTip from './toolTip'
 
 // Function
@@ -104,10 +103,10 @@ export default function Setting({ fileId, pageInfo }: Props) {
                 onWheel={(event) => scaleMousewheel(event.deltaY, modalContent[0].scale, setFileInfoList, fileId)}
             >
                 <div className={Styles.img_wrap} css={AfterImgWrap}>
-                    <img className={Styles.img} css={AfterImg} src={modalContent[0].newFileUrl} alt='画像' />
+                    <Image className={Styles.img} css={AfterImg} src={modalContent[0].newFileUrl} alt='画像' />
                 </div>
                 <div className={Styles.img_wrap} css={BeforeImgWrap}>
-                    <img className={Styles.img} css={BeforeImg} src={modalContent[0].originalFileUrl} alt='画像' />
+                    <Image className={Styles.img} css={BeforeImg} src={modalContent[0].originalFileUrl} alt='画像' />
                 </div>
                 <div
                     className={Styles.bar}
@@ -115,10 +114,10 @@ export default function Setting({ fileId, pageInfo }: Props) {
                     onMouseDown={compBarDndStart(fileId, setFileInfoList)}
                     onTouchStart={compBarTouchStart(fileId, setFileInfoList)}
                 >
-                    <img className={Styles.icon} src="/comp_bar_icon.svg" alt='<>' width={1} height={1} />
+                    <Image className={Styles.icon} src="/comp_bar_icon.svg" alt='<>' width={1} height={1} />
                 </div>
                 <div className={Styles.close} onClick={() => setIsVisible(0)}>
-                    <img className={Styles.icon} src="/delete_icon.svg" alt='×' width={1} height={1} />
+                    <Image className={Styles.icon} src="/delete_icon.svg" alt='×' width={1} height={1} />
                 </div>
                 <p className={Styles.before_text}>{modalContent[0].originFileType}</p>
                 <p className={Styles.after_text}>{(pageInfo.compType == 'to_compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>
@@ -182,7 +181,7 @@ export default function Setting({ fileId, pageInfo }: Props) {
                             <p className={Styles.text}>{modalContent[0].originFileType}</p>
                             <p className={Styles.size}>{modalContent[0].originFileSize}</p>
                         </div>
-                        <img className={Styles.arrow} src="/right_arrow_white_icon.svg" alt="☛" width={5} height={4} />
+                        <Image className={Styles.arrow} src="/right_arrow_white_icon.svg" alt="☛" width={5} height={4} />
                         <div className={Styles.data}>
                             <p className={Styles.text}>{(pageInfo.compType == 'to_compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>
                             <p className={Styles.size}>{modalContent[0].newFileSize}</p>
