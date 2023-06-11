@@ -30,11 +30,11 @@ export default function News({ posts }: any) {
 											<p key={cate.id}>{cate.name}</p>
 										)
 									})}
-									{/* {post.properties.thumbnail.files.map((file: any) => {
+									{post.properties.thumbnail.files.map((file: any) => {
 										return (
 											<img key={file.file.expiry_time} src={file.file.url} alt={post.properties.title.title[0].plain_text} />
 										)
-									})} */}
+									})}
 									<p>{post.properties.title.title[0].plain_text}</p>
 									<p>{post.properties.description.rich_text[0].plain_text}</p>
 								</a>
