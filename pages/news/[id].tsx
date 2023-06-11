@@ -52,15 +52,15 @@ function renderBlock(block: any) {
                     <Text text={value.rich_text} />
                 </h2>
             );
-        case 'image':
-            const caption = value.caption ? value.caption[0]?.plain_text : '';
-            return (
-                <img src={value.external.url} alt={caption} />
-            );
-        case 'video':
-            return (
-                <video src={value.file.url}></video>
-            );
+        // case 'image':
+        //     const caption = value.caption ? value.caption[0]?.plain_text : '';
+        //     return (
+        //         <img src={value.external.url} alt={caption} />
+        //     );
+        // case 'video':
+        //     return (
+        //         <video src={value.file.url}></video>
+        //     );
         default:
             return 'サポートしていない形式';
     }
@@ -74,7 +74,7 @@ export default function NewsSingle({ page, blocks }: any) {
 
     const title = page.properties.title.title[0].plain_text;
     const date = new Date(page.created_time).toISOString().split('T')[0].replace(/-/g, '.');
-    const thumbnail = page.properties.thumbnail.files[0].file.url
+    // const thumbnail = page.properties.thumbnail.files[0].file.url
 
     // console.log(blocks[0]["paragraph"]);
     // console.log(blocks[0]["paragraph"].rich_text);
@@ -99,7 +99,7 @@ export default function NewsSingle({ page, blocks }: any) {
                     <li key={cate.id}>{cate.name}</li>
                 )})}
             </ul>
-            <img src={thumbnail} alt={title} />
+            {/* <img src={thumbnail} alt={title} /> */}
             {blocks.map((block: any) => {
                 return (
                     <Fragment key={block.id}>
@@ -147,6 +147,6 @@ export async function getStaticProps(context: any) {
             // blocks: blocksWithChildren
             blocks
         },
-        // revalidate: 1,
+        revalidate: 1,
     }
 }

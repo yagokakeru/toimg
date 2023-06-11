@@ -39,13 +39,12 @@ export default function Home({ posts }: any) {
 											<p key={cate.id}>{cate.name}</p>
 										)
 									})}
-									{post.properties.thumbnail.files.map((file: any) => {
+									{/* {post.properties.thumbnail.files.map((file: any) => {
 										const src = (file.type === 'file') ? file.file.url : file.external.url;
-										console.log(file);
 										return (
 											<img key={file.name} src={src} alt={post.properties.title.title[0].plain_text} />
 										)
-									})}
+									})} */}
 									<p>{post.properties.title.title[0].plain_text}</p>
 									<p>{post.properties.description.rich_text[0].plain_text}</p>
 								</a>
@@ -69,6 +68,6 @@ export async function getStaticProps() {
 		props: {
 			posts: database,
 		},
-		// revalidate: 1,
+		revalidate: 1,
 	};
 }
