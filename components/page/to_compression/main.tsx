@@ -101,7 +101,7 @@ export default function Main({ path }: Props) {
                 onDrop={fileSelect()}
             >
                 <div className={Styles.title_wrap}>
-                    <Image className={Styles.title_img} src={pageInfo.logo} alt={pageInfo.title} width="1" height="1" />
+                    <Image className={Styles.title_img} src={pageInfo.logo} alt={pageInfo.title} width={1} height={1} />
                     <h1 className={Styles.title}>{pageInfo.title}</h1>
                 </div>
                 <p className={Styles.sub_title}>JPG/PNG/GIF/SVGに対応</p>

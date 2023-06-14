@@ -103,10 +103,10 @@ export default function Setting({ fileId, pageInfo }: Props) {
                 onWheel={(event) => scaleMousewheel(event.deltaY, modalContent[0].scale, setFileInfoList, fileId)}
             >
                 <div className={Styles.img_wrap} css={AfterImgWrap}>
-                    <Image className={Styles.img} css={AfterImg} src={modalContent[0].newFileUrl} alt='画像' />
+                    <Image className={Styles.img} css={AfterImg} src={modalContent[0].newFileUrl} width={1} height={1} alt='画像' />
                 </div>
                 <div className={Styles.img_wrap} css={BeforeImgWrap}>
-                    <Image className={Styles.img} css={BeforeImg} src={modalContent[0].originalFileUrl} alt='画像' />
+                    <Image className={Styles.img} css={BeforeImg} src={modalContent[0].originalFileUrl} width={1} height={1} alt='画像' />
                 </div>
                 <div
                     className={Styles.bar}
