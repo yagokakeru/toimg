@@ -47,28 +47,28 @@ export async function getStaticProps(context: any) {
     const page = await getPage(id);
     const blocks = await getBlocks(id);
 
-    // const childBlocks = await Promise.all(
-    //     blocks.filter((block: any) => block.has_children)
-    //     .map(async (block) => {
-    //         return {
-    //             id: block.id,
-    //             children: await getBlocks(block.id)
-    //         }
-    //     })
-    // )
+    const childBlocks = await Promise.all(
+        blocks.filter((block: any) => block.has_children)
+        .map(async (block) => {
+            return {
+                id: block.id,
+                children: await getBlocks(block.id)
+            }
+        })
+    )
 
-    // const blocksWithChildren = blocks.map((block: any) => {
-    //     if( block.has_children && !block[block.type].children ) {
-    //         block[block.type]['children'] = childBlocks.find((x) => x.id === block.id)?.children;
-    //     }
-    //     return block
-    // })
+    const blocksWithChildren = blocks.map((block: any) => {
+        if( block.has_children && !block[block.type].children ) {
+            block[block.type]['children'] = childBlocks.find((x) => x.id === block.id)?.children;
+        }
+        return block
+    })
 
     return {
         props: {
             page,
-            // blocks: blocksWithChildren
-            blocks
+            blocks: blocksWithChildren
+            // blocks
         },
         revalidate: 1,
     }

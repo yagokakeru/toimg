@@ -9,7 +9,7 @@ import Product from '@/components/base/product/product'
 import Share from '@/components/ui/share/share'
 import Main from '@/components/page/to_compression/main'
 
-export default function imageConversion() {
+export default function ImageConversion() {
     /**
      * Setting
      */
@@ -35,11 +35,8 @@ export default function imageConversion() {
         <>
             <Headmeta pageName={pageName} pagePath={`/${path}/`} />
             <Header />
-
             <Main path={path} />
-
             <Footer />
-
             <Share path={path} />
             <Product />
         </>

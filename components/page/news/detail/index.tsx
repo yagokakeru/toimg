@@ -22,40 +22,96 @@ export function Text({ text }: any) {
     })
 }
 
+const renderNestedList = (block: any) => {
+    const { type } = block;
+    const value = block[type];
+    if (!value) return null;
+
+    const isNumberedList = value.children[0].type === "numbered_list_item";
+
+    if (isNumberedList) {
+    return <ol>{value.children.map((block: any) => renderBlock(block))}</ol>;
+    }
+    return <ul>{value.children.map((block: any) => renderBlock(block))}</ul>;
+};
+
 function renderBlock(block: any) {
     const { type, id } = block;
     const value = block[type];
 
     console.log(value);
     console.log(type);
+    // console.log(id);
+    // console.log(block);
 
     switch( type ) {
         case 'paragraph':
             return (
-                <p>
+                <p className={Styles.text}>
                     <Text text={value.rich_text} />
                 </p>
             );
         case 'heading_1':
             return (
-                <h1>
+                <h2 className={Styles.heading_1}>
                     <Text text={value.rich_text} />
-                </h1>
+                </h2>
             );
         case 'heading_2':
             return (
-                <h2>
+                <h3 className={Styles.heading_2}>
                     <Text text={value.rich_text} />
-                </h2>
+                </h3>
+            );
+        case 'heading_3':
+            return (
+                <h4 className={Styles.heading_3}>
+                    <Text text={value.rich_text} />
+                </h4>
             );
         case 'image':
             const caption = value.caption ? value.caption[0]?.plain_text : '';
             return (
-                <Image src={value.external.url} width={120} height={63} alt={caption} />
+                <Image className={Styles.img} src={value.external.url} width={120} height={63} alt={caption} />
             );
         case 'video':
             return (
-                <video src={value.file.url}></video>
+                <video className={Styles.img} src={value.file.url}></video>
+            );
+        case 'bulleted_list_item':
+        case 'numbered_list_item':
+            return (
+                <li key={block.id}>
+                    <Text text={value.rich_text} />
+                    {!!value.children && renderNestedList(block)}
+                </li>
+            );
+        case 'to_do':
+            return (
+                <label className={Styles.todo} htmlFor={id}>
+                    <input type="checkbox" id={id} defaultChecked={value.checked} />
+                    <Text text={value.rich_text} />
+                </label>
+            );
+        case 'callout':
+            return (
+                <div className={Styles.callout}>
+                    <span>{value.icon.emoji}</span>
+                    <Text text={value.rich_text} />
+                </div>
+            );
+        case "toggle":
+            return (
+                <details>
+                    <summary>
+                        <Text text={value.rich_text} />
+                    </summary>
+                    {value.children?.map((child: any) => (
+                        <>
+                            <Fragment key={child.id}>{renderBlock(child)}</Fragment>
+                        </>
+                    ))}
+                </details>
             );
         default:
             return 'サポートしていない形式';
