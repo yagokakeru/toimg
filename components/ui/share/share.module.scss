@@ -3,7 +3,7 @@
     flex-direction: column;
     width: 20px;
     position: fixed;
-    top: 15%;
+    top: 18%;
     right: 5%;
 }
 
@@ -22,4 +22,11 @@
     margin-top: 8px;
     width: 100%;
     height: auto;
+}
+
+
+@media screen and (max-width: 500px) {
+    .container{
+        top: 13%;
+    }
 }

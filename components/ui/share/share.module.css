@@ -1,0 +1,31 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 20px;
+  position: fixed;
+  top: 18%;
+  right: 5%;
+}
+
+.text {
+  color: var(--GRAY1);
+  font-size: 16px;
+  writing-mode: vertical-rl;
+}
+
+.link {
+  display: block;
+}
+
+.img {
+  display: block;
+  margin-top: 8px;
+  width: 100%;
+  height: auto;
+}
+
+@media screen and (max-width: 500px) {
+  .container {
+    top: 13%;
+  }
+}

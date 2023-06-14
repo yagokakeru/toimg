@@ -13,7 +13,6 @@ export default function imageConversion() {
     /**
      * Setting
      */
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const router = useRouter();
 
     const path = String(router.query.imageConversion);
