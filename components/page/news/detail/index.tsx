@@ -1,6 +1,9 @@
 // React
 import { Fragment } from 'react'
 
+// Dependencies
+import parse from 'html-react-parser'
+
 // Component
 import Image from 'next/image'
 import Button from '@/components/ui/button/button'
@@ -16,8 +19,16 @@ export function Text({ text }: any) {
 
     return text.map((value: any) => {
         const { text } = value;
+        const content = text.content.replace(/\n/g, '<br />');
         return (
-            <span key={text.content}>{text.content}</span>
+            <>
+                {
+                    text.link ?
+                        <a key={text.content} href={text.link.url} target="_blank" rel="noopener noreferrer">{parse(content)}</a>
+                        :
+                        <span key={text.content}>{parse(content)}</span>
+                }
+            </>
         )
     })
 }
@@ -27,7 +38,7 @@ const renderNestedList = (block: any) => {
     const value = block[type];
     if (!value) return null;
 
-    const isNumberedList = value.children[0].type === "numbered_list_item";
+    const isNumberedList = value.children[0].type === 'numbered_list_item';
 
     if (isNumberedList) {
     return <ol>{value.children.map((block: any) => renderBlock(block))}</ol>;
@@ -72,7 +83,7 @@ function renderBlock(block: any) {
         case 'image':
             const caption = value.caption ? value.caption[0]?.plain_text : '';
             return (
-                <Image className={Styles.img} src={value.external.url} width={120} height={63} alt={caption} />
+                <Image className={Styles.img} src={value.external.url} width={1200} height={630} alt={caption} />
             );
         case 'video':
             return (
@@ -96,8 +107,10 @@ function renderBlock(block: any) {
         case 'callout':
             return (
                 <div className={Styles.callout}>
-                    <span>{value.icon.emoji}</span>
-                    <Text text={value.rich_text} />
+                    <span className={Styles.emoji}>{value.icon.emoji}</span>
+                    <p className={Styles.callout_text}>
+                        <Text text={value.rich_text} />
+                    </p>
                 </div>
             );
         case "toggle":
@@ -138,12 +151,12 @@ export default function Detail({ page, blocks }: any) {
                     <p className={Styles.date}>{date}
                         {page.properties.category.multi_select.map((cate: any) => {
                             return (
-                                <span key={cate.id}>{cate.name}</span>
+                                <span className={Styles.cate} key={cate.id}>{cate.name}</span>
                             )
                         })}
                     </p>
                     <h1 className={Styles.title}>{title}</h1>
-                    <Image className={Styles.thumbnail} src={thumbnail} width={120} height={63} alt={title} />
+                    <Image className={Styles.thumbnail} src={thumbnail} width={1200} height={630} alt={title} />
                     {/* <p>{date}</p>
                     <ul>
                         {page.properties.category.multi_select.map((cate: any) => {
