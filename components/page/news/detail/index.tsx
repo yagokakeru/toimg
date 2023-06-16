@@ -92,17 +92,10 @@ function renderBlock(block: any) {
         case 'bulleted_list_item':
         case 'numbered_list_item':
             return (
-                <li key={block.id}>
+                <li key={block.id} className={`${(type == 'bulleted_list_item') ? Styles.bulleted_list_item : Styles.numbered_list_item}`}>
                     <Text text={value.rich_text} />
                     {!!value.children && renderNestedList(block)}
                 </li>
-            );
-        case 'to_do':
-            return (
-                <label className={Styles.todo} htmlFor={id}>
-                    <input type="checkbox" id={id} defaultChecked={value.checked} />
-                    <Text text={value.rich_text} />
-                </label>
             );
         case 'callout':
             return (
@@ -113,17 +106,19 @@ function renderBlock(block: any) {
                     </p>
                 </div>
             );
-        case "toggle":
+        case 'toggle':
             return (
                 <details>
-                    <summary>
+                    <summary className={Styles.toggle_title}>
                         <Text text={value.rich_text} />
                     </summary>
-                    {value.children?.map((child: any) => (
-                        <>
-                            <Fragment key={child.id}>{renderBlock(child)}</Fragment>
-                        </>
-                    ))}
+                    <div className={Styles.toggle_content}>
+                        {value.children?.map((child: any) => (
+                            <>
+                                <Fragment key={child.id}>{renderBlock(child)}</Fragment>
+                            </>
+                        ))}
+                    </div>
                 </details>
             );
         default:
@@ -157,14 +152,7 @@ export default function Detail({ page, blocks }: any) {
                     </p>
                     <h1 className={Styles.title}>{title}</h1>
                     <Image className={Styles.thumbnail} src={thumbnail} width={1200} height={630} alt={title} />
-                    {/* <p>{date}</p>
-                    <ul>
-                        {page.properties.category.multi_select.map((cate: any) => {
-                        return (
-                            <li key={cate.id}>{cate.name}</li>
-                        )})}
-                    </ul> */}
-                    
+
                     {blocks.map((block: any) => {
                         return (
                             <Fragment key={block.id}>

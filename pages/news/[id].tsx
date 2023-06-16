@@ -4,7 +4,6 @@ import Header from '@/components/base/header/header'
 import Footer from '@/components/base/footer/footer'
 import Product from '@/components/base/product/product'
 import Detail from '@/components/page/news/detail'
-import Share from '@/components/ui/share/share'
 
 // env
 export const databaseId = process.env.NEXT_PUBLIC_NOTION_DATABASE_ID!
@@ -28,7 +27,6 @@ export default function NewsSingle({ page, blocks }: any) {
 			<Header />
             <Detail page={page} blocks={blocks} />
             <Footer />
-            <Share path={`/news/${page.id}`} />
 			<Product />
         </>
     )
