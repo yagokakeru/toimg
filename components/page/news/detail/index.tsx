@@ -50,11 +50,6 @@ function renderBlock(block: any) {
     const { type, id } = block;
     const value = block[type];
 
-    console.log(value);
-    console.log(type);
-    // console.log(id);
-    // console.log(block);
-
     switch( type ) {
         case 'paragraph':
             return (

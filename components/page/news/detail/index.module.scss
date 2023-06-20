@@ -7,7 +7,7 @@
     margin-left: auto;
     margin-right: auto;
     max-width: 940px;
-    width: 96%;
+    width: 92%;
 }
 
 .date{
@@ -159,18 +159,93 @@ details[open] .toggle_title::after{
 @media screen and (max-width: 768px) {
     .section{
         padding-top: calc(var(--Margin64) + 100px);
+        padding-bottom: var(--Margin64);
+    }
+    
+    .date{
+        font-size: var(--Text-Normal);
+    }
+    
+    .cate{
+        margin-left: var(--Margin16);
     }
     
     .title{
-        font-size: var(--Text-Normal);
-    }
-
-    .head{
-        font-size: var(--Heading-H3);
+        font-size: var(--Heading-H4);
+        margin-top: var(--Margin8);
     }
     
-    .news_wrap{
+    .thumbnail{
+        border-radius: 10px;
         margin-top: var(--Margin56);
+        margin-bottom: var(--Margin56);
+    }
+    
+    .heading_1{
+        font-size: var(--Heading-H5);
+        margin-top: var(--Margin56);
+    }
+    .heading_2{
+        font-size: var(--Text-Large);
+        margin-top: var(--Margin48);
+    }
+    .heading_3{
+        font-size: var(--Text-Medium);
+        margin-top: var(--Margin48);
+    }
+    
+    .text{
+        font-size: var(--Text-Normal);
+        margin-top: var(--Margin16);
+    }
+    
+    .img{
+        margin-top: var(--Margin16);
+    }
+    
+    .bulleted_list_item,
+    .numbered_list_item{
+        font-size: var(--Text-Normal);
+    }
+    
+    .callout{
+        border-radius: 5px;
+        margin-top: var(--Margin16);
+        padding: var(--Margin16) var(--Margin16);
+    
+        .emoji{
+            font-size: var(--Text-Medium);
+        }
+        
+        .callout_text{
+            font-size: var(--Text-Normal);
+            margin-left: var(--Margin8);
+        }
+    }
+    
+    .toggle_title{
+        border-radius: 5px;
+        font-size: var(--Text-Normal);
+        margin-top: var(--Margin16);
+        padding: var(--Margin16) var(--Margin16);
+    
+        &::after{
+            content: "👆";
+            font-size: var(--Text-Large);
+            margin-left: var(--Margin8);
+        }
+    }
+    
+    .toggle_content{
+        border-bottom-left-radius: 5px;
+        border-bottom-right-radius: 5px;
+        font-size: var(--Text-Normal);
+        padding: var(--Margin16) var(--Margin16);
+        text-align: justify;
+    }
+    
+    .btn{
+        margin-top: var(--Margin64);
     }
 }
 

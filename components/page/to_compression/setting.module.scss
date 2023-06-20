@@ -205,6 +205,10 @@
     position: absolute;
     bottom: 5%;
     right: 0;
+
+    .switch_btn{
+        display: none;
+    }
 }
 
 .quality{
@@ -320,6 +324,30 @@
 @media screen and (max-width: 1024px) {
     .status{
         bottom: 20%;
+
+
+        .switch_btn{
+            aspect-ratio: 1/1;
+            background-color: var(--BLACK);
+            border-radius: 50%;
+            display: block;
+            width: 40px;
+            position: absolute;
+            bottom: 16px;
+            left: -20px;
+
+            &::before{
+                content: "";
+                aspect-ratio: 7/14;
+                background-color: var(--COMP-LIGTH);
+                clip-path: polygon(100% 0%, 0% 50%, 100% 100%);
+                width: 7px;
+                position: absolute;
+                bottom: 14px;
+                left: 9px;
+            }
+        }
+
     }
 }
 

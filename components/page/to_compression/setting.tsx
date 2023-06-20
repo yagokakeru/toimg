@@ -2,8 +2,9 @@
 import { css, jsx } from '@emotion/react'
 
 // Hooks
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import useModal from '@/hooks/useModal'
+import useWindowSize from '@/hooks/useWindowSize'
 
 // Recoil
 import { useRecoilState } from 'recoil'
@@ -20,6 +21,9 @@ import { scaleChange, scaleBlur, scaleUp, scaleDown, scaleMousewheel, scaleInput
 import { bgSwitch } from '@/functions/img_comp/bgSwitch'
 import { qualityUpdate, qualityBlur, qualityMinMax } from '@/functions/img_comp/quality'
 import { fileTypeJudgment } from '@/functions/img_comp/fileType'
+
+// Dependencies
+import { gsap } from 'gsap'
 
 // Style
 import Styles from './setting.module.scss'
@@ -41,7 +45,10 @@ export default function Setting({ fileId, pageInfo }: Props) {
      */
     const [fileInfoList, setFileInfoList] = useRecoilState(FileInfoList);
     const [, setIsVisible] = useModal('to_webp');
+    const [ WinWidth ] = useWindowSize();
     const [isScaleVisible, setIsScaleVisible] = useState(false);
+    const [isStatusActive, setIsStatusActive] = useState(false);
+    const refStatus = useRef<HTMLDivElement>(null);
 
     const modalContent = fileInfoList.filter((fileInfo) => fileInfo.id == fileId);
     const scaleStyle = scaleMinMax(Number(modalContent[0].scale)) / 100;
@@ -51,6 +58,40 @@ export default function Setting({ fileId, pageInfo }: Props) {
     const barLeftStyle = modalContent[0].barLeft;
     const fileClipPathStyle = modalContent[0].fileClipPath;
     const qualityStyle = qualityMinMax(Number(modalContent[0].quality));
+
+    /**
+     * Function
+     */
+    function statusOpen() {
+        gsap.to(refStatus.current, .3, { xPercent: 100 });
+    }
+
+    function statusClose() {
+        gsap.to(refStatus.current, .3, { xPercent: 0 });
+    }
+
+    function statusClick() {
+        if (WinWidth > 1024) {
+            //
+        } else {
+            if(isStatusActive) {
+                statusOpen();
+                setIsStatusActive(false);
+            } else {
+                statusClose();
+                setIsStatusActive(true);
+            }
+        }
+    }
+
+    (WinWidth > 1024) && gsap.set(refStatus.current, { xPercent: 0 });
+    if (WinWidth <= 1024 && isStatusActive) {
+        statusClose();
+    } else if(WinWidth <= 768 && !isStatusActive) {
+        statusOpen();
+    } else {
+        //
+    }
 
     /**
      * Styles
@@ -148,7 +189,7 @@ export default function Setting({ fileId, pageInfo }: Props) {
                         </a>
                     </div>
                 </div>
-                <div className={Styles.status}>
+                <div className={Styles.status} ref={refStatus}>
                     <div className={Styles.quality}>
                         <p className={Styles.text}>クオリティ：</p>
                         <label className={Styles.label}>
@@ -188,6 +229,7 @@ export default function Setting({ fileId, pageInfo }: Props) {
                         </div>
                         <p className={Styles.ratio}>{modalContent[0].compressionRatio}%</p>
                     </div>
+                    <div className={Styles.switch_btn} onClick={statusClick}></div>
                 </div>
             </div>
         </>
