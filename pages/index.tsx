@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 // Component
 import Headmeta from '@/components/base/head'
 import Header from '@/components/base/header/header'
@@ -6,6 +5,7 @@ import Footer from '@/components/base/footer/footer'
 import Product from '@/components/base/product/product'
 import MainvVisual from '@/components/page/home/index'
 import News from '@/components/page/home/news'
+import Contact from '@/components/page/home/contact'
 
 // env
 export const databaseId = process.env.NEXT_PUBLIC_NOTION_DATABASE_ID!
@@ -24,6 +24,7 @@ export default function Home({ posts }: any) {
 			<Header />
 			<MainvVisual posts={posts} />
 			<News posts={posts} />
+			<Contact />
 			<Footer />
 			<Product />
 		</>

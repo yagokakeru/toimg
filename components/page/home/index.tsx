@@ -1,9 +1,14 @@
+// Dependencies
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { Autoplay } from 'swiper';
+
 // Component
 import Link from 'next/link'
 import Image from 'next/image'
 
 // Style
 import topStyles from '@/components/page/home/index.module.scss'
+import 'swiper/swiper.min.css'
 
 export default function MainvVisual({posts}: any) {
     /**
@@ -17,23 +22,33 @@ export default function MainvVisual({posts}: any) {
                         <div className={topStyles.mv_info_news_inner}>
                             <Image className={topStyles.mv_info_news_icon} src="/news_icon.svg" alt="ニュース" width={29} height={26} />
                             <div className={topStyles.mv_info_news_box}>
-                                <div className={topStyles.mv_info_news_list}>
+                                <Swiper className={topStyles.mv_info_news_list}
+                                    speed={6000}
+                                    loop={true}
+                                    allowTouchMove={false}
+                                    autoplay = {
+                                        {delay: 0}
+                                    }
+                                    modules={[Autoplay]}
+                                >
                                     {posts.map((post: any) => {
                                         const title = post.properties.title.title[0].plain_text;
 
                                         return (
-                                            <Link key={post.id} className={topStyles.mv_info_news_line} href={`/news/${post.id}`}>
-                                                {post.properties.thumbnail.files.map((file: any) => {
-                                                    const src = (file.type === 'file') ? file.file.url : file.external.url;
-                                                    return (
-                                                        <Image key={file.name} className={topStyles.mv_info_news_img} src={src} width={120} height={63} alt={title} />
-                                                    )
-                                                })}
-                                                <p className={topStyles.mv_info_news_title}>{title}</p>
-                                            </Link>
+                                            <SwiperSlide key={post.id} >
+                                                <Link className={topStyles.mv_info_news_line} href={`/news/${post.id}`}>
+                                                    {post.properties.thumbnail.files.map((file: any) => {
+                                                        const src = (file.type === 'file') ? file.file.url : file.external.url;
+                                                        return (
+                                                            <Image key={file.name} className={topStyles.mv_info_news_img} src={src} width={120} height={63} alt={title} />
+                                                        )
+                                                    })}
+                                                    <p className={topStyles.mv_info_news_title}>{title}</p>
+                                                </Link>
+                                            </SwiperSlide>
                                         );
                                     })}
-                                </div>
+                                </Swiper>
                             </div>
                         </div>
                         <h2 className={topStyles.mv_info_title}>シンプルで使いやすい<br />画像変換ツール</h2>

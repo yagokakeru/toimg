@@ -1,7 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
-// Component
-import Link from 'next/link'
-
 // env
 export const databaseId = process.env.NEXT_PUBLIC_NOTION_DATABASE_ID!
 
