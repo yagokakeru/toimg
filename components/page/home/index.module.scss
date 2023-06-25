@@ -59,21 +59,31 @@
         border-bottom-right-radius: 1000px;
         right: 0;
     }
+
 }
 
 .mv_info_news_list{
     display: flex;
     align-items: center;
     width: 100%;
+
+    transition-timing-function: linear !important;
+
+    :global(.swiper-wrapper){
+        transition-timing-function: linear !important;
+    }
+    :global(.swiper-slide){
+        width: auto !important;
+    }
 }
 
 .mv_info_news_line{
     display: flex;
     align-items: center;
 
-    &:nth-child(n+2){
-        margin-left: 24px;
-    }
+    // &:nth-child(n+2){
+    //     margin-left: 24px;
+    // }
 }
 
 .mv_info_news_img{
