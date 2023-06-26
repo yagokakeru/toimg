@@ -8,6 +8,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
 
         const message = req.body.message.replace(/\n/g, '<br />');
 
+        // ユーザーへの返信
         const msgToUser = {
             to: req.body.email,
             from: 'info@kakechimaru.com',
@@ -27,6 +28,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
             `,
         };
 
+        // 管理者への返信
         const msgToManager = {
             to: 'info@kakechimaru.com',
             from: 'info@kakechimaru.com',
@@ -50,14 +52,13 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
             try {
                 await sgMail.send(msgToUser);
                 await sgMail.send(msgToManager);
+                res.status(200);
             } catch (error) {
                 console.error(error);
-                if (error.response) {
-                    console.error(error.response.body)
-                }
+                res.status(500);
             }
         })();
     }
     
-    res.status(200)
+
 }

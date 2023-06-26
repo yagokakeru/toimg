@@ -24,40 +24,14 @@ export default function Contact() {
     /**
      * Function
      */
-    function onSubmit(data: any) {
-        console.log(data);
-    }
-
-    // async function registerUser(event: any) {
-    //     event.preventDefault();
-
-    //     const res = await fetch('/api/send', {
-    //         body: JSON.stringify({
-    //             type: event.target.type.value,
-    //             name: event.target.name.value,
-    //             email: event.target.email.value,
-    //             message: event.target.message.value
-    //         }),
-    //         headers: {
-    //             'Content-Type': 'application/json'
-    //         },
-    //         method: 'POST'
-    //     })
-
-    //     const result = await res.json()
-    // }
-
     async function registerUser(data: any) {
-
-        const res = await fetch('/api/send', {
+        const res = await fetch('/api/sendMail', {
             body: JSON.stringify(data),
             headers: {
                 'Content-Type': 'application/json'
             },
             method: 'POST'
         });
-
-        // const result = await res.json();
     }
 
 
@@ -70,7 +44,6 @@ export default function Contact() {
                 <div className={Styles.container}>
                     <h2 className={Styles.title}>お問い合わせ</h2>
                     <h3 className={Styles.head}>お気軽に</h3>
-                    {/* <form className={Styles.form} onSubmit={registerUser}> */}
                     <form className={Styles.form} onSubmit={handleSubmit(registerUser)}>
                         <div className={Styles.form_inner}>
                             <div className={Styles.form_box}>
@@ -81,17 +54,17 @@ export default function Contact() {
                                         <option value="サイトコンテンツについて">サイトコンテンツについて</option>
                                         <option value="その他">その他</option>
                                     </select>
-                                    <div>{errors.type?.message}</div>
+                                    <div className={Styles.form_error}>{errors.type?.message}</div>
                                 </div>
                                 <div className={Styles.form_line}>
                                     <label className={Styles.form_head} htmlFor="name">名前</label>
                                     <input className={Styles.form_input} type="text" id="name" placeholder='山田　太郎' {...register('name')} />
-                                    <div>{errors.name?.message}</div>
+                                    <div className={Styles.form_error}>{errors.name?.message}</div>
                                 </div>
                                 <div className={Styles.form_line}>
                                     <label className={Styles.form_head} htmlFor="email">メールアドレス</label>
                                     <input className={Styles.form_input} id="email" placeholder='info@example.com' {...register('email')} />
-                                    <div>{errors.email?.message}</div>
+                                    <div className={Styles.form_error}>{errors.email?.message}</div>
                                 </div>
                             </div>
                         </div>
@@ -100,7 +73,7 @@ export default function Contact() {
                                 <div className={Styles.form_line}>
                                     <label className={Styles.form_head} htmlFor="message">お問い合わせ内容</label>
                                     <textarea className={Styles.form_textarea} id="message" placeholder='できるだけ具体的にご記入ください。' {...register('message')}></textarea>
-                                    <div>{errors.message?.message}</div>
+                                    <div className={Styles.form_error}>{errors.message?.message}</div>
                                 </div>
                                 {/* <label className={Styles.checkbox_line}>
                                     <input className={Styles.form_checkbox} type="checkbox" name="privacy" />

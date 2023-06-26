@@ -70,10 +70,20 @@
     margin-top: var(--Margin24);
     padding: var(--Margin16) var(--Margin8);
     width: 100%;
+
+    &::placeholder{
+        color: var(--GRAY2);
+    }
 }
 
 .form_textarea{
     aspect-ratio: 9.2/3;
+}
+
+.form_error{
+    color: var(--ERROR);
+    font-size: var(--Text-Small);
+    margin-top: var(--Margin8);
 }
 
 // .checkbox_line{

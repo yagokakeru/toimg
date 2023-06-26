@@ -1,6 +1,7 @@
 // Component
 import Link from 'next/link'
 import Image from 'next/image'
+import { Fragment } from 'react'
 
 // Style
 import Styles from '@/components/base/newsList/newsList.module.scss'
@@ -18,8 +19,8 @@ export default function NewsList({ posts }: any) {
                 const desc = post.properties.description.rich_text[0].plain_text;
 
                 return (
-                    <>
-                        <Link key={post.id} className={Styles.inner} href={`/news/${post.id}`}>
+                    <Fragment key={post.id}>
+                        <Link className={Styles.inner} href={`/news/${post.id}`}>
                             <div className={Styles.left}>
                                 <p className={Styles.date}>{date}
                                     {post.properties.category.multi_select.map((cate: any) => {
@@ -38,7 +39,7 @@ export default function NewsList({ posts }: any) {
                             <h4 className={Styles.title}>{title}</h4>
                             <p className={Styles.desc}>{desc}</p>
                         </Link>
-                    </>
+                    </Fragment>
                 );
             })}
         </>

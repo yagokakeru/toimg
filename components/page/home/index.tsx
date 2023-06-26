@@ -66,7 +66,7 @@ export default function MainvVisual({posts}: any) {
                         <h2 className={topStyles.mv_info_title}>シンプルで使いやすい<br />画像変換ツール</h2>
                         <p className={topStyles.mv_info_text}>無料かつWeb上で完結する<br className="sp" />画像変換ツールです。<br />変換機能だけでなく画像に関する情報も<br className="sp" />合わせて提供しています。</p>
                     </div>
-                    <Image className={topStyles.mv_img} src="/mv_main.svg" alt="メイン画像" width={727} height={615} />
+                    <Image className={topStyles.mv_img} src="/mv_main.svg" alt="メイン画像" width={727} height={615} priority />
                 </div>
             </section>
         </>
