@@ -28,24 +28,38 @@ export default function Contact() {
         console.log(data);
     }
 
-    async function registerUser(event: any) {
-        event.preventDefault();
+    // async function registerUser(event: any) {
+    //     event.preventDefault();
+
+    //     const res = await fetch('/api/send', {
+    //         body: JSON.stringify({
+    //             type: event.target.type.value,
+    //             name: event.target.name.value,
+    //             email: event.target.email.value,
+    //             message: event.target.message.value
+    //         }),
+    //         headers: {
+    //             'Content-Type': 'application/json'
+    //         },
+    //         method: 'POST'
+    //     })
+
+    //     const result = await res.json()
+    // }
+
+    async function registerUser(data: any) {
 
         const res = await fetch('/api/send', {
-            body: JSON.stringify({
-                type: event.target.type.value,
-                name: event.target.name.value,
-                email: event.target.email.value,
-                message: event.target.message.value
-            }),
+            body: JSON.stringify(data),
             headers: {
                 'Content-Type': 'application/json'
             },
             method: 'POST'
-        })
+        });
 
-        const result = await res.json()
+        // const result = await res.json();
     }
+
 
     /**
      * Render
@@ -57,7 +71,7 @@ export default function Contact() {
                     <h2 className={Styles.title}>お問い合わせ</h2>
                     <h3 className={Styles.head}>お気軽に</h3>
                     {/* <form className={Styles.form} onSubmit={registerUser}> */}
-                    <form className={Styles.form} onSubmit={handleSubmit(onSubmit)}>
+                    <form className={Styles.form} onSubmit={handleSubmit(registerUser)}>
                         <div className={Styles.form_inner}>
                             <div className={Styles.form_box}>
                                 <div className={Styles.form_line}>
