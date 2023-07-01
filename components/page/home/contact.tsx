@@ -40,7 +40,7 @@ export default function Contact() {
      */
     return(
         <>
-            <section className={Styles.section}>
+            <section className={Styles.section} id="contact">
                 <div className={Styles.container}>
                     <h2 className={Styles.title}>お問い合わせ</h2>
                     <h3 className={Styles.head}>お気軽に</h3>

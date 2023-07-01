@@ -83,7 +83,7 @@ export default function Header() {
                             <div className={header.nav_content_box}>
                                 <Link className={header.nav} href={{ pathname: '/news' }}>お知らせ</Link>
                                 <Scroll className={header.nav} to='feature' smooth={ true } duration={ 600 } offset={ -100 }>特徴</Scroll>
-                                <Scroll className={header.nav} to='contact' smooth={ true } duration={ 600 } offset={ -100 }>お問い合わせ</Scroll>
+                                <Scroll className={header.nav} to='contact' spy={true} smooth={ true } duration={ 600 } offset={ -100 }>お問い合わせ</Scroll>
                             </div>
                         </div>
                     </div>

@@ -5,6 +5,7 @@ import Footer from '@/components/base/footer/footer'
 import Product from '@/components/base/product/product'
 import MainvVisual from '@/components/page/home/index'
 import News from '@/components/page/home/news'
+import Feature from '@/components/page/home/feature'
 import Contact from '@/components/page/home/contact'
 
 // env
@@ -24,6 +25,7 @@ export default function Home({ posts }: any) {
 			<Header />
 			<MainvVisual posts={posts} />
 			<News posts={posts} />
+			<Feature />
 			<Contact />
 			<Footer />
 			<Product />
