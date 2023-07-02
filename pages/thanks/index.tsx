@@ -3,7 +3,7 @@ import Headmeta from '@/components/base/head'
 import Header from '@/components/base/header/header'
 import Footer from '@/components/base/footer/footer'
 import Product from '@/components/base/product/product'
-import Button from '@/components/ui/button/button'
+import Home from '@/components/page/thanks/index'
 
 export default function Thanks() {
     /**
@@ -13,8 +13,7 @@ export default function Thanks() {
         <>
             <Headmeta pageName={'お問い合わせ完了'} pagePath={'/thanks'} />
             <Header />
-            お問い合わせありがとう😃
-            <Button text={'Back Page'} back={true} />
+            <Home />
             <Footer />
             <Product />
         </>

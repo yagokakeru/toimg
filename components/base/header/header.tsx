@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 
 // Hooks
 import useWindowSize from '@/hooks/useWindowSize'
+import { useRouter } from 'next/router'
 
 // Component
 import Link from 'next/link'
@@ -15,6 +16,7 @@ import { gsap } from 'gsap'
 // Style
 import header from './header.module.scss'
 
+
 export default function Header() {
     /**
      * Setting
@@ -23,6 +25,9 @@ export default function Header() {
     const refMenuInner = useRef<HTMLDivElement>(null);
     const refNavBox = useRef<HTMLDivElement>(null);
     const [ WinWidth ] = useWindowSize();
+
+    const router = useRouter();
+
 
     /**
      * Function
@@ -82,8 +87,22 @@ export default function Header() {
                         <div className={header.nav_box} ref={refNavBox}>
                             <div className={header.nav_content_box}>
                                 <Link className={header.nav} href={{ pathname: '/news' }}>お知らせ</Link>
-                                <Scroll className={header.nav} to='feature' smooth={ true } duration={ 600 } offset={ -100 }>特徴</Scroll>
-                                <Scroll className={header.nav} to='contact' spy={true} smooth={ true } duration={ 600 } offset={ -100 }>お問い合わせ</Scroll>
+                                {
+                                    (router.pathname == '/') ? 
+                                    <>
+                                        <Scroll className={header.nav} to='feature' spy={ true } smooth={ true } duration={ 600 } offset={ 0 }>特徴</Scroll>
+                                        <Scroll className={header.nav} to='contact' spy={ true } smooth={ true } duration={ 600 } offset={ 0 }>お問い合わせ</Scroll>
+                                    </>
+                                    :
+                                    <>
+                                        <Link href={`/#feature`} legacyBehavior>
+                                            <a className={header.nav}>特徴</a>
+                                        </Link>
+                                        <Link href={`/#contact`} legacyBehavior>
+                                            <a className={header.nav}>お問い合わせ</a>
+                                        </Link>
+                                    </>
+                                }
                             </div>
                         </div>
                     </div>

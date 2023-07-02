@@ -1,3 +1,6 @@
+// Hooks
+import { useRouter } from 'next/router'
+
 // Component
 import Link from 'next/link'
 import Image from 'next/image'
@@ -7,6 +10,12 @@ import { Link as Scroll } from 'react-scroll'
 import Styles from './footer.module.scss'
 
 export default function Footer() {
+    /**
+     * Setting
+     */
+    const router = useRouter();
+
+
     /**
      * Render
      */
@@ -20,8 +29,22 @@ export default function Footer() {
                         </Link>
                         <div className={Styles.menu_list}>
                             <Link className={Styles.menu} href={{ pathname: '/news' }}>お知らせ</Link>
-                            <Scroll className={Styles.menu} to='feature' smooth={ true } duration={ 600 } offset={ -100 }>特徴</Scroll>
-                            <Scroll className={Styles.menu} to='contact' smooth={ true } duration={ 600 } offset={ -100 }>お問い合わせ</Scroll>
+                            {
+                                    (router.pathname == '/') ? 
+                                    <>
+                                        <Scroll className={Styles.menu} to='feature' spy={ true } smooth={ true } duration={ 600 } offset={ 0 }>特徴</Scroll>
+                                        <Scroll className={Styles.menu} to='contact' spy={ true } smooth={ true } duration={ 600 } offset={ 0 }>お問い合わせ</Scroll>
+                                    </>
+                                    :
+                                    <>
+                                        <Link href={`/#feature`} legacyBehavior>
+                                            <a className={Styles.menu}>特徴</a>
+                                        </Link>
+                                        <Link href={`/#contact`} legacyBehavior>
+                                            <a className={Styles.menu}>お問い合わせ</a>
+                                        </Link>
+                                    </>
+                                }
                         </div>
                         <p className={Styles.copyright}>© 2023 toimg. All rights reserved</p>
                     </div>

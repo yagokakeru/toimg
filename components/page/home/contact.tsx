@@ -5,6 +5,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 
 // Style
 import Styles from '@/components/page/home/contact.module.scss'
+import { useRouter } from 'next/router';
 
 export default function Contact() {
     /**
@@ -18,20 +19,22 @@ export default function Contact() {
     });
     
     const { register, handleSubmit, formState: { errors } } = useForm({ resolver: yupResolver(schema)});
-
+    const router = useRouter();
 
 
     /**
      * Function
      */
-    async function registerUser(data: any) {
+    const registerUser = async (data: any) => {
         const res = await fetch('/api/sendMail', {
-            body: JSON.stringify(data),
+            method: 'POST',
             headers: {
+                Accept: 'application/json, text/plain, */*',
                 'Content-Type': 'application/json'
             },
-            method: 'POST'
+            body: JSON.stringify(data),
         });
+        router.push('/thanks');
     }
 
 

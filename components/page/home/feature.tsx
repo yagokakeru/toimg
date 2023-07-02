@@ -7,7 +7,7 @@ export default function Feature() {
      */
     return (
         <>
-            <section className={Styles.section}>
+            <section className={Styles.section} id="feature">
                 <div className={Styles.container}>
                     <p className={Styles.title}>特徴</p>
                 </div>

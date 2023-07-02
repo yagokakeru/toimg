@@ -1,17 +1,23 @@
+// Dependencies
+import sgMail from '@sendgrid/mail'
+import { EmailData } from '@sendgrid/helpers/classes/email-address'
+
 // Next
 import { NextApiRequest, NextApiResponse } from 'next'
 
 export default function handler(req: NextApiRequest, res: NextApiResponse) {  
     if(req.method === 'POST') {
-        const sgMail = require('@sendgrid/mail');
-        sgMail.setApiKey(process.env.NEXT_PUBLIC_SendGrid_API_KEY); //SendGridのAPIキー
+        sgMail.setApiKey(process.env.NEXT_PUBLIC_SendGrid_API_KEY!); //SendGridのAPIキー
 
         const message = req.body.message.replace(/\n/g, '<br />');
 
         // ユーザーへの返信
         const msgToUser = {
             to: req.body.email,
-            from: 'info@kakechimaru.com',
+            from: {
+                email: 'info@kakechimaru.com',
+                name: 'toimg'
+            },
             subject: 'toimgお問い合せ',
             text: 'お問い合せを受け付けました。回答をお待ちください。' + req.body.message,
             html: `
@@ -31,7 +37,10 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
         // 管理者への返信
         const msgToManager = {
             to: 'info@kakechimaru.com',
-            from: 'info@kakechimaru.com',
+            from: {
+                email: 'info@kakechimaru.com',
+                name: 'toimg'
+            },
             subject: 'toimgお問い合せ',
             text: 'お問い合せを受け付けました。回答をお待ちください。' + req.body.message,
             html: `
@@ -52,10 +61,10 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
             try {
                 await sgMail.send(msgToUser);
                 await sgMail.send(msgToManager);
-                res.status(200);
+                res.status(200).json(msgToManager);
             } catch (error) {
                 console.error(error);
-                res.status(500);
+                res.status(500).json(error);
             }
         })();
     }

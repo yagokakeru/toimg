@@ -119,6 +119,9 @@ export default function Main({ path }: Props) {
                     <div className={Styles.default_left_ads}>
                         <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8316087999'} style={{display: 'block'}} />
                     </div>
+                    <div className={Styles.default_rigth_ads}>
+                        <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8316087999'} style={{display: 'block'}} />
+                    </div>
                 </>
 
                 }
