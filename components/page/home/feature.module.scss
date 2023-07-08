@@ -1,4 +1,5 @@
 .section{
+    background-color: var(--BLACK);
     padding-top: var(--Margin96);
     padding-bottom: var(--Margin96);
 }
@@ -10,6 +11,34 @@
 }
 
 .title{
-    font-size: var(--Heading-H1);
+    color: var(--WHITE);
+    font-size: var(--Text-Medium);
     font-weight: 700;
+}
+
+.head{
+    color: var(--WHITE);
+    font-size: var(--Heading-H2);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: var(--Margin16);
+}
+
+.wrap{
+    margin-top: var(--Margin32);
+}
+
+.inner{
+    background-color: var(--WHITE);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--Margin16) var(--Margin24);
+}
+
+
+
+.feature_text{
+    white-space: pre-line;
 }
