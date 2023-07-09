@@ -1,6 +1,11 @@
 // Component
 import Image from 'next/image'
-import { Fragment } from 'react'
+import { Fragment, RefObject, createRef, useEffect, useRef } from 'react'
+
+// Dependencies
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
+gsap.registerPlugin(ScrollTrigger);
 
 // Style
 import Styles from '@/components/page/home/feature.module.scss'
@@ -15,23 +20,59 @@ const featureInfo = [
         title: 'セキュリティ',
         text: `プライバシーが心配な方へ。
         変換作業は、ローカルで完結するので、誰かにあなたの画像を見られる心配はありません。`,
-        img: '/feature_img01.jpg'
+        img: '/feature_img02.jpg'
     },
     {
         title: 'インストール不要',
         text: `利用するためにアプリをインストールする必要はございません。
         Web上ですぐに利用できます。`,
-        img: '/feature_img01.jpg'
+        img: '/feature_img03.jpg'
     }
 ];
 
 export default function Feature() {
     /**
+     * Setting
+     */
+    const refSection = useRef<HTMLDivElement>(null);
+    const refInners = useRef<RefObject<HTMLDivElement>[]>([]);
+    featureInfo.forEach((_, index) => {
+        refInners.current[index] = createRef<HTMLDivElement>();
+    });
+
+    /**
+     * Animation
+     */
+    useEffect(() => {
+        // const TL = gsap.timeline({
+        //     scrollTrigger: {
+        //         trigger: '#feature',
+        //         // start: 'top top',
+        //         // end: '+=300%',
+        //         // end: `+=${2500 - window.innerHeight}px`,
+        //         // endTrigger: '#feature',
+        //         // end: 'bottom bottom',
+        //         // pinType: 'fixed',
+        //         // scrub: true,
+        //         pin: true,
+        //         // pinSpacing: false,
+        //         markers: true,
+        //         // invalidateOnRefresh: true,
+        //     }
+        // });
+
+        // TL.fromTo('#inner1', { autoAlpha: 0,  }, { autoAlpha: 1, })
+        // .fromTo('#inner2', { autoAlpha: 0, }, { autoAlpha: 1, })
+    }, []);
+
+
+
+    /**
      * Render
      */
     return (
         <>
-            <section className={Styles.section} id="feature">
+            <section className={Styles.section} id="feature" ref={refSection}>
                 <div className={Styles.container}>
                     <h2 className={Styles.title}>特徴</h2>
                     <h3 className={Styles.head}>3つの強み</h3>
@@ -39,12 +80,12 @@ export default function Feature() {
                         {featureInfo.map((info, index) => {
                             return (
                                 <Fragment key={index}>
-                                    <div className={Styles.inner}>
+                                    <div className={Styles.inner} id={`inner${index}`} ref={refInners.current[index]}>
                                         <div className={Styles.info}>
                                             <h4 className={Styles.feature_title}>{info.title}</h4>
                                             <p className={Styles.feature_text}>{info.text}</p>
                                         </div>
-                                        <Image className={Styles.img} src={info.img} alt={info.title} width={256} height={199} />
+                                        <Image className={Styles.img} src={info.img} alt={info.title} width={800} height={621} />
                                     </div>
                                 </Fragment>
                             )

@@ -86,42 +86,6 @@
     margin-top: var(--Margin8);
 }
 
-// .checkbox_line{
-//     display: flex;
-//     align-items: center;
-// }
-
-// .form_privacy{
-//     font-size: var(--Text-Normal);
-//     font-weight: 700;
-//     margin-left: var(--Margin8);
-// }
-
-// .form_checkbox{
-//     aspect-ratio: 1/1;
-//     background-color: var(--BLACK);
-//     border-radius: 50%;
-//     width: 4%;
-//     position: relative;
-
-//     &::after{
-//         content: "";
-//         aspect-ratio: 11/6;
-//         border-bottom: 2px solid var(--GRAY4);
-//         border-left: 2px solid var(--GRAY4);
-//         display: block; 
-//         opacity: 0;
-//         width: 50%;
-//         position: absolute;
-//         top: 27%;
-//         left: 25%;
-//         transform: rotate(-45deg);
-//     }
-//     &:checked::after{
-//         opacity: 1;
-//     }
-// }
-
 .form_submit{
     background-color: var(--BLACK);
     border-radius: 1000px;
