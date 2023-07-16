@@ -32,7 +32,7 @@ export default function NewsList({ posts }: any) {
                                 {post.properties.thumbnail.files.map((file: any) => {
                                     const src = (file.type === 'file') ? file.file.url : file.external.url;
                                     return (
-                                        <Image key={file.name} className={Styles.img} src={src} width={120} height={63} alt={title} />
+                                        <Image key={file.name} className={Styles.img} src={src} width={1200} height={630} alt={title} />
                                     )
                                 })}
                             </div>
