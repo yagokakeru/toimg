@@ -77,13 +77,15 @@ function renderBlock(block: any) {
             );
         case 'image':
             const caption = value.caption ? value.caption[0]?.plain_text : '';
+            const src = value.type == 'file' ? value.file.url : value.external.url;
             return (
-                <Image className={Styles.img} src={value.external.url} width={1200} height={630} alt={caption} />
+                <Image className={Styles.img} src={src} width={1200} height={630} alt={caption} />
             );
-        case 'video':
-            return (
-                <video className={Styles.img} src={value.file.url}></video>
-            );
+        // case 'video':
+        //     console.log(value);
+        //     return (
+        //         <video className={Styles.img} src={value.file.url} autoplay loop muted playsinline></video>
+        //     );
         case 'bulleted_list_item':
         case 'numbered_list_item':
             return (
@@ -129,7 +131,7 @@ export default function Detail({ page, blocks }: any) {
      */
     const title = page.properties.title.title[0].plain_text;
     const date = new Date(page.created_time).toISOString().split('T')[0].replace(/-/g, '.');
-    const thumbnail = page.properties.thumbnail.files[0].file.url
+    const thumbnail = page.properties.thumbnail.files[0].file.url;
 
     /**
      * Render

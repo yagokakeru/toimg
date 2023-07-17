@@ -67,17 +67,20 @@
     }
 }
 
+.default_center_ads{
+    position: absolute;
+    bottom: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
 .default_left_ads{
-    background-color: var(--GRAY4);
-    width: 23%;
     position: absolute;
     top: 28%;
     left: 4%;
 }
 
 .default_rigth_ads{
-    background-color: var(--GRAY4);
-    width: 23%;
     position: absolute;
     top: 28%;
     right: 4%;
