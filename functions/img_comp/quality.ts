@@ -32,7 +32,7 @@ function qualityChange(quality: number, modalContent: fileInfoList[], setFileInf
     const selectFileSizebyte = modalContent[0].selectFileSizebyte;
     const qualityArgument = quality / 100;
     const rotate = modalContent[0].rotate;
-    const mimeType = (compType == 'to_compression') ? modalContent[0].selectFileMimeType : compType;
+    const mimeType = (compType == 'to-compression') ? modalContent[0].selectFileMimeType : compType;
 
     const image = document.createElement('img');
     image.src = modalContent[0].originalFileUrl;

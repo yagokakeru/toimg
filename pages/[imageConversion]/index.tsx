@@ -19,10 +19,10 @@ export default function ImageConversion() {
 
     let pageName;
     switch(path) {
-        case 'to_compression':
+        case 'to-compression':
             pageName = '画像を圧縮';
             break;
-        case 'to_webp':
+        case 'to-webp':
             pageName = 'WebPに変換';
             break;
         default:

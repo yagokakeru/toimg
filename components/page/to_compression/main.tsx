@@ -45,7 +45,7 @@ export default function Main({ path }: Props) {
 
     const root = (process.browser) && document.querySelector(':root') as any;
     switch(path) {
-        case 'to_compression':
+        case 'to-compression':
             root.style.setProperty('--COMP-MAIN', '#1A4CA7');
             root.style.setProperty('--COMP-DARK', '#050F21');
             root.style.setProperty('--COMP-LIGTH', '#E6EAF2');
@@ -57,7 +57,7 @@ export default function Main({ path }: Props) {
                 firstQuality: 0.65,
             };
             break;
-        case 'to_webp':
+        case 'to-webp':
             root.style.setProperty('--COMP-MAIN', '#2EA71A');
             root.style.setProperty('--COMP-DARK', '#092105');
             root.style.setProperty('--COMP-LIGTH', '#E8F2E6');
@@ -167,7 +167,7 @@ export default function Main({ path }: Props) {
                                         </div>
                                         <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} />
                                         <div className={Styles.file_info_data}>
-                                            <p className={Styles.file_info_data_text}>{(pageInfo.compType == 'to_compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>
+                                            <p className={Styles.file_info_data_text}>{(pageInfo.compType == 'to-compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>
                                             <p className={Styles.file_info_data_size}>{fileInfo.newFileSize}</p>
                                         </div>
                                         <p className={Styles.file_info_data_ratio}>{fileInfo.compressionRatio}%</p>

@@ -88,10 +88,10 @@ export default function Header() {
                             <div className={header.nav_content_box}>
                                 <Link className={header.nav} href={{ pathname: '/news' }}>お知らせ</Link>
                                 {
-                                    (router.pathname == '/') ? 
+                                    (router.pathname == '/') ?
                                     <>
-                                        <Scroll className={header.nav} to='feature' spy={ true } smooth={ true } duration={ 600 } offset={ 0 }>特徴</Scroll>
-                                        <Scroll className={header.nav} to='contact' spy={ true } smooth={ true } duration={ 600 } offset={ 0 }>お問い合わせ</Scroll>
+                                        <Scroll className={header.nav} to='feature' smooth={ true } duration={ 600 }>特徴</Scroll>
+                                        <Scroll className={header.nav} to='contact' smooth={ true } duration={ 600 }>お問い合わせ</Scroll>
                                     </>
                                     :
                                     <>

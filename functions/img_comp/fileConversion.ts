@@ -20,8 +20,8 @@ export function fileConversion(selectFiles: File[], fileInfoList: fileInfoList[]
         count++;
         const fileName = extensionRemove(selectFile.name);
         const blobUrl = window.URL.createObjectURL(selectFile); // Blob URLを取得
-        const mimeType = (compType == 'to_compression') ? selectFile.type : compType;
-        const extension = (compType == 'to_compression') ? fileTypeJudgment(selectFile.type).toLowerCase() : fileTypeJudgment(compType).toLowerCase();
+        const mimeType = (compType == 'to-compression') ? selectFile.type : compType;
+        const extension = (compType == 'to-compression') ? fileTypeJudgment(selectFile.type).toLowerCase() : fileTypeJudgment(compType).toLowerCase();
         const quality = firstQuality * 100;
 
         const image = document.createElement('img');

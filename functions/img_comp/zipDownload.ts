@@ -54,7 +54,7 @@ function generateImagesZip(images: any, fileLength: number, compType: string) {
         // blob から URL を生成
         const dataUrl = URL.createObjectURL(blob);
         dlLink.href = dataUrl;
-        dlLink.download = (compType == 'to_compression') ? `${fileLength}件の圧縮画像.zip` : `${fileLength}件のWebP.zip`;
+        dlLink.download = (compType == 'to-compression') ? `${fileLength}件の圧縮画像.zip` : `${fileLength}件のWebP.zip`;
 
         // 設置/クリック/削除
         document.body.insertAdjacentElement('beforeend', dlLink);

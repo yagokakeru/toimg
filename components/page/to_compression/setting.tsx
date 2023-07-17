@@ -161,7 +161,7 @@ export default function Setting({ fileId, pageInfo }: Props) {
                     <Image className={Styles.icon} src="/delete_icon.svg" alt='×' width={1} height={1} />
                 </div>
                 <p className={Styles.before_text}>{modalContent[0].originFileType}</p>
-                <p className={Styles.after_text}>{(pageInfo.compType == 'to_compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>
+                <p className={Styles.after_text}>{(pageInfo.compType == 'to-compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>
                 <div className={Styles.menu}>
                     <div className={Styles.box}>
                         <div className={Styles.btn} onClick={() => scaleUp(modalContent[0].scale, setFileInfoList, fileId)}>
@@ -224,7 +224,7 @@ export default function Setting({ fileId, pageInfo }: Props) {
                         </div>
                         <Image className={Styles.arrow} src="/right_arrow_white_icon.svg" alt="☛" width={5} height={4} />
                         <div className={Styles.data}>
-                            <p className={Styles.text}>{(pageInfo.compType == 'to_compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>
+                            <p className={Styles.text}>{(pageInfo.compType == 'to-compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>
                             <p className={Styles.size}>{modalContent[0].newFileSize}</p>
                         </div>
                         <p className={Styles.ratio}>{modalContent[0].compressionRatio}%</p>
