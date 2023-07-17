@@ -68,19 +68,22 @@
 }
 
 .default_center_ads{
+    width: 70%;
     position: absolute;
-    bottom: 25%;
+    bottom: 20%;
     left: 50%;
     transform: translateX(-50%);
 }
 
 .default_left_ads{
+    width: 20%;
     position: absolute;
     top: 28%;
     left: 4%;
 }
 
 .default_rigth_ads{
+    width: 20%;
     position: absolute;
     top: 28%;
     right: 4%;
