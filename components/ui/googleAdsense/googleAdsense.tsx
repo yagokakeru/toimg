@@ -39,7 +39,7 @@ export default function GoogleAdsense({ client, slot, style }: GoogleAdsenseProp
      * Render
      */
     return (
-        <div>
+        // <div>
             <ins
                 className="adsbygoogle"
                 style={style}
@@ -49,6 +49,6 @@ export default function GoogleAdsense({ client, slot, style }: GoogleAdsenseProp
                 data-full-width-responsive="true"
             >
             </ins>
-        </div>
+        // </div>
     )
 }
