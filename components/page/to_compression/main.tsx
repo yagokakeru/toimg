@@ -116,7 +116,7 @@ export default function Main({ path }: Props) {
                             <input className={Styles.input} name="myFile[]" type="file" accept=".png, .jpg, .jpeg, .gif, .svg" multiple onChange={fileSelect()} />
                         </label>
                     </div>
-                    <div className={Styles.default_center_ads}>
+                    {/* <div className={Styles.default_center_ads}>
                         <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'1946096041'} style={{display:'block', width: '728px', height: '90px'}} />
                     </div>
                     <div className={Styles.default_left_ads}>
@@ -124,7 +124,7 @@ export default function Main({ path }: Props) {
                     </div>
                     <div className={Styles.default_rigth_ads}>
                         <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8316087999'} style={{display: 'block', width: '250px', height: '200px', minHeight: '200px'}} />
-                    </div>
+                    </div> */}
                 </>
 
                 }
