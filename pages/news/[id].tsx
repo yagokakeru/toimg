@@ -66,7 +66,6 @@ export async function getStaticProps(context: any) {
         props: {
             page,
             blocks: blocksWithChildren
-            // blocks
         },
         revalidate: 1,
     }

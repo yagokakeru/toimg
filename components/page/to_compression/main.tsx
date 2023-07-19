@@ -46,10 +46,10 @@ export default function Main({ path }: Props) {
     const root = (process.browser) && document.querySelector(':root') as any;
     switch(path) {
         case 'to-compression':
-            root.style.setProperty('--COMP-MAIN', '#1A4CA7');
-            root.style.setProperty('--COMP-DARK', '#050F21');
-            root.style.setProperty('--COMP-LIGTH', '#E6EAF2');
-            root.style.setProperty('--COMP-MAIN-RGB', '26, 76, 167');
+            root.style?.setProperty('--COMP-MAIN', '#1A4CA7');
+            root.style?.setProperty('--COMP-DARK', '#050F21');
+            root.style?.setProperty('--COMP-LIGTH', '#E6EAF2');
+            root.style?.setProperty('--COMP-MAIN-RGB', '26, 76, 167');
             pageInfo = {
                 title: '画像を圧縮',
                 logo: '/comp_logo.svg',
@@ -58,10 +58,10 @@ export default function Main({ path }: Props) {
             };
             break;
         case 'to-webp':
-            root.style.setProperty('--COMP-MAIN', '#2EA71A');
-            root.style.setProperty('--COMP-DARK', '#092105');
-            root.style.setProperty('--COMP-LIGTH', '#E8F2E6');
-            root.style.setProperty('--COMP-MAIN-RGB', '46, 167, 26');
+            root.style?.setProperty('--COMP-MAIN', '#2EA71A');
+            root.style?.setProperty('--COMP-DARK', '#092105');
+            root.style?.setProperty('--COMP-LIGTH', '#E8F2E6');
+            root.style?.setProperty('--COMP-MAIN-RGB', '46, 167, 26');
             pageInfo = {
                 title: 'WebPに変換',
                 logo: '/webp_logo.svg',
