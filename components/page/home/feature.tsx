@@ -1,11 +1,6 @@
 // Component
 import Image from 'next/image'
-import { Fragment, RefObject, createRef, useEffect, useRef } from 'react'
-
-// Dependencies
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
-gsap.registerPlugin(ScrollTrigger);
+import { Fragment } from 'react'
 
 // Style
 import Styles from '@/components/page/home/feature.module.scss'
@@ -32,47 +27,11 @@ const featureInfo = [
 
 export default function Feature() {
     /**
-     * Setting
-     */
-    const refSection = useRef<HTMLDivElement>(null);
-    const refInners = useRef<RefObject<HTMLDivElement>[]>([]);
-    featureInfo.forEach((_, index) => {
-        refInners.current[index] = createRef<HTMLDivElement>();
-    });
-
-    /**
-     * Animation
-     */
-    useEffect(() => {
-        // const TL = gsap.timeline({
-        //     scrollTrigger: {
-        //         trigger: '#feature',
-        //         // start: 'top top',
-        //         // end: '+=300%',
-        //         // end: `+=${2500 - window.innerHeight}px`,
-        //         // endTrigger: '#feature',
-        //         // end: 'bottom bottom',
-        //         // pinType: 'fixed',
-        //         // scrub: true,
-        //         pin: true,
-        //         // pinSpacing: false,
-        //         markers: true,
-        //         // invalidateOnRefresh: true,
-        //     }
-        // });
-
-        // TL.fromTo('#inner1', { autoAlpha: 0,  }, { autoAlpha: 1, })
-        // .fromTo('#inner2', { autoAlpha: 0, }, { autoAlpha: 1, })
-    }, []);
-
-
-
-    /**
      * Render
      */
     return (
         <>
-            <section className={Styles.section} id="feature" ref={refSection}>
+            <section className={Styles.section} id="feature">
                 <div className={Styles.container}>
                     <h2 className={Styles.title}>特徴</h2>
                     <h3 className={Styles.head}>3つの強み</h3>
@@ -80,7 +39,7 @@ export default function Feature() {
                         {featureInfo.map((info, index) => {
                             return (
                                 <Fragment key={index}>
-                                    <div className={Styles.inner} id={`inner${index}`} ref={refInners.current[index]}>
+                                    <div className={Styles.inner} id={`inner${index}`}>
                                         <div className={Styles.info}>
                                             <h4 className={Styles.feature_title}>{info.title}</h4>
                                             <p className={Styles.feature_text}>{info.text}</p>
