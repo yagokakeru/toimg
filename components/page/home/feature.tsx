@@ -1,6 +1,6 @@
 // Component
 import Image from 'next/image'
-import { Fragment } from 'react'
+import { Fragment, RefObject, createRef, useEffect, useRef } from 'react'
 
 // Style
 import Styles from '@/components/page/home/feature.module.scss'
@@ -26,6 +26,56 @@ const featureInfo = [
 ];
 
 export default function Feature() {
+    /**
+     * Setting
+     */
+    const comp = useRef();
+    const refSection = useRef<HTMLDivElement>(null);
+    const refInners = useRef<RefObject<HTMLDivElement>[]>([]);
+    featureInfo.forEach((_, index) => {
+        refInners.current[index] = createRef<HTMLDivElement>();
+    });
+
+    /**
+     * Animation
+     */
+    useEffect(() => {
+        let ctx = gsap.context(() => {
+            gsap.to(refSection.current, {
+                scrollTrigger: {
+                    start: 'top 5%',
+                    end: '+=3000s',
+                    pin: refSection.current,
+                }
+            })
+
+            gsap.to(refInners.current[1].current, {
+                clipPath: 'inset(-20% -300px -300px -300px)',
+                y: 0,
+                scrollTrigger: {
+                    trigger: refInners.current[1].current,
+                    toggleActions: 'play none none reverse',
+                    start: '+=1000s',
+                    end: '+=1000s',
+                }
+            });
+            gsap.to(refInners.current[2].current, {
+                clipPath: 'inset(-20% -300px -300px -300px)',
+                y: 0,
+                scrollTrigger: {
+                    trigger: refInners.current[2].current,
+                    toggleActions: 'play none none reverse',
+                    start: '+=2000s',
+                    end: '+=1000s',
+                }
+            });
+        }, refSection);
+
+        return () => ctx.revert();
+    }, []);
+
+
+
     /**
      * Render
      */
