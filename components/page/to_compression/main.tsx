@@ -10,7 +10,7 @@ import { DraggingStart, SelectFiles, FileInfoList } from '@/recoil/globalState'
 // Component
 import Image from 'next/image'
 import Setting from '@/components/page/to_compression/setting'
-import GoogleAdsense from '@/components/ui/googleAdsense/googleAdsense'
+// import GoogleAdsense from '@/components/ui/googleAdsense/googleAdsense'
 
 // Function
 import { dragover, dragleave, fileSelect } from '@/functions/img_comp/dnd'

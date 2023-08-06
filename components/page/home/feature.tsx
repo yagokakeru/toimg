@@ -1,3 +1,8 @@
+// Dependencies
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
+gsap.registerPlugin(ScrollTrigger);
+
 // Component
 import Image from 'next/image'
 import { Fragment, RefObject, createRef, useEffect, useRef } from 'react'
@@ -29,7 +34,6 @@ export default function Feature() {
     /**
      * Setting
      */
-    const comp = useRef();
     const refSection = useRef<HTMLDivElement>(null);
     const refInners = useRef<RefObject<HTMLDivElement>[]>([]);
     featureInfo.forEach((_, index) => {
@@ -45,7 +49,7 @@ export default function Feature() {
                 scrollTrigger: {
                     start: 'top 5%',
                     end: '+=3000s',
-                    pin: refSection.current,
+                    pin: refSection.current
                 }
             })
 
@@ -81,7 +85,7 @@ export default function Feature() {
      */
     return (
         <>
-            <section className={Styles.section} id="feature">
+            <section className={Styles.section} id="feature" ref={refSection}>
                 <div className={Styles.container}>
                     <h2 className={Styles.title}>特徴</h2>
                     <h3 className={Styles.head}>3つの強み</h3>
@@ -89,7 +93,7 @@ export default function Feature() {
                         {featureInfo.map((info, index) => {
                             return (
                                 <Fragment key={index}>
-                                    <div className={Styles.inner} id={`inner${index}`}>
+                                    <div className={Styles.inner} ref={refInners.current[index]}>
                                         <div className={Styles.info}>
                                             <h4 className={Styles.feature_title}>{info.title}</h4>
                                             <p className={Styles.feature_text}>{info.text}</p>

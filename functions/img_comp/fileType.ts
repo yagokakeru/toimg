@@ -4,7 +4,7 @@
 export function fileTypeJudgment(type: string): string {
     switch (type) {
         case 'image/jpeg':
-            return 'JPEG';
+            return 'JPG';
             break;
         case 'image/png':
             return 'PNG';
