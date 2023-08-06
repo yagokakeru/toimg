@@ -1,0 +1,23 @@
+.section{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+}
+
+.container{
+    text-align: center;
+}
+
+.title{
+    font-size: var(--Heading-H1);
+    font-weight: 700;
+}
+
+.text{
+    font-size: var(--Heading-H5);
+    font-weight: 700;
+    margin-top: var(--Margin24);
+    margin-bottom: var(--Margin56);
+}

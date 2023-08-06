@@ -42,3 +42,26 @@ export default function ImageConversion() {
         </>
     )
 }
+
+
+export async function getStaticProps({params}: any) {
+    return {
+        props: params
+    };
+}
+
+export async function getStaticPaths() {
+    const paths = [ 
+        {
+            params: { imageConversion: 'to-compression' } 
+        },
+        { 
+            params: { imageConversion: 'to-webp' }
+        }
+    ];
+
+    return {
+        paths,
+        fallback: false
+    }
+}

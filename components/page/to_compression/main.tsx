@@ -10,7 +10,7 @@ import { DraggingStart, SelectFiles, FileInfoList } from '@/recoil/globalState'
 // Component
 import Image from 'next/image'
 import Setting from '@/components/page/to_compression/setting'
-import GoogleAdsense from '@/components/ui/googleAdsense/googleAdsense'
+// import GoogleAdsense from '@/components/ui/googleAdsense/googleAdsense'
 
 // Function
 import { dragover, dragleave, fileSelect } from '@/functions/img_comp/dnd'
@@ -46,10 +46,10 @@ export default function Main({ path }: Props) {
     const root = (process.browser) && document.querySelector(':root') as any;
     switch(path) {
         case 'to-compression':
-            root.style.setProperty('--COMP-MAIN', '#1A4CA7');
-            root.style.setProperty('--COMP-DARK', '#050F21');
-            root.style.setProperty('--COMP-LIGTH', '#E6EAF2');
-            root.style.setProperty('--COMP-MAIN-RGB', '26, 76, 167');
+            root.style?.setProperty('--COMP-MAIN', '#1A4CA7');
+            root.style?.setProperty('--COMP-DARK', '#050F21');
+            root.style?.setProperty('--COMP-LIGTH', '#E6EAF2');
+            root.style?.setProperty('--COMP-MAIN-RGB', '26, 76, 167');
             pageInfo = {
                 title: '画像を圧縮',
                 logo: '/comp_logo.svg',
@@ -58,10 +58,10 @@ export default function Main({ path }: Props) {
             };
             break;
         case 'to-webp':
-            root.style.setProperty('--COMP-MAIN', '#2EA71A');
-            root.style.setProperty('--COMP-DARK', '#092105');
-            root.style.setProperty('--COMP-LIGTH', '#E8F2E6');
-            root.style.setProperty('--COMP-MAIN-RGB', '46, 167, 26');
+            root.style?.setProperty('--COMP-MAIN', '#2EA71A');
+            root.style?.setProperty('--COMP-DARK', '#092105');
+            root.style?.setProperty('--COMP-LIGTH', '#E8F2E6');
+            root.style?.setProperty('--COMP-MAIN-RGB', '46, 167, 26');
             pageInfo = {
                 title: 'WebPに変換',
                 logo: '/webp_logo.svg',
@@ -117,7 +117,7 @@ export default function Main({ path }: Props) {
                         </label>
                     </div>
                     {/* <div className={Styles.default_center_ads}>
-                        <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8830259165'} style={{display:'block', width: '728px', height: '90px'}} />
+                        <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'1946096041'} style={{display:'block', width: '728px', height: '90px'}} />
                     </div>
                     <div className={Styles.default_left_ads}>
                         <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8316087999'} style={{display: 'block', width: '250px', height: '200px', minHeight: '200px'}} />

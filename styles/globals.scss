@@ -38,6 +38,7 @@
 	--Margin96: 9.6rem;
 	--Margin120: 12rem;
 	--Margin160: 16rem;
+	--Margin200: 20rem;
 }
 
 
@@ -59,18 +60,10 @@ html{
 	}
 }
 
-html,
-body {
-	overflow-x: hidden;
-}
-
-html,
-body,
-main,
-#__next
-{
-	// height: 100%;
-}
+// html,
+// body{
+// 	overflow-x: hidden;
+// }
 
 body {
 	color: var(--BLACK);

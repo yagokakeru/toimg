@@ -1,11 +1,11 @@
-// Component
-import Image from 'next/image'
-import { Fragment, RefObject, createRef, useEffect, useRef } from 'react'
-
 // Dependencies
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger);
+
+// Component
+import Image from 'next/image'
+import { Fragment, RefObject, createRef, useEffect, useRef } from 'react'
 
 // Style
 import Styles from '@/components/page/home/feature.module.scss'
@@ -44,25 +44,38 @@ export default function Feature() {
      * Animation
      */
     useEffect(() => {
-        // const TL = gsap.timeline({
-        //     scrollTrigger: {
-        //         trigger: '#feature',
-        //         // start: 'top top',
-        //         // end: '+=300%',
-        //         // end: `+=${2500 - window.innerHeight}px`,
-        //         // endTrigger: '#feature',
-        //         // end: 'bottom bottom',
-        //         // pinType: 'fixed',
-        //         // scrub: true,
-        //         pin: true,
-        //         // pinSpacing: false,
-        //         markers: true,
-        //         // invalidateOnRefresh: true,
-        //     }
-        // });
+        let ctx = gsap.context(() => {
+            gsap.to(refSection.current, {
+                scrollTrigger: {
+                    start: 'top 5%',
+                    end: '+=3000s',
+                    pin: refSection.current
+                }
+            })
 
-        // TL.fromTo('#inner1', { autoAlpha: 0,  }, { autoAlpha: 1, })
-        // .fromTo('#inner2', { autoAlpha: 0, }, { autoAlpha: 1, })
+            gsap.to(refInners.current[1].current, {
+                clipPath: 'inset(-20% -300px -300px -300px)',
+                y: 0,
+                scrollTrigger: {
+                    trigger: refInners.current[1].current,
+                    toggleActions: 'play none none reverse',
+                    start: '+=1000s',
+                    end: '+=1000s',
+                }
+            });
+            gsap.to(refInners.current[2].current, {
+                clipPath: 'inset(-20% -300px -300px -300px)',
+                y: 0,
+                scrollTrigger: {
+                    trigger: refInners.current[2].current,
+                    toggleActions: 'play none none reverse',
+                    start: '+=2000s',
+                    end: '+=1000s',
+                }
+            });
+        }, refSection);
+
+        return () => ctx.revert();
     }, []);
 
 
@@ -80,7 +93,7 @@ export default function Feature() {
                         {featureInfo.map((info, index) => {
                             return (
                                 <Fragment key={index}>
-                                    <div className={Styles.inner} id={`inner${index}`} ref={refInners.current[index]}>
+                                    <div className={Styles.inner} ref={refInners.current[index]}>
                                         <div className={Styles.info}>
                                             <h4 className={Styles.feature_title}>{info.title}</h4>
                                             <p className={Styles.feature_text}>{info.text}</p>
