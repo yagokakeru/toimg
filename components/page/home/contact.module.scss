@@ -1,5 +1,5 @@
 .section{
-    padding-top: var(--Margin160);
+    padding-top: 24rem;
     padding-bottom: var(--Margin160);
 }
 
@@ -103,7 +103,7 @@
 
 @media screen and (max-width: 768px) {
     .section{
-        padding-top: var(--Margin120);
+        padding-top: var(--Margin200);
     }
     
     .title{
@@ -141,5 +141,13 @@
         margin-top: var(--Margin64);
         padding-top: var(--Margin24);
         padding-bottom: var(--Margin24);
+    }
+}
+
+
+
+@media screen and (max-width: 500px) {
+    .section{
+        padding-top: 80rem;
     }
 }
