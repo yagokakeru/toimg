@@ -2,11 +2,6 @@
 import Image from 'next/image'
 import { Fragment, RefObject, createRef, useEffect, useRef } from 'react'
 
-// Dependencies
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
-gsap.registerPlugin(ScrollTrigger);
-
 // Style
 import Styles from '@/components/page/home/feature.module.scss'
 
@@ -86,7 +81,7 @@ export default function Feature() {
      */
     return (
         <>
-            <section className={Styles.section} id="feature" ref={refSection}>
+            <section className={Styles.section} id="feature">
                 <div className={Styles.container}>
                     <h2 className={Styles.title}>特徴</h2>
                     <h3 className={Styles.head}>3つの強み</h3>
@@ -94,7 +89,7 @@ export default function Feature() {
                         {featureInfo.map((info, index) => {
                             return (
                                 <Fragment key={index}>
-                                    <div className={Styles.inner} id={`inner${index}`} ref={refInners.current[index]}>
+                                    <div className={Styles.inner} id={`inner${index}`}>
                                         <div className={Styles.info}>
                                             <h4 className={Styles.feature_title}>{info.title}</h4>
                                             <p className={Styles.feature_text}>{info.text}</p>
