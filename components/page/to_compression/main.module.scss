@@ -295,6 +295,10 @@
 
 
 @media screen and (max-width: 500px) {
+    .section{
+        min-height: 0;
+    }
+
     .title_wrap{
         padding-top: 96px;
     }
