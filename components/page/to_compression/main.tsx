@@ -115,10 +115,13 @@ export default function Main({ path }: Props) {
                             画像を選択
                             <input className={Styles.input} name="myFile[]" type="file" accept=".png, .jpg, .jpeg, .gif, .svg" multiple onChange={fileSelect()} />
                         </label>
+                        <div className={Styles.default_center_ads}>
+                            <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8830259165'} style={{display:'block', marginRight: 'auto', marginLeft: 'auto', width: '100%', minWidth: '320px', maxWidth: '728px', height: '90px'}} />
+                        </div>
                     </div>
 
                     <div className={Styles.default_center_ads}>
-                        <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8830259165'} style={{display:'inline-block', width: '728px', height: '90px'}} />
+                        <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8830259165'} style={{display:'block', width: '728px', height: '90px'}} />
                     </div>
                     {/* <div className={Styles.default_left_ads}>
                         <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8316087999'} style={{display: 'block', width: '250px', height: '200px', minHeight: '200px'}} />
