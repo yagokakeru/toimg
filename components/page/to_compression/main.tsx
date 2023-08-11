@@ -2,6 +2,7 @@
 import { useEffect } from 'react'
 import { useRouter } from 'next/router'
 import useModal from '@/hooks/useModal'
+import useWindowSize from '@/hooks/useWindowSize'
 
 // Recoil
 import { useRecoilState } from 'recoil'
@@ -35,6 +36,7 @@ export default function Main({ path }: Props) {
     const [ draggingStart ] = useRecoilState(DraggingStart);
     const [ selectFiles, setSelectFiles ] = useRecoilState(SelectFiles);
     const [ fileInfoList, setFileInfoList ] = useRecoilState(FileInfoList);
+    const [ WinWidth ] = useWindowSize();
     const [ isVisible, setIsVisible ] = useModal('to_webp');
     let pageInfo = {
         title: '',
@@ -116,21 +118,21 @@ export default function Main({ path }: Props) {
                             <input className={Styles.input} name="myFile[]" type="file" accept=".png, .jpg, .jpeg, .gif, .svg" multiple onChange={fileSelect()} />
                         </label>
                         <div className={Styles.default_center_ads}>
-                            <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8830259165'} style={{display:'block', marginRight: 'auto', marginLeft: 'auto', width: '90%', maxWidth: '728px', height: '90px',
-                            background: '#000'
-                            }} />
+                            <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8830259165'} style={{display:'block', marginRight: 'auto', marginLeft: 'auto', width: '90%', maxWidth: '728px', height: '90px'}} />
                         </div>
                     </div>
 
-                    {/* <div className={Styles.default_center_ads}>
-                        <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8830259165'} style={{display:'block', width: '728px', height: '90px'}} />
-                    </div> */}
-                    {/* <div className={Styles.default_left_ads}>
-                        <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8316087999'} style={{display: 'block', width: '250px', height: '200px', minHeight: '200px'}} />
-                    </div>
-                    <div className={Styles.default_rigth_ads}>
-                        <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8316087999'} style={{display: 'block', width: '250px', height: '200px', minHeight: '200px'}} />
-                    </div> */}
+                    {(WinWidth >= 769) &&
+                        <>
+                            <div className={Styles.default_left_ads}>
+                                <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8830259165'} style={{display:'block', width: '250px', maxWidth: '250px', height: '250px'}} />
+                            </div>
+                            <div className={Styles.default_rigth_ads}>
+                                <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8830259165'} style={{display:'block', width: '250px', maxWidth: '250px', height: '250px'}} />
+                            </div>
+                        </>
+                    }
+
                 </>
 
                 }

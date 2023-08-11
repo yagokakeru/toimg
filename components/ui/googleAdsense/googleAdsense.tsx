@@ -40,16 +40,13 @@ export default function GoogleAdsense({ client, slot, style }: GoogleAdsenseProp
      * Render
      */
     return (
-        // <div>
-            <ins
-                className="adsbygoogle"
-                style={style}
-                data-ad-client={client}
-                data-ad-slot={slot}
-                // data-ad-format="auto"
-                data-full-width-responsive="true"
-            >
-            </ins>
-        // </div>
+        <ins
+            className="adsbygoogle"
+            style={style}
+            data-ad-client={client}
+            data-ad-slot={slot}
+            data-full-width-responsive="true"
+        >
+        </ins>
     )
 }

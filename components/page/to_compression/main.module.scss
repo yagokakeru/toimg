@@ -3,8 +3,6 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    // height: 100vh !important;
-    // min-height: 100vh;
     height: 100vh;
     min-height: 620px;
     position: relative;
@@ -67,31 +65,21 @@
     .input{
         display: none;
     }
-}
 
-.default_center_ads{
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 48px;
-    // width: 728px;
-    // height: 90px;
-    // position: absolute;
-    // bottom: 20%;
-    // left: 50%;
-    // transform: translateX(-50%);
+    .default_center_ads{
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 48px;
+    }
 }
 
 .default_left_ads{
-    width: 250px;
-    height: 200px;
     position: absolute;
     top: 28%;
     left: 4%;
 }
 
 .default_rigth_ads{
-    width: 250px;
-    height: 200px;
     position: absolute;
     top: 28%;
     right: 4%;
