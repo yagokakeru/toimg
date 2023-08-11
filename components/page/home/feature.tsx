@@ -5,7 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Component
 import Image from 'next/image'
-import { Fragment, RefObject, createRef, useEffect, useRef } from 'react'
+import { Fragment, RefObject, createRef, useLayoutEffect, useRef } from 'react'
 
 // Style
 import Styles from '@/components/page/home/feature.module.scss'
@@ -43,15 +43,15 @@ export default function Feature() {
     /**
      * Animation
      */
-    useEffect(() => {
+    useLayoutEffect(() => {
         let ctx = gsap.context(() => {
             gsap.to(refSection.current, {
                 scrollTrigger: {
                     start: 'top 5%',
                     end: '+=3000s',
-                    pin: refSection.current
+                    pin: refSection.current,
                 }
-            })
+            });
 
             gsap.to(refInners.current[1].current, {
                 clipPath: 'inset(-20% -300px -300px -300px)',
@@ -75,7 +75,10 @@ export default function Feature() {
             });
         }, refSection);
 
-        return () => ctx.revert();
+        return () => {
+            ctx.revert();
+            ScrollTrigger.killAll();
+        }
     }, []);
 
 
