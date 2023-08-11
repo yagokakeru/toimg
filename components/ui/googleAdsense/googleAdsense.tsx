@@ -46,7 +46,7 @@ export default function GoogleAdsense({ client, slot, style }: GoogleAdsenseProp
                 style={style}
                 data-ad-client={client}
                 data-ad-slot={slot}
-                data-ad-format="auto"
+                // data-ad-format="auto"
                 data-full-width-responsive="true"
             >
             </ins>

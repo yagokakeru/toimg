@@ -10,7 +10,7 @@ import { DraggingStart, SelectFiles, FileInfoList } from '@/recoil/globalState'
 // Component
 import Image from 'next/image'
 import Setting from '@/components/page/to_compression/setting'
-// import GoogleAdsense from '@/components/ui/googleAdsense/googleAdsense'
+import GoogleAdsense from '@/components/ui/googleAdsense/googleAdsense'
 
 // Function
 import { dragover, dragleave, fileSelect } from '@/functions/img_comp/dnd'
@@ -116,10 +116,11 @@ export default function Main({ path }: Props) {
                             <input className={Styles.input} name="myFile[]" type="file" accept=".png, .jpg, .jpeg, .gif, .svg" multiple onChange={fileSelect()} />
                         </label>
                     </div>
-                    {/* <div className={Styles.default_center_ads}>
-                        <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'1946096041'} style={{display:'block', width: '728px', height: '90px'}} />
+
+                    <div className={Styles.default_center_ads}>
+                        <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8830259165'} style={{display:'inline-block', width: '728px', height: '90px'}} />
                     </div>
-                    <div className={Styles.default_left_ads}>
+                    {/* <div className={Styles.default_left_ads}>
                         <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8316087999'} style={{display: 'block', width: '250px', height: '200px', minHeight: '200px'}} />
                     </div>
                     <div className={Styles.default_rigth_ads}>
@@ -185,6 +186,8 @@ export default function Main({ path }: Props) {
 
                 {draggingStart && <div className={Styles.drop_area} >ここにドラッグ＆ドロップ</div>}
             </section>
+
+            <div className={Styles.sample}></div>
         </>
     )
 }
