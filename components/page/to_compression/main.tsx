@@ -120,9 +120,9 @@ export default function Main({ path }: Props) {
                         </div>
                     </div>
 
-                    <div className={Styles.default_center_ads}>
+                    {/* <div className={Styles.default_center_ads}>
                         <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8830259165'} style={{display:'block', width: '728px', height: '90px'}} />
-                    </div>
+                    </div> */}
                     {/* <div className={Styles.default_left_ads}>
                         <GoogleAdsense client={'ca-pub-4150493854629852'} slot={'8316087999'} style={{display: 'block', width: '250px', height: '200px', minHeight: '200px'}} />
                     </div>
