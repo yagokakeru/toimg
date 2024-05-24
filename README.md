@@ -2,14 +2,25 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
+このプロジェクトではnpmを使います。
+
+```bash
+npm i
+```
+
+.envファイルを用意
+
+```bash
+NEXT_PUBLIC_NOTION_API_KEY = "*********"
+NEXT_PUBLIC_NOTION_DATABASE_ID = "*********"
+
+NEXT_PUBLIC_SendGrid_API_KEY = "*********"
+```
+
 First, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
