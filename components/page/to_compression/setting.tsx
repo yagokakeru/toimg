@@ -2,16 +2,16 @@
 import { css, jsx } from '@emotion/react'
 
 // Hooks
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import useModal from '@/hooks/useModal'
 import useWindowSize from '@/hooks/useWindowSize'
 
-// Recoil
-import { useRecoilState } from 'recoil'
-import { FileInfoList } from '@/recoil/globalState'
+// jotai
+import { useAtom } from 'jotai'
+import { FileInfoList } from '@/store/globalState'
 
 // Component
-import Image from 'next/image'
+import Image from "next/image"
 import ToolTip from './toolTip'
 
 // Function
@@ -39,12 +39,20 @@ type Props = {
     },
 }
 
+function statusOpen(target: HTMLDivElement | null) {
+    gsap.to(target, { duration: .3, xPercent: 100 });
+}
+
+function statusClose(target: HTMLDivElement | null) {
+    gsap.to(target, { duration: .3, xPercent: 0 });
+}
+
 export default function Setting({ fileId, pageInfo }: Props) {
     /**
      * Setting
      */
-    const [fileInfoList, setFileInfoList] = useRecoilState(FileInfoList);
-    const [, setIsVisible] = useModal('to_webp');
+    const [fileInfoList, setFileInfoList] = useAtom(FileInfoList);
+    const [, setIsVisible] = useModal();
     const [ WinWidth ] = useWindowSize();
     const [isScaleVisible, setIsScaleVisible] = useState(false);
     const [isStatusActive, setIsStatusActive] = useState(false);
@@ -62,36 +70,35 @@ export default function Setting({ fileId, pageInfo }: Props) {
     /**
      * Function
      */
-    function statusOpen() {
-        gsap.to(refStatus.current, .3, { xPercent: 100 });
-    }
-
-    function statusClose() {
-        gsap.to(refStatus.current, .3, { xPercent: 0 });
-    }
-
     function statusClick() {
         if (WinWidth > 1024) {
             //
         } else {
             if(isStatusActive) {
-                statusOpen();
+                statusOpen(refStatus.current);
                 setIsStatusActive(false);
             } else {
-                statusClose();
+                statusClose(refStatus.current);
                 setIsStatusActive(true);
             }
         }
     }
 
-    (WinWidth > 1024) && gsap.set(refStatus.current, { xPercent: 0 });
-    if (WinWidth <= 1024 && isStatusActive) {
-        statusClose();
-    } else if(WinWidth <= 768 && !isStatusActive) {
-        statusOpen();
-    } else {
-        //
-    }
+    /**
+     * Animation
+     */
+    useLayoutEffect(() => {
+        // 画面幅の取得前は何もしない
+        if (WinWidth === 0) return;
+
+        if (WinWidth > 1024) {
+            gsap.set(refStatus.current, { xPercent: 0 });
+        } else if (isStatusActive) {
+            statusClose(refStatus.current);
+        } else if (WinWidth <= 768) {
+            statusOpen(refStatus.current);
+        }
+    }, [WinWidth, isStatusActive]);
 
     /**
      * Styles
@@ -144,10 +151,30 @@ export default function Setting({ fileId, pageInfo }: Props) {
                 onWheel={(event) => scaleMousewheel(event.deltaY, modalContent[0].scale, setFileInfoList, fileId)}
             >
                 <div className={Styles.img_wrap} css={AfterImgWrap}>
-                    <Image className={Styles.img} css={AfterImg} src={modalContent[0].newFileUrl} width={1} height={1} alt='画像' />
+                    <Image
+                        className={Styles.img}
+                        css={AfterImg}
+                        src={modalContent[0].newFileUrl}
+                        width={1}
+                        height={1}
+                        alt='画像'
+                        style={{
+                            maxWidth: "100%",
+                            height: "auto"
+                        }} />
                 </div>
                 <div className={Styles.img_wrap} css={BeforeImgWrap}>
-                    <Image className={Styles.img} css={BeforeImg} src={modalContent[0].originalFileUrl} width={1} height={1} alt='画像' />
+                    <Image
+                        className={Styles.img}
+                        css={BeforeImg}
+                        src={modalContent[0].originalFileUrl}
+                        width={1}
+                        height={1}
+                        alt='画像'
+                        style={{
+                            maxWidth: "100%",
+                            height: "auto"
+                        }} />
                 </div>
                 <div
                     className={Styles.bar}
@@ -155,10 +182,25 @@ export default function Setting({ fileId, pageInfo }: Props) {
                     onMouseDown={compBarDndStart(fileId, setFileInfoList)}
                     onTouchStart={compBarTouchStart(fileId, setFileInfoList)}
                 >
-                    <Image className={Styles.icon} src="/comp_bar_icon.svg" alt='<>' width={1} height={1} />
+                    <Image
+                        className={Styles.icon}
+                        src="/comp_bar_icon.svg"
+                        alt='<>'
+                        width={1}
+                        height={1}
+                     />
                 </div>
                 <div className={Styles.close} onClick={() => setIsVisible(0)}>
-                    <Image className={Styles.icon} src="/delete_icon.svg" alt='×' width={1} height={1} />
+                    <Image
+                        className={Styles.icon}
+                        src="/delete_icon.svg"
+                        alt='×'
+                        width={1}
+                        height={1}
+                        style={{
+                            maxWidth: "100%",
+                            height: "auto"
+                        }} />
                 </div>
                 <p className={Styles.before_text}>{modalContent[0].originFileType}</p>
                 <p className={Styles.after_text}>{(pageInfo.compType == 'to-compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>
@@ -222,7 +264,16 @@ export default function Setting({ fileId, pageInfo }: Props) {
                             <p className={Styles.text}>{modalContent[0].originFileType}</p>
                             <p className={Styles.size}>{modalContent[0].originFileSize}</p>
                         </div>
-                        <Image className={Styles.arrow} src="/right_arrow_white_icon.svg" alt="☛" width={5} height={4} />
+                        <Image
+                            className={Styles.arrow}
+                            src="/right_arrow_white_icon.svg"
+                            alt="☛"
+                            width={5}
+                            height={4}
+                            style={{
+                                maxWidth: "100%",
+                                height: "auto"
+                            }} />
                         <div className={Styles.data}>
                             <p className={Styles.text}>{(pageInfo.compType == 'to-compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>
                             <p className={Styles.size}>{modalContent[0].newFileSize}</p>
@@ -233,5 +284,5 @@ export default function Setting({ fileId, pageInfo }: Props) {
                 </div>
             </div>
         </>
-    )
+    );
 }

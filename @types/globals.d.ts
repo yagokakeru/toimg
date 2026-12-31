@@ -22,5 +22,3 @@ interface fileInfoList {
     barLeft: string,
     fileClipPath: string,
 }
-
-type ModalType = 'to_compression' | 'to_webp' | 'to_avif';

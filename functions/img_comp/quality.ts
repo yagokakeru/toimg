@@ -1,5 +1,5 @@
-// Recoil
-import { SetterOrUpdater } from 'recoil'
+// React
+import type { Dispatch, SetStateAction } from 'react'
 
 // Function
 import { byteUnitChange } from '@/functions/img_comp/fileSize'
@@ -9,7 +9,7 @@ import { compressionRatio } from '@/functions/img_comp/compressionRatio'
  * クオリティ変更時のファイル変換関数
  * stateにファイル情報を追加する
  */
-export function qualityUpdate(eTargetVal: string, modalContent: fileInfoList[],  setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number, compType: string){
+export function qualityUpdate(eTargetVal: string, modalContent: fileInfoList[],  setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>, fileId: number, compType: string){
     const quality = eTargetVal;
     setFileInfoList((prevState) => prevState.map((obj) =>  (obj.id == fileId ? { ...obj, quality: quality } : obj)));
 
@@ -20,14 +20,14 @@ export function qualityUpdate(eTargetVal: string, modalContent: fileInfoList[], 
     }, 500);
 }
 
-export function qualityBlur(eTargetVal: string, modalContent: fileInfoList[],  setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number, compType: string) {
+export function qualityBlur(eTargetVal: string, modalContent: fileInfoList[],  setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>, fileId: number, compType: string) {
     const quality = qualityMinMax(Number(eTargetVal));
     setFileInfoList((prevState) => prevState.map((obj) =>  (obj.id == fileId ? { ...obj, quality: String(quality) } : obj)));
 
     qualityChange(quality, modalContent, setFileInfoList, fileId, compType)
 }
 
-function qualityChange(quality: number, modalContent: fileInfoList[], setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number, compType: string) {
+function qualityChange(quality: number, modalContent: fileInfoList[], setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>, fileId: number, compType: string) {
     const fileName = modalContent[0].originalFileName;
     const selectFileSizebyte = modalContent[0].selectFileSizebyte;
     const qualityArgument = quality / 100;

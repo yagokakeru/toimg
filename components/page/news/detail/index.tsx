@@ -5,7 +5,7 @@ import { Fragment } from 'react'
 import parse from 'html-react-parser'
 
 // Component
-import Image from 'next/image'
+import Image from "next/image"
 import Button from '@/components/ui/button/button'
 
 // Style
@@ -30,7 +30,7 @@ export function Text({ text }: any) {
                 }
             </>
         )
-    })
+    });
 }
 
 const renderNestedList = (block: any) => {
@@ -79,7 +79,16 @@ function renderBlock(block: any) {
             const caption = value.caption ? value.caption[0]?.plain_text : '';
             const src = value.type == 'file' ? value.file.url : value.external.url;
             return (
-                <Image className={Styles.img} src={src} width={1200} height={630} alt={caption} />
+                <Image
+                    className={Styles.img}
+                    src={src}
+                    width={1200}
+                    height={630}
+                    alt={caption}
+                    style={{
+                        maxWidth: "100%",
+                        height: "auto"
+                    }} />
             );
         // case 'video':
         //     console.log(value);
@@ -148,7 +157,16 @@ export default function Detail({ page, blocks }: any) {
                         })}
                     </p>
                     <h1 className={Styles.title}>{title}</h1>
-                    <Image className={Styles.thumbnail} src={thumbnail} width={1200} height={630} alt={title} />
+                    <Image
+                        className={Styles.thumbnail}
+                        src={thumbnail}
+                        width={1200}
+                        height={630}
+                        alt={title}
+                        style={{
+                            maxWidth: "100%",
+                            height: "auto"
+                        }} />
 
                     {blocks.map((block: any) => {
                         return (
@@ -164,5 +182,5 @@ export default function Detail({ page, blocks }: any) {
                 </div>
             </section>
         </>
-    )
+    );
 }

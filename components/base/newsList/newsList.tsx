@@ -1,6 +1,6 @@
 // Component
 import Link from 'next/link'
-import Image from 'next/image'
+import Image from "next/image"
 import { Fragment } from 'react'
 
 // Style
@@ -32,8 +32,18 @@ export default function NewsList({ posts }: any) {
                                 {post.properties.thumbnail.files.map((file: any) => {
                                     const src = (file.type === 'file') ? file.file.url : file.external.url;
                                     return (
-                                        <Image key={file.name} className={Styles.img} src={src} width={1200} height={630} alt={title} />
-                                    )
+                                        <Image
+                                            key={file.name}
+                                            className={Styles.img}
+                                            src={src}
+                                            width={1200}
+                                            height={630}
+                                            alt={title}
+                                            style={{
+                                                maxWidth: "100%",
+                                                height: "auto"
+                                            }} />
+                                    );
                                 })}
                             </div>
                             <h4 className={Styles.title}>{title}</h4>
@@ -43,6 +53,5 @@ export default function NewsList({ posts }: any) {
                 );
             })}
         </>
-
     );
 }

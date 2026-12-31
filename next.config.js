@@ -2,7 +2,12 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['s3.us-west-2.amazonaws.com','prod-files-secure.s3.us-west-2.amazonaws.com','images.unsplash.com','media0.giphy.com'],
+    remotePatterns: [
+      { protocol: 'https', hostname: 's3.us-west-2.amazonaws.com' },
+      { protocol: 'https', hostname: 'prod-files-secure.s3.us-west-2.amazonaws.com' },
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+      { protocol: 'https', hostname: 'media0.giphy.com' },
+    ],
   },
 }
 

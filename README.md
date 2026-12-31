@@ -1,12 +1,12 @@
 ## Getting Started
 
-このプロジェクトでは`npm`を使います。
+このプロジェクトでは`pnpm`を使います。
 
 ### リポジトリをクローンして、依存関係をインストール
 ```bash
 git clone https://github.com/yagokakeru/toimg.git
 cd toimg
-npm i
+pnpm i
 ```
 
 ### .env.localファイルを用意
@@ -29,7 +29,7 @@ NEXT_PUBLIC_SendGrid_API_KEY=
 ### 開発サーバーを起動
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 [http://localhost:3000](http://localhost:3000) をブラウザで開いて確認する。
