@@ -1,6 +1,5 @@
 // Dependencies
 import sgMail from '@sendgrid/mail'
-import { EmailData } from '@sendgrid/helpers/classes/email-address'
 
 // Next
 import { NextApiRequest, NextApiResponse } from 'next'

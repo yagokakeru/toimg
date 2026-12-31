@@ -2,7 +2,7 @@
 import { useRef } from 'react'
 
 // Component
-import Image from 'next/image'
+import Image from "next/image"
 
 // Style
 import product from './product.module.scss'
@@ -30,8 +30,19 @@ export default function ToolTip(props: Props) {
 
     return (
         <>
-            <Image className={product.nav_logo} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} src={props.src} alt={props.tooltipText} width={1} height={1} />
+            <Image
+                className={product.nav_logo}
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
+                src={props.src}
+                alt={props.tooltipText}
+                width={1}
+                height={1}
+                style={{
+                    maxWidth: "100%",
+                    height: "auto"
+                }} />
             <p className={product.nav_text} ref={ref}>{props.tooltipText}</p>
         </>
-    )
+    );
 }

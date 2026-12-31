@@ -1,8 +1,8 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 
-// Recoil
-import { useRecoilState, useSetRecoilState } from 'recoil';
-import { DraggingStart, SelectFiles, FileInfoList } from '@/recoil/globalState';
+// jotai
+import { useAtom, useSetAtom } from 'jotai';
+import { DraggingStart, SelectFiles, FileInfoList } from '@/store/globalState';
 
 // Function
 import { extensionValidation } from '@/functions/img_comp/extensionValidation'
@@ -12,23 +12,23 @@ import { fileUpLimit } from '@/functions/img_comp/conversionLimit'
  * ドラッグアンドドロップ処理
  */
 export function dragover(): any {
-    const setDraggingStart = useSetRecoilState(DraggingStart);
+    const setDraggingStart = useSetAtom(DraggingStart);
     return function(event: React.DragEvent<HTMLDivElement>) {
         event.preventDefault();
         setDraggingStart(true);
     }
 }
 export function dragleave(): any {
-    const setDraggingStart = useSetRecoilState(DraggingStart);
+    const setDraggingStart = useSetAtom(DraggingStart);
     return function(event: React.DragEvent<HTMLDivElement>) {
         event.preventDefault();
         setDraggingStart(false);
     }
 }
 export function fileSelect(): any {
-    const setDraggingStart = useSetRecoilState(DraggingStart);
-    const setSelectFiles = useSetRecoilState(SelectFiles);
-    const [ fileInfoList ] = useRecoilState(FileInfoList);
+    const setDraggingStart = useSetAtom(DraggingStart);
+    const setSelectFiles = useSetAtom(SelectFiles);
+    const [ fileInfoList ] = useAtom(FileInfoList);
     return function(event: React.DragEvent<HTMLDivElement> & React.ChangeEvent<HTMLInputElement>) {
         event.preventDefault();
         let selectFiles: File[] = [];

@@ -1,19 +1,8 @@
-// Recoil
-import { useRecoilState, SetterOrUpdater } from 'recoil'
-import { ModalVisibilityState } from '@/recoil/globalState'
+// jotai
+import { useAtom } from 'jotai'
+import { ModalVisibilityState } from '@/store/globalState'
 
-// Type
-type Response = [
-    number,
-    SetterOrUpdater<number>
-]
 
-const useModal = (modalType: ModalType): Response => {
-    const [isVisible, setIsVisible] = useRecoilState(
-        ModalVisibilityState(modalType)
-    )
-
-    return [isVisible, setIsVisible]
-}
+const useModal = () => useAtom(ModalVisibilityState)
 
 export default useModal

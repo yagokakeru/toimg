@@ -8,12 +8,12 @@ import { useRouter } from 'next/router'
 import useModal from '@/hooks/useModal'
 import useWindowSize from '@/hooks/useWindowSize'
 
-// Recoil
-import { useRecoilState } from 'recoil'
-import { DraggingStart, SelectFiles, FileInfoList } from '@/recoil/globalState'
+// jotai
+import { useAtom } from 'jotai'
+import { DraggingStart, SelectFiles, FileInfoList } from '@/store/globalState'
 
 // Component
-import Image from 'next/image'
+import Image from "next/image"
 import Setting from '@/components/page/to_compression/setting'
 import GoogleAdsense from '@/components/ui/googleAdsense/googleAdsense'
 
@@ -37,11 +37,11 @@ export default function Main({ path }: Props) {
      * Setting
      */
     const router = useRouter();
-    const [ draggingStart ] = useRecoilState(DraggingStart);
-    const [ selectFiles, setSelectFiles ] = useRecoilState(SelectFiles);
-    const [ fileInfoList, setFileInfoList ] = useRecoilState(FileInfoList);
+    const [ draggingStart ] = useAtom(DraggingStart);
+    const [ selectFiles, setSelectFiles ] = useAtom(SelectFiles);
+    const [ fileInfoList, setFileInfoList ] = useAtom(FileInfoList);
     const [ WinWidth ] = useWindowSize();
-    const [ isVisible, setIsVisible ] = useModal('to_webp');
+    const [ isVisible, setIsVisible ] = useModal();
     let pageInfo = {
         title: '',
         logo: '',
@@ -107,7 +107,16 @@ export default function Main({ path }: Props) {
                 onDrop={fileSelect()}
             >
                 <div className={Styles.title_wrap}>
-                    <Image className={Styles.title_img} src={pageInfo.logo} alt={pageInfo.title} width={1} height={1} />
+                    <Image
+                        className={Styles.title_img}
+                        src={pageInfo.logo}
+                        alt={pageInfo.title}
+                        width={1}
+                        height={1}
+                        style={{
+                            maxWidth: "100%",
+                            height: "auto"
+                        }} />
                     <h1 className={Styles.title}>{pageInfo.title}</h1>
                 </div>
                 <p className={Styles.sub_title}>JPG/PNG/GIF/SVGに対応</p>
@@ -145,17 +154,44 @@ export default function Main({ path }: Props) {
                     <div className={Styles.select_container}>
                         <div className={Styles.btn_wrap}>
                             <button className={Styles.btn} onClick={() => fileAllDelete(setFileInfoList)}>
-                                <Image className={Styles.btn_img} src="/delete_icon.svg" alt="すべて削除" width={1} height={1} />
+                                <Image
+                                    className={Styles.btn_img}
+                                    src="/delete_icon.svg"
+                                    alt="すべて削除"
+                                    width={1}
+                                    height={1}
+                                    style={{
+                                        maxWidth: "100%",
+                                        height: "auto"
+                                    }} />
                                 <p className={Styles.btn_text}>すべて削除</p>
                             </button>
                             <label className={Styles.btn}>
-                                <Image className={Styles.btn_img} src="/plus_icon.svg" alt="画像を追加" width={1} height={1} />
+                                <Image
+                                    className={Styles.btn_img}
+                                    src="/plus_icon.svg"
+                                    alt="画像を追加"
+                                    width={1}
+                                    height={1}
+                                    style={{
+                                        maxWidth: "100%",
+                                        height: "auto"
+                                    }} />
                                 <p className={Styles.btn_text}>画像を追加</p>
                                 <p className={Styles.btn_number}>{fileInfoList.length}</p>
                                 <input className={Styles.input} name="File[]" type="file" accept=".png, .jpg, .jpeg, .gif, .svg" multiple onChange={fileSelect()} />
                             </label>
                             <button className={Styles.btn} onClick={() => zipDownload(fileInfoList, pageInfo.compType)}>
-                                <Image className={Styles.btn_img} src="/download_white_icon.svg" alt="一括ダウンロード" width={1} height={1} />
+                                <Image
+                                    className={Styles.btn_img}
+                                    src="/download_white_icon.svg"
+                                    alt="一括ダウンロード"
+                                    width={1}
+                                    height={1}
+                                    style={{
+                                        maxWidth: "100%",
+                                        height: "auto"
+                                    }} />
                                 <p className={Styles.btn_text}>一括ダウンロード</p>
                             </button>
                         </div>
@@ -165,22 +201,67 @@ export default function Main({ path }: Props) {
                                 <div className={Styles.file_inner} key={index}>
                                     <div className={Styles.file_btn_box}>
                                         <div className={Styles.file_btn} onClick={() => setIsVisible(fileInfo.id)}>
-                                            <Image className={Styles.file_btn_img} src="/setting_icon.svg" alt="詳細設定" width={1} height={1} />
+                                            <Image
+                                                className={Styles.file_btn_img}
+                                                src="/setting_icon.svg"
+                                                alt="詳細設定"
+                                                width={1}
+                                                height={1}
+                                                style={{
+                                                    maxWidth: "100%",
+                                                    height: "auto"
+                                                }} />
                                         </div>
                                         <a className={Styles.file_btn} href={fileInfo.newFileUrl} download={fileInfo.newFileName}>
-                                            <Image className={Styles.file_btn_img} src="/download_gray_icon.svg" alt="個別ダウンロード" width={1} height={1} />
+                                            <Image
+                                                className={Styles.file_btn_img}
+                                                src="/download_gray_icon.svg"
+                                                alt="個別ダウンロード"
+                                                width={1}
+                                                height={1}
+                                                style={{
+                                                    maxWidth: "100%",
+                                                    height: "auto"
+                                                }} />
                                         </a>
                                         <div className={Styles.file_btn} onClick={() => fileDelete(fileInfo.id, fileInfoList, setFileInfoList)}>
-                                            <Image className={Styles.file_btn_img} src="/delete_icon.svg" alt="削除" width={1} height={1} />
+                                            <Image
+                                                className={Styles.file_btn_img}
+                                                src="/delete_icon.svg"
+                                                alt="削除"
+                                                width={1}
+                                                height={1}
+                                                style={{
+                                                    maxWidth: "100%",
+                                                    height: "auto"
+                                                }} />
                                         </div>
                                     </div>
-                                    <Image className={Styles.file_img} src={fileInfo.newFileUrl} alt="ファイル" width={16} height={11} />
+                                    <Image
+                                        className={Styles.file_img}
+                                        src={fileInfo.newFileUrl}
+                                        alt="ファイル"
+                                        width={16}
+                                        height={11}
+                                        style={{
+                                            maxWidth: "100%",
+                                            height: "auto"
+                                        }} />
                                     <div className={Styles.file_info_box}>
                                         <div className={Styles.file_info_data}>
                                             <p className={Styles.file_info_data_text}>{fileInfo.originFileType}</p>
                                             <p className={Styles.file_info_data_size}>{fileInfo.originFileSize}</p>
                                         </div>
-                                        <Image className={Styles.file_info_data_arrow} src="/right_arrow_gray_icon.svg" alt="☛" width={5} height={4} />
+                                        <Image
+                                            className={Styles.file_info_data_arrow}
+                                            src="/right_arrow_gray_icon.svg"
+                                            alt="☛"
+                                            width={5}
+                                            height={4}
+                                            style={{
+                                                maxWidth: "100%",
+                                                height: "auto"
+                                            }} />
                                         <div className={Styles.file_info_data}>
                                             <p className={Styles.file_info_data_text}>{(pageInfo.compType == 'to-compression') ? '変換後' : fileTypeJudgment(pageInfo.compType)}</p>
                                             <p className={Styles.file_info_data_size}>{fileInfo.newFileSize}</p>
@@ -200,5 +281,5 @@ export default function Main({ path }: Props) {
 
             <div className={Styles.sample}></div>
         </>
-    )
+    );
 }

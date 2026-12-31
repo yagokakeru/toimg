@@ -1,33 +1,30 @@
 // React
-import { Dispatch, SetStateAction } from 'react'
-
-// Recoil
-import { SetterOrUpdater } from 'recoil'
+import type { Dispatch, SetStateAction } from 'react'
 
 /**
  * スケール処理
  */
-export function scaleChange(eTargetVal: string, setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number) {
+export function scaleChange(eTargetVal: string, setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>, fileId: number) {
     const scaleVal = eTargetVal;
     setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: scaleVal } : obj)));
 }
 
-export function scaleBlur(eTargetVal: string, setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number) {
+export function scaleBlur(eTargetVal: string, setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>, fileId: number) {
     const scaleVal = scaleMinMax(Number(eTargetVal));
     setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: String(scaleVal) } : obj)));
 }
 
-export function scaleUp(nowScale: string, setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number) {
+export function scaleUp(nowScale: string, setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>, fileId: number) {
     const scaleVal = scaleMinMax(Number(nowScale) + 5);
     setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: String(scaleVal) } : obj)));
 }
 
-export function scaleDown(nowScale: string, setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number) {
+export function scaleDown(nowScale: string, setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>, fileId: number) {
     const scaleVal = scaleMinMax(Number(nowScale) - 5);
     setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: String(scaleVal) } : obj)));
 }
 
-export function scaleMousewheel(eDeltaY: number, nowScale: string, setFileInfoList: SetterOrUpdater<fileInfoList[]>, fileId: number) {
+export function scaleMousewheel(eDeltaY: number, nowScale: string, setFileInfoList: Dispatch<SetStateAction<fileInfoList[]>>, fileId: number) {
     const scaleVal = Math.sign(eDeltaY) == 1 ? scaleMinMax(Number(nowScale) - 10) : scaleMinMax(Number(nowScale) + 10);
     setFileInfoList((prevState) => prevState.map((obj) => (obj.id == fileId ? { ...obj, scale: String(scaleVal) } : obj)));
 }

@@ -1,5 +1,5 @@
 // React
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
 // Hooks
 import useWindowSize from '@/hooks/useWindowSize'
@@ -7,7 +7,7 @@ import { useRouter } from 'next/router'
 
 // Component
 import Link from 'next/link'
-import Image from 'next/image'
+import Image from "next/image"
 import { Link as Scroll } from 'react-scroll'
 
 // Dependencies
@@ -32,38 +32,31 @@ export default function Header() {
     /**
      * Function
      */
-    function menuOpen() {
-        gsap.to(refMenuInner.current, .3, { width: '120px' });
-        gsap.to(refNavBox.current, .3, { maxHeight: '122px' });
-    }
-
-    function menuClose() {
-        gsap.to(refMenuInner.current, .3, { width: '56px' });
-        gsap.to(refNavBox.current, .3, { maxHeight: '0px' });
-    }
-
     function menuClick() {
-        if (WinWidth > 768) {
-            //
-        } else {
-            if(menuActive) {
-                menuOpen();
-                setMenuActive(false);
-            } else {
-                menuClose();
-                setMenuActive(true);
-            }
+        if (WinWidth <= 768) {
+            setMenuActive(!menuActive);
         }
     }
 
-    (WinWidth > 768) && gsap.set(refMenuInner.current, { width: 'auto' });
-    if (WinWidth <= 768 && menuActive) {
-        menuClose();
-    } else if(WinWidth <= 768 && !menuActive) {
-        menuOpen();
-    } else {
-        //
-    }
+    /**
+     * Animation
+     * menuActiveがtrueのときメニューは閉じている
+     */
+    useLayoutEffect(() => {
+        // 画面幅の取得前は何もしない
+        if (WinWidth === 0) return;
+
+        if (WinWidth > 768) {
+            gsap.set(refMenuInner.current, { width: 'auto' });
+            gsap.set(refNavBox.current, { clearProps: 'maxHeight' });
+        } else if (menuActive) {
+            gsap.to(refMenuInner.current, { duration: .3, width: '56px' });
+            gsap.to(refNavBox.current, { duration: .3, maxHeight: '0px' });
+        } else {
+            gsap.to(refMenuInner.current, { duration: .3, width: '120px' });
+            gsap.to(refNavBox.current, { duration: .3, maxHeight: '122px' });
+        }
+    }, [WinWidth, menuActive]);
 
     /**
      * Render
@@ -74,7 +67,16 @@ export default function Header() {
                 <div className={header.wrap}>
                     <h1>
                         <Link className={header.logo_inner} href={{ pathname: '/' }}>
-                            <Image className={header.logo} src="/header_logo.svg" alt="toimg" width={1} height={1} />
+                            <Image
+                                className={header.logo}
+                                src="/header_logo.svg"
+                                alt="toimg"
+                                width={1}
+                                height={1}
+                                style={{
+                                    maxWidth: "100%",
+                                    height: "auto"
+                                }} />
                         </Link>
                     </h1>
 
@@ -95,11 +97,11 @@ export default function Header() {
                                     </>
                                     :
                                     <>
-                                        <Link href={`/#feature`} legacyBehavior>
-                                            <a className={header.nav}>特徴</a>
+                                        <Link href={`/#feature`} className={header.nav}>
+                                            特徴
                                         </Link>
-                                        <Link href={`/#contact`} legacyBehavior>
-                                            <a className={header.nav}>お問い合わせ</a>
+                                        <Link href={`/#contact`} className={header.nav}>
+                                            お問い合わせ
                                         </Link>
                                     </>
                                 }
@@ -109,5 +111,5 @@ export default function Header() {
                 </div>
             </header>
         </>
-    )
+    );
 }
