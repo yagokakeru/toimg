@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger);
 
 // Component
-import Image from "next/legacy/image"
+import Image from "next/image"
 import { Fragment, RefObject, createRef, useLayoutEffect, useRef } from 'react'
 
 // Style
@@ -101,14 +101,23 @@ export default function Feature() {
                                             <h4 className={Styles.feature_title}>{info.title}</h4>
                                             <p className={Styles.feature_text}>{info.text}</p>
                                         </div>
-                                        <Image className={Styles.img} src={info.img} alt={info.title} width={800} height={621} />
+                                        <Image
+                                            className={Styles.img}
+                                            src={info.img}
+                                            alt={info.title}
+                                            width={800}
+                                            height={621}
+                                            style={{
+                                                maxWidth: "100%",
+                                                height: "auto"
+                                            }} />
                                     </div>
                                 </Fragment>
-                            )
+                            );
                         })}
                     </div>
                 </div>
             </section>
         </>
-    )
+    );
 }

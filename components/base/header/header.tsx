@@ -7,7 +7,7 @@ import { useRouter } from 'next/router'
 
 // Component
 import Link from 'next/link'
-import Image from "next/legacy/image"
+import Image from "next/image"
 import { Link as Scroll } from 'react-scroll'
 
 // Dependencies
@@ -74,7 +74,16 @@ export default function Header() {
                 <div className={header.wrap}>
                     <h1>
                         <Link className={header.logo_inner} href={{ pathname: '/' }}>
-                            <Image className={header.logo} src="/header_logo.svg" alt="toimg" width={1} height={1} />
+                            <Image
+                                className={header.logo}
+                                src="/header_logo.svg"
+                                alt="toimg"
+                                width={1}
+                                height={1}
+                                style={{
+                                    maxWidth: "100%",
+                                    height: "auto"
+                                }} />
                         </Link>
                     </h1>
 
@@ -109,5 +118,5 @@ export default function Header() {
                 </div>
             </header>
         </>
-    )
+    );
 }

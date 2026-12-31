@@ -3,7 +3,7 @@ import { useRouter } from 'next/router'
 
 // Component
 import Link from 'next/link'
-import Image from "next/legacy/image"
+import Image from "next/image"
 import { Link as Scroll } from 'react-scroll'
 
 // Style
@@ -25,7 +25,16 @@ export default function Footer() {
                 <div className={Styles.wrap}>
                     <div className={Styles.bottom_inner}>
                         <Link href={{ pathname: '/' }}>
-                            <Image className={Styles.logo} src="/footer_logo.svg" alt="toimg" width={18} height={5} />
+                            <Image
+                                className={Styles.logo}
+                                src="/footer_logo.svg"
+                                alt="toimg"
+                                width={18}
+                                height={5}
+                                style={{
+                                    maxWidth: "100%",
+                                    height: "auto"
+                                }} />
                         </Link>
                         <div className={Styles.menu_list}>
                             <Link className={Styles.menu} href={{ pathname: '/news' }}>お知らせ</Link>
@@ -51,5 +60,5 @@ export default function Footer() {
                 </div>
             </footer>
         </>
-    )
+    );
 }
