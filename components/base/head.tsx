@@ -24,6 +24,8 @@ export default function Headmeta({pageName, pagePath}: MetaData) {
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
                 <meta name="description" content="" />
 
+                {process.env.NEXT_PUBLIC_APP_ENV !== 'production' && <meta name="robots" content="noindex,nofollow" />}
+
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content={`https://toimg.kakechimaru.com${pagePath}`} />
                 <meta property="og:title" content="toimg" />
