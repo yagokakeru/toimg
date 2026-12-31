@@ -8,9 +8,9 @@ import { useRouter } from 'next/router'
 import useModal from '@/hooks/useModal'
 import useWindowSize from '@/hooks/useWindowSize'
 
-// Recoil
-import { useRecoilState } from 'recoil'
-import { DraggingStart, SelectFiles, FileInfoList } from '@/recoil/globalState'
+// jotai
+import { useAtom } from 'jotai'
+import { DraggingStart, SelectFiles, FileInfoList } from '@/store/globalState'
 
 // Component
 import Image from "next/image"
@@ -37,11 +37,11 @@ export default function Main({ path }: Props) {
      * Setting
      */
     const router = useRouter();
-    const [ draggingStart ] = useRecoilState(DraggingStart);
-    const [ selectFiles, setSelectFiles ] = useRecoilState(SelectFiles);
-    const [ fileInfoList, setFileInfoList ] = useRecoilState(FileInfoList);
+    const [ draggingStart ] = useAtom(DraggingStart);
+    const [ selectFiles, setSelectFiles ] = useAtom(SelectFiles);
+    const [ fileInfoList, setFileInfoList ] = useAtom(FileInfoList);
     const [ WinWidth ] = useWindowSize();
-    const [ isVisible, setIsVisible ] = useModal('to_webp');
+    const [ isVisible, setIsVisible ] = useModal();
     let pageInfo = {
         title: '',
         logo: '',

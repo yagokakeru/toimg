@@ -50,6 +50,9 @@ importers:
       html-react-parser:
         specifier: ^4.0.0
         version: 4.0.0(react@19.3.1)
+      jotai:
+        specifier: ^2.20.3
+        version: 2.20.3(@babel/core@7.29.21(supports-color@7.2.0))(@babel/template@7.29.17)(@types/react@18.0.27)(react@19.3.1)
       jszip:
         specifier: ^3.10.1
         version: 3.10.1
@@ -71,9 +74,6 @@ importers:
       react-share:
         specifier: ^4.4.1
         version: 4.4.1(react@19.3.1)(supports-color@7.2.0)
-      recoil:
-        specifier: ^0.7.7
-        version: 0.7.7(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       the-new-css-reset:
         specifier: ^1.8.4
         version: 1.8.4
@@ -1440,9 +1440,6 @@ packages:
   gsap@3.11.5:
     resolution: {integrity: sha512-Q89nKCLgoX5xUjznh9LcaIUkz54k1voNucT1Rpf9SJNFIQznBwFqt5qUUQbeVInFyN/n18OUJkpeI6CNEDt74w==}
 
-  hamt_plus@1.0.2:
-    resolution: {integrity: sha512-t2JXKaehnMb9paaYA7J0BX8QQAY8lwfQ9Gjf4pg/mk4krt+cmwmU652HOoWonf+7+EQV97ARPMhhVgU1ra2GhA==}
-
   has-bigints@1.0.2:
     resolution: {integrity: sha512-tSvCKtBr9lkF0Ex0aQiP9N+OpV4zi2r/Nee5VkRDbaqv35RLYMzbwQfFSZZH0kR+Rd6302UJZ2p/bJCEoR3VoQ==}
 
@@ -1735,6 +1732,24 @@ packages:
   iterator.prototype@1.1.5:
     resolution: {integrity: sha512-H0dkQoCa3b2VEeKQBOxFph+JAbcrQdE7KC0UkqwpLmv2EC4P41QXP+rqo9wYodACiG5/WM5s9oDApTU8utwj9g==}
     engines: {node: '>= 0.4'}
+
+  jotai@2.20.3:
+    resolution: {integrity: sha512-N8L9FUbeGDP+0qNJw1FebOxt+5hk+jTOwUA2LlRE4C081jUcY6F1T/FSETp4DT2/INMtiSRZyNm2D+yZdzrSgA==}
+    engines: {node: '>=12.20.0'}
+    peerDependencies:
+      '@babel/core': '>=7.0.0'
+      '@babel/template': '>=7.0.0'
+      '@types/react': '>=17.0.0'
+      react: '>=17.0.0'
+    peerDependenciesMeta:
+      '@babel/core':
+        optional: true
+      '@babel/template':
+        optional: true
+      '@types/react':
+        optional: true
+      react:
+        optional: true
 
   js-sdsl@4.3.0:
     resolution: {integrity: sha512-mifzlm2+5nZ+lEcLJMoBK0/IH/bDg8XnJfd/Wq6IP+xoCjLZsTOnV2QpxlVbX9bMnkl5PdEjNtBJ9Cj1NjifhQ==}
@@ -2080,18 +2095,6 @@ packages:
   readdirp@3.6.0:
     resolution: {integrity: sha512-hOS089on8RduqdbhvQ5Z37A0ESjsqz6qnRcffsMU3495FuTdqSm+7bhJ29JvIOsBDEEnan5DPu9t3To9VRlMzA==}
     engines: {node: '>=8.10.0'}
-
-  recoil@0.7.7:
-    resolution: {integrity: sha512-8Og5KPQW9LwC577Vc7Ug2P0vQshkv1y3zG3tSSkWMqkWSwHmE+by06L8JtnGocjW6gcCvfwB3YtrJG6/tWivNQ==}
-    peerDependencies:
-      react: '>=16.13.1'
-      react-dom: '*'
-      react-native: '*'
-    peerDependenciesMeta:
-      react-dom:
-        optional: true
-      react-native:
-        optional: true
 
   reflect.getprototypeof@1.0.10:
     resolution: {integrity: sha512-00o4I+DVrefhv+nX0ulyi3biSHCPDe+yLv5o/p6d/UVlirijB8E16FtfwSAi4g3tcqrQ4lRAqQSoFEZJehYEcw==}
@@ -4101,8 +4104,6 @@ snapshots:
 
   gsap@3.11.5: {}
 
-  hamt_plus@1.0.2: {}
-
   has-bigints@1.0.2: {}
 
   has-flag@3.0.0: {}
@@ -4407,6 +4408,13 @@ snapshots:
       get-proto: 1.0.1
       has-symbols: 1.1.0
       set-function-name: 2.0.2
+
+  jotai@2.20.3(@babel/core@7.29.21(supports-color@7.2.0))(@babel/template@7.29.17)(@types/react@18.0.27)(react@19.3.1):
+    optionalDependencies:
+      '@babel/core': 7.29.21(supports-color@7.2.0)
+      '@babel/template': 7.29.17
+      '@types/react': 18.0.27
+      react: 19.3.1
 
   js-sdsl@4.3.0: {}
 
@@ -4754,13 +4762,6 @@ snapshots:
   readdirp@3.6.0:
     dependencies:
       picomatch: 2.3.1
-
-  recoil@0.7.7(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
-    dependencies:
-      hamt_plus: 1.0.2
-      react: 19.3.1
-    optionalDependencies:
-      react-dom: 19.3.1(react@19.3.1)
 
   reflect.getprototypeof@1.0.10:
     dependencies:

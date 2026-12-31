@@ -6,9 +6,9 @@ import { useRef, useState } from 'react'
 import useModal from '@/hooks/useModal'
 import useWindowSize from '@/hooks/useWindowSize'
 
-// Recoil
-import { useRecoilState } from 'recoil'
-import { FileInfoList } from '@/recoil/globalState'
+// jotai
+import { useAtom } from 'jotai'
+import { FileInfoList } from '@/store/globalState'
 
 // Component
 import Image from "next/image"
@@ -43,8 +43,8 @@ export default function Setting({ fileId, pageInfo }: Props) {
     /**
      * Setting
      */
-    const [fileInfoList, setFileInfoList] = useRecoilState(FileInfoList);
-    const [, setIsVisible] = useModal('to_webp');
+    const [fileInfoList, setFileInfoList] = useAtom(FileInfoList);
+    const [, setIsVisible] = useModal();
     const [ WinWidth ] = useWindowSize();
     const [isScaleVisible, setIsScaleVisible] = useState(false);
     const [isStatusActive, setIsStatusActive] = useState(false);
@@ -181,10 +181,7 @@ export default function Setting({ fileId, pageInfo }: Props) {
                         alt='<>'
                         width={1}
                         height={1}
-                        style={{
-                            maxWidth: "100%",
-                            height: "auto"
-                        }} />
+                     />
                 </div>
                 <div className={Styles.close} onClick={() => setIsVisible(0)}>
                     <Image
