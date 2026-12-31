@@ -1,5 +1,5 @@
 import type { AppProps } from 'next/app'
-import localfont from '@next/font/local'
+import localfont from 'next/font/local'
 import { RecoilRoot } from 'recoil'
 
 import 'the-new-css-reset/css/reset.css'
