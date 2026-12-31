@@ -1,5 +1,5 @@
 // React
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
 // Hooks
 import useWindowSize from '@/hooks/useWindowSize'
@@ -32,38 +32,31 @@ export default function Header() {
     /**
      * Function
      */
-    function menuOpen() {
-        gsap.to(refMenuInner.current, { duration: .3, width: '120px' });
-        gsap.to(refNavBox.current, { duration: .3, maxHeight: '122px' });
-    }
-
-    function menuClose() {
-        gsap.to(refMenuInner.current, { duration: .3, width: '56px' });
-        gsap.to(refNavBox.current, { duration: .3, maxHeight: '0px' });
-    }
-
     function menuClick() {
-        if (WinWidth > 768) {
-            //
-        } else {
-            if(menuActive) {
-                menuOpen();
-                setMenuActive(false);
-            } else {
-                menuClose();
-                setMenuActive(true);
-            }
+        if (WinWidth <= 768) {
+            setMenuActive(!menuActive);
         }
     }
 
-    (WinWidth > 768) && gsap.set(refMenuInner.current, { width: 'auto' });
-    if (WinWidth <= 768 && menuActive) {
-        menuClose();
-    } else if(WinWidth <= 768 && !menuActive) {
-        menuOpen();
-    } else {
-        //
-    }
+    /**
+     * Animation
+     * menuActiveがtrueのときメニューは閉じている
+     */
+    useLayoutEffect(() => {
+        // 画面幅の取得前は何もしない
+        if (WinWidth === 0) return;
+
+        if (WinWidth > 768) {
+            gsap.set(refMenuInner.current, { width: 'auto' });
+            gsap.set(refNavBox.current, { clearProps: 'maxHeight' });
+        } else if (menuActive) {
+            gsap.to(refMenuInner.current, { duration: .3, width: '56px' });
+            gsap.to(refNavBox.current, { duration: .3, maxHeight: '0px' });
+        } else {
+            gsap.to(refMenuInner.current, { duration: .3, width: '120px' });
+            gsap.to(refNavBox.current, { duration: .3, maxHeight: '122px' });
+        }
+    }, [WinWidth, menuActive]);
 
     /**
      * Render

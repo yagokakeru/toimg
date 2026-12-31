@@ -2,7 +2,7 @@
 import { css, jsx } from '@emotion/react'
 
 // Hooks
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import useModal from '@/hooks/useModal'
 import useWindowSize from '@/hooks/useWindowSize'
 
@@ -39,6 +39,14 @@ type Props = {
     },
 }
 
+function statusOpen(target: HTMLDivElement | null) {
+    gsap.to(target, { duration: .3, xPercent: 100 });
+}
+
+function statusClose(target: HTMLDivElement | null) {
+    gsap.to(target, { duration: .3, xPercent: 0 });
+}
+
 export default function Setting({ fileId, pageInfo }: Props) {
     /**
      * Setting
@@ -62,36 +70,35 @@ export default function Setting({ fileId, pageInfo }: Props) {
     /**
      * Function
      */
-    function statusOpen() {
-        gsap.to(refStatus.current, { duration: .3, xPercent: 100 });
-    }
-
-    function statusClose() {
-        gsap.to(refStatus.current, { duration: .3, xPercent: 0 });
-    }
-
     function statusClick() {
         if (WinWidth > 1024) {
             //
         } else {
             if(isStatusActive) {
-                statusOpen();
+                statusOpen(refStatus.current);
                 setIsStatusActive(false);
             } else {
-                statusClose();
+                statusClose(refStatus.current);
                 setIsStatusActive(true);
             }
         }
     }
 
-    (WinWidth > 1024) && gsap.set(refStatus.current, { xPercent: 0 });
-    if (WinWidth <= 1024 && isStatusActive) {
-        statusClose();
-    } else if(WinWidth <= 768 && !isStatusActive) {
-        statusOpen();
-    } else {
-        //
-    }
+    /**
+     * Animation
+     */
+    useLayoutEffect(() => {
+        // 画面幅の取得前は何もしない
+        if (WinWidth === 0) return;
+
+        if (WinWidth > 1024) {
+            gsap.set(refStatus.current, { xPercent: 0 });
+        } else if (isStatusActive) {
+            statusClose(refStatus.current);
+        } else if (WinWidth <= 768) {
+            statusOpen(refStatus.current);
+        }
+    }, [WinWidth, isStatusActive]);
 
     /**
      * Styles

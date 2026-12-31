@@ -5,7 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Component
 import Image from "next/image"
-import { Fragment, RefObject, createRef, useLayoutEffect, useRef } from 'react'
+import { Fragment, useLayoutEffect, useRef } from 'react'
 
 // Style
 import Styles from '@/components/page/home/feature.module.scss'
@@ -35,10 +35,7 @@ export default function Feature() {
      * Setting
      */
     const refSection = useRef<HTMLDivElement>(null);
-    const refInners = useRef<RefObject<HTMLDivElement | null>[]>([]);
-    featureInfo.forEach((_, index) => {
-        refInners.current[index] = createRef<HTMLDivElement>();
-    });
+    const refInners = useRef<(HTMLDivElement | null)[]>([]);
 
     /**
      * Animation
@@ -53,21 +50,21 @@ export default function Feature() {
                 }
             });
 
-            gsap.to(refInners.current[1].current, {
+            gsap.to(refInners.current[1], {
                 clipPath: 'inset(-20% -300px -300px -300px)',
                 y: 0,
                 scrollTrigger: {
-                    trigger: refInners.current[1].current,
+                    trigger: refInners.current[1],
                     toggleActions: 'play none none reverse',
                     start: '+=1000s',
                     end: '+=1000s',
                 }
             });
-            gsap.to(refInners.current[2].current, {
+            gsap.to(refInners.current[2], {
                 clipPath: 'inset(-20% -300px -300px -300px)',
                 y: 0,
                 scrollTrigger: {
-                    trigger: refInners.current[2].current,
+                    trigger: refInners.current[2],
                     toggleActions: 'play none none reverse',
                     start: '+=2000s',
                     end: '+=1000s',
@@ -96,7 +93,7 @@ export default function Feature() {
                         {featureInfo.map((info, index) => {
                             return (
                                 <Fragment key={index}>
-                                    <div className={Styles.inner} ref={refInners.current[index]}>
+                                    <div className={Styles.inner} ref={(element) => { refInners.current[index] = element; }}>
                                         <div className={Styles.info}>
                                             <h4 className={Styles.feature_title}>{info.title}</h4>
                                             <p className={Styles.feature_text}>{info.text}</p>
