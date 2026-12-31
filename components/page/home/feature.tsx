@@ -35,7 +35,7 @@ export default function Feature() {
      * Setting
      */
     const refSection = useRef<HTMLDivElement>(null);
-    const refInners = useRef<RefObject<HTMLDivElement>[]>([]);
+    const refInners = useRef<RefObject<HTMLDivElement | null>[]>([]);
     featureInfo.forEach((_, index) => {
         refInners.current[index] = createRef<HTMLDivElement>();
     });

@@ -63,11 +63,11 @@ export default function Setting({ fileId, pageInfo }: Props) {
      * Function
      */
     function statusOpen() {
-        gsap.to(refStatus.current, .3, { xPercent: 100 });
+        gsap.to(refStatus.current, { duration: .3, xPercent: 100 });
     }
 
     function statusClose() {
-        gsap.to(refStatus.current, .3, { xPercent: 0 });
+        gsap.to(refStatus.current, { duration: .3, xPercent: 0 });
     }
 
     function statusClick() {

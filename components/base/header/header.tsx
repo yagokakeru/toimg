@@ -33,13 +33,13 @@ export default function Header() {
      * Function
      */
     function menuOpen() {
-        gsap.to(refMenuInner.current, .3, { width: '120px' });
-        gsap.to(refNavBox.current, .3, { maxHeight: '122px' });
+        gsap.to(refMenuInner.current, { duration: .3, width: '120px' });
+        gsap.to(refNavBox.current, { duration: .3, maxHeight: '122px' });
     }
 
     function menuClose() {
-        gsap.to(refMenuInner.current, .3, { width: '56px' });
-        gsap.to(refNavBox.current, .3, { maxHeight: '0px' });
+        gsap.to(refMenuInner.current, { duration: .3, width: '56px' });
+        gsap.to(refNavBox.current, { duration: .3, maxHeight: '0px' });
     }
 
     function menuClick() {
