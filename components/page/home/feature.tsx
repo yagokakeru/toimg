@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger);
 
 // Component
-import Image from 'next/image'
+import Image from "next/legacy/image"
 import { Fragment, RefObject, createRef, useLayoutEffect, useRef } from 'react'
 
 // Style

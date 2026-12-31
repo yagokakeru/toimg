@@ -2,7 +2,7 @@
 import { useRef } from 'react'
 
 // Component
-import Image from 'next/image'
+import Image from "next/legacy/image"
 
 // Style
 import product from './product.module.scss'

@@ -4,7 +4,7 @@ import { AutoScroll } from '@splidejs/splide-extension-auto-scroll'
 
 // Component
 import Link from 'next/link'
-import Image from 'next/image'
+import Image from "next/legacy/image"
 
 // Style
 import topStyles from '@/components/page/home/index.module.scss'

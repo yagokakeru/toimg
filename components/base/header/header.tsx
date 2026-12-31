@@ -7,7 +7,7 @@ import { useRouter } from 'next/router'
 
 // Component
 import Link from 'next/link'
-import Image from 'next/image'
+import Image from "next/legacy/image"
 import { Link as Scroll } from 'react-scroll'
 
 // Dependencies

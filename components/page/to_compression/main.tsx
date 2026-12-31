@@ -13,7 +13,7 @@ import { useRecoilState } from 'recoil'
 import { DraggingStart, SelectFiles, FileInfoList } from '@/recoil/globalState'
 
 // Component
-import Image from 'next/image'
+import Image from "next/legacy/image"
 import Setting from '@/components/page/to_compression/setting'
 import GoogleAdsense from '@/components/ui/googleAdsense/googleAdsense'
 

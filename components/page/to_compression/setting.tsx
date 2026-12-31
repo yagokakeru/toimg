@@ -11,7 +11,7 @@ import { useRecoilState } from 'recoil'
 import { FileInfoList } from '@/recoil/globalState'
 
 // Component
-import Image from 'next/image'
+import Image from "next/legacy/image"
 import ToolTip from './toolTip'
 
 // Function

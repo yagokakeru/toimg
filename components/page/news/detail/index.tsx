@@ -5,7 +5,7 @@ import { Fragment } from 'react'
 import parse from 'html-react-parser'
 
 // Component
-import Image from 'next/image'
+import Image from "next/legacy/image"
 import Button from '@/components/ui/button/button'
 
 // Style
@@ -30,7 +30,7 @@ export function Text({ text }: any) {
                 }
             </>
         )
-    })
+    });
 }
 
 const renderNestedList = (block: any) => {
