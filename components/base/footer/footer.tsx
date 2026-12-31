@@ -46,11 +46,11 @@ export default function Footer() {
                                     </>
                                     :
                                     <>
-                                        <Link href={`/#feature`} legacyBehavior>
-                                            <a className={Styles.menu}>特徴</a>
+                                        <Link href={`/#feature`} className={Styles.menu}>
+                                            特徴
                                         </Link>
-                                        <Link href={`/#contact`} legacyBehavior>
-                                            <a className={Styles.menu}>お問い合わせ</a>
+                                        <Link href={`/#contact`} className={Styles.menu}>
+                                            お問い合わせ
                                         </Link>
                                     </>
                                 }

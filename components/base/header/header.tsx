@@ -104,11 +104,11 @@ export default function Header() {
                                     </>
                                     :
                                     <>
-                                        <Link href={`/#feature`} legacyBehavior>
-                                            <a className={header.nav}>特徴</a>
+                                        <Link href={`/#feature`} className={header.nav}>
+                                            特徴
                                         </Link>
-                                        <Link href={`/#contact`} legacyBehavior>
-                                            <a className={header.nav}>お問い合わせ</a>
+                                        <Link href={`/#contact`} className={header.nav}>
+                                            お問い合わせ
                                         </Link>
                                     </>
                                 }
