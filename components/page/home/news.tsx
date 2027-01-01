@@ -1,3 +1,5 @@
+'use client'
+
 // Component
 import Button from '@/components/ui/button/button'
 import NewsList from '@/components/base/newsList/newsList'
@@ -5,7 +7,9 @@ import NewsList from '@/components/base/newsList/newsList'
 // Style
 import Styles from '@/components/page/home/news.module.scss'
 
-export default function News({posts}: any) {
+import type { News } from '@/libs/microcms/microcms-types'
+
+export default function News({ posts }: { posts: News[] }) {
     /**
      * Render
      */

@@ -1,3 +1,5 @@
+'use client'
+
 // Dependencies
 import { useForm } from 'react-hook-form'
 import * as yup from 'yup'
@@ -5,7 +7,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 
 // Style
 import Styles from '@/components/page/home/contact.module.scss'
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 
 export default function Contact() {
     /**

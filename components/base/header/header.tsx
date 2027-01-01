@@ -1,9 +1,11 @@
+'use client'
+
 // React
 import { useLayoutEffect, useRef, useState } from 'react'
 
 // Hooks
 import useWindowSize from '@/hooks/useWindowSize'
-import { useRouter } from 'next/router'
+import { useRouter, usePathname } from 'next/navigation'
 
 // Component
 import Link from 'next/link'
@@ -27,7 +29,7 @@ export default function Header() {
     const [ WinWidth ] = useWindowSize();
 
     const router = useRouter();
-
+    const pathname = usePathname();
 
     /**
      * Function
@@ -90,7 +92,7 @@ export default function Header() {
                             <div className={header.nav_content_box}>
                                 <Link className={header.nav} href={{ pathname: '/news' }}>お知らせ</Link>
                                 {
-                                    (router.pathname == '/') ?
+                                    (pathname == '/') ?
                                     <>
                                         <Scroll className={header.nav} to='feature' smooth={ true } duration={ 600 }>特徴</Scroll>
                                         <Scroll className={header.nav} to='contact' smooth={ true } duration={ 600 }>お問い合わせ</Scroll>

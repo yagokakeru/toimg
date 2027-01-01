@@ -1,3 +1,4 @@
+/** @jsxImportSource @emotion/react */
 // Dependencies
 import { css, jsx } from '@emotion/react'
 
