@@ -9,7 +9,8 @@ cd toimg
 pnpm i
 ```
 
-### .env.localファイルを用意
+### .envファイルを用意
+microCMSの型ファイルを生成するときに`.env`でないと生成できない。
 
 ```bash
 NEXT_PUBLIC_APP_ENV=development
@@ -18,10 +19,11 @@ NEXT_PUBLIC_AD_FORMAT=
 NEXT_PUBLIC_AD_CLIENT=
 
 # 本番環境のみ設定する。ローカルでは空のままにする
-NEXT_PUBLIC_GMT_ID=
+GMT_ID=
 
-NEXT_PUBLIC_NOTION_API_KEY=
-NEXT_PUBLIC_NOTION_DATABASE_ID=
+MICROCMS_API_KEY=
+MICROCMS_API_INFO_API_KEY=
+MICROCMS_SERVICE_DOMAIN=
 
 NEXT_PUBLIC_SendGrid_API_KEY=
 ```

@@ -1,5 +1,7 @@
+'use client'
+
 // Next
-import { useRouter } from 'next/router'
+import { useRouter } from 'next/navigation'
 
 // Component
 import Link from 'next/link'

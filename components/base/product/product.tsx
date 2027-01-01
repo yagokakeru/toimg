@@ -1,3 +1,5 @@
+'use client'
+
 // Component
 import Link from 'next/link'
 import ToolTip from './toolTip'

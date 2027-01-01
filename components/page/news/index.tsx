@@ -4,7 +4,9 @@ import NewsList from '@/components/base/newsList/newsList'
 // Style
 import Styles from '@/components/page/news/index.module.scss'
 
-export default function Contents({ posts }: any) {
+import type { News } from '@/libs/microcms/microcms-types'
+
+export default function Contents({ posts }: { posts: News[] }) {
     /**
      * Render
      */

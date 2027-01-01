@@ -1,3 +1,5 @@
+'use client'
+
 // Dependencies
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
