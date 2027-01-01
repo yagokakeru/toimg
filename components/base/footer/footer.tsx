@@ -1,5 +1,7 @@
+'use client'
+
 // Hooks
-import { useRouter } from 'next/router'
+import { useRouter, usePathname } from 'next/navigation'
 
 // Component
 import Link from 'next/link'
@@ -14,7 +16,7 @@ export default function Footer() {
      * Setting
      */
     const router = useRouter();
-
+    const pathname = usePathname();
 
     /**
      * Render
@@ -39,7 +41,7 @@ export default function Footer() {
                         <div className={Styles.menu_list}>
                             <Link className={Styles.menu} href={{ pathname: '/news' }}>お知らせ</Link>
                             {
-                                    (router.pathname == '/') ? 
+                                    (pathname == '/') ? 
                                     <>
                                         <Scroll className={Styles.menu} to='feature' spy={ true } smooth={ true } duration={ 600 } offset={ 0 }>特徴</Scroll>
                                         <Scroll className={Styles.menu} to='contact' spy={ true } smooth={ true } duration={ 600 } offset={ 0 }>お問い合わせ</Scroll>

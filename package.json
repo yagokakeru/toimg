@@ -15,15 +15,17 @@
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@hookform/resolvers": "^3.10.0",
-    "@notionhq/client": "^2.3.0",
+    "@next/third-parties": "^16.5.3",
     "@sendgrid/mail": "^7.7.0",
     "@splidejs/react-splide": "^0.7.12",
     "@splidejs/splide-extension-auto-scroll": "^0.5.3",
     "@types/react-scroll": "^1.8.10",
+    "dayjs": "^1.11.23",
     "gsap": "^3.15.1",
     "html-react-parser": "^6.1.15",
     "jotai": "^2.20.3",
     "jszip": "^3.10.2",
+    "microcms-js-sdk": "^3.6.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -39,6 +41,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
+    "microcms-typegen": "^1.0.0",
     "sass": "^1.109.0",
     "typescript": "~5.9.3"
   }

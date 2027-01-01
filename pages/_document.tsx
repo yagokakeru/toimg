@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/next-script-for-ga */
 // env
-export const gmtId = process.env.NEXT_PUBLIC_GMT_ID!
+export const gmtId = process.env.GMT_ID!
 
 import { Html, Head, Main, NextScript } from 'next/document'
 

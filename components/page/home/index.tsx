@@ -1,3 +1,5 @@
+'use client'
+
 // Dependencies
 import { Splide, SplideSlide } from '@splidejs/react-splide'
 import { AutoScroll } from '@splidejs/splide-extension-auto-scroll'
@@ -11,6 +13,7 @@ import topStyles from '@/components/page/home/index.module.scss'
 import '@splidejs/react-splide/css'
 
 export default function MainvVisual({posts}: any) {
+
     /**
      * Render
      */
@@ -53,28 +56,17 @@ export default function MainvVisual({posts}: any) {
                                     extensions={{ AutoScroll }}
                                 >
                                     {posts.map((post: any) => {
-                                        const title = post.properties.title.title[0].plain_text;
-
                                         return (
                                             <SplideSlide key={post.id} >
                                                 <Link className={topStyles.mv_info_news_line} href={`/news/${post.id}`}>
-                                                    {post.properties.thumbnail.files.map((file: any) => {
-                                                        const src = (file.type === 'file') ? file.file.url : file.external.url;
-                                                        return (
-                                                            <Image
-                                                                key={file.name}
-                                                                className={topStyles.mv_info_news_img}
-                                                                src={src}
-                                                                width={120}
-                                                                height={63}
-                                                                alt={title}
-                                                                style={{
-                                                                    maxWidth: "100%",
-                                                                    height: "auto"
-                                                                }} />
-                                                        );
-                                                    })}
-                                                    <p className={topStyles.mv_info_news_title}>{title}</p>
+                                                    <Image
+                                                        className={topStyles.mv_info_news_img}
+                                                        src={post.thumbnail?.url || '/ogp.jpg'}
+                                                        width={post.thumbnail?.width || 100}
+                                                        height={post.thumbnail?.height || 100}
+                                                        alt={post.title}
+                                                    />
+                                                    <p className={topStyles.mv_info_news_title}>{post.title}</p>
                                                 </Link>
                                             </SplideSlide>
                                         );

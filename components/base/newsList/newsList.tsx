@@ -1,7 +1,10 @@
+'use client'
+
 // Component
 import Link from 'next/link'
 import Image from "next/image"
 import { Fragment } from 'react'
+import dayjs from 'dayjs';
 
 // Style
 import Styles from '@/components/base/newsList/newsList.module.scss'
@@ -14,37 +17,28 @@ export default function NewsList({ posts }: any) {
     return (
         <>
             {posts.map((post: any) => {
-                const date = new Date(post.created_time).toISOString().split('T')[0].replace(/-/g, '.');
-                const title = post.properties.title.title[0].plain_text;
-                const desc = post.properties.description.rich_text[0].plain_text;
+                const date = dayjs(post.publishedAt).format('YY.MM.DD');
+                const title = post.title;
+                const desc = post.outline;
 
                 return (
                     <Fragment key={post.id}>
                         <Link className={Styles.inner} href={`/news/${post.id}`}>
                             <div className={Styles.left}>
                                 <p className={Styles.date}>{date}
-                                    {post.properties.category.multi_select.map((cate: any) => {
+                                    {post.categories.map((cate: any) => {
                                         return (
                                             <span key={cate.id}>{cate.name}</span>
                                         )
                                     })}
                                 </p>
-                                {post.properties.thumbnail.files.map((file: any) => {
-                                    const src = (file.type === 'file') ? file.file.url : file.external.url;
-                                    return (
-                                        <Image
-                                            key={file.name}
-                                            className={Styles.img}
-                                            src={src}
-                                            width={1200}
-                                            height={630}
-                                            alt={title}
-                                            style={{
-                                                maxWidth: "100%",
-                                                height: "auto"
-                                            }} />
-                                    );
-                                })}
+                                <Image
+                                    className={Styles.img}
+                                    src={post.thumbnail?.url || '/ogp.jpg'}
+                                    width={post.thumbnail?.width || 1200}
+                                    height={post.thumbnail?.height || 630}
+                                    alt={title}
+                                />
                             </div>
                             <h4 className={Styles.title}>{title}</h4>
                             <p className={Styles.desc}>{desc}</p>

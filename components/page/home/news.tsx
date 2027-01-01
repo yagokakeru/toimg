@@ -1,3 +1,5 @@
+'use client'
+
 // Component
 import Button from '@/components/ui/button/button'
 import NewsList from '@/components/base/newsList/newsList'
