@@ -1,6 +1,6 @@
 import Product from '@/components/base/product/product'
 import Contents from '@/components/page/news'
-import { getBlogPosts } from '@/libs/microcms/getNews'
+import { getAllBlogPosts } from '@/libs/microcms/getNews'
 import { pageOpenGraph } from '@/libs/metadata'
 
 import type { Metadata } from 'next'
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export const revalidate = 3600
 
 export default async function News() {
-    const posts = await getBlogPosts();
+    const posts = await getAllBlogPosts();
 
     return (
         <>

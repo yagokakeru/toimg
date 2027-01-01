@@ -74,6 +74,43 @@
         max-width: 100%;
         height: auto;
     }
+
+    ul,
+    ol{
+        font-size: var(--Text-Medium);
+        margin-top: var(--Margin24);
+        padding-left: 1.5em;
+    }
+    ul{ list-style: disc; }
+    ol{ list-style: decimal; }
+    li{ line-height: 2; }
+
+    blockquote{
+        border-left: 4px solid var(--GRAY1);
+        margin-top: var(--Margin24);
+        padding-left: var(--Margin24);
+    }
+
+    pre{
+        font-size: var(--Text-Normal);
+        margin-top: var(--Margin24);
+        overflow-x: auto;
+
+        code{ line-height: 1.7; }
+    }
+
+    table{
+        border-collapse: collapse;
+        font-size: var(--Text-Normal);
+        margin-top: var(--Margin24);
+        width: 100%;
+    }
+    th,
+    td{
+        border: 1px solid var(--GRAY1);
+        line-height: 1.7;
+        padding: var(--Margin8);
+    }
 }
 
 .btn{

@@ -1,4 +1,5 @@
 import { createClient } from 'microcms-js-sdk';
+import type { MainServiceSchema } from '@/libs/microcms/microcms-types';
 
 // 環境変数にMICROCMS_SERVICE_DOMAINが設定されていない場合はエラーを投げる
 if (!process.env.MICROCMS_SERVICE_DOMAIN) {
@@ -11,7 +12,7 @@ if (!process.env.MICROCMS_API_KEY) {
 }
 
 // Client SDKの初期化を行う
-export const client = createClient({
+export const client = createClient<MainServiceSchema>({
   serviceDomain: process.env.MICROCMS_SERVICE_DOMAIN,
   apiKey: process.env.MICROCMS_API_KEY,
 });

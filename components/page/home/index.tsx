@@ -12,7 +12,9 @@ import Image from "next/image"
 import topStyles from '@/components/page/home/index.module.scss'
 import '@splidejs/react-splide/css'
 
-export default function MainvVisual({posts}: any) {
+import type { News } from '@/libs/microcms/microcms-types'
+
+export default function MainvVisual({ posts }: { posts: News[] }) {
 
     /**
      * Render
@@ -55,16 +57,16 @@ export default function MainvVisual({posts}: any) {
                                     }
                                     extensions={{ AutoScroll }}
                                 >
-                                    {posts.map((post: any) => {
+                                    {posts.map((post) => {
                                         return (
                                             <SplideSlide key={post.id} >
                                                 <Link className={topStyles.mv_info_news_line} href={`/news/${post.id}`}>
                                                     <Image
                                                         className={topStyles.mv_info_news_img}
                                                         src={post.thumbnail?.url || '/ogp.jpg'}
-                                                        width={post.thumbnail?.width || 100}
-                                                        height={post.thumbnail?.height || 100}
-                                                        alt={post.title}
+                                                        width={120}
+                                                        height={63}
+                                                        alt={post.title ?? ''}
                                                     />
                                                     <p className={topStyles.mv_info_news_title}>{post.title}</p>
                                                 </Link>

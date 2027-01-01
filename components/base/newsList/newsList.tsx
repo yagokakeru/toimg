@@ -4,21 +4,22 @@
 import Link from 'next/link'
 import Image from "next/image"
 import { Fragment } from 'react'
-import dayjs from 'dayjs';
+import { formatDate } from '@/libs/date'
+import type { News } from '@/libs/microcms/microcms-types'
 
 // Style
 import Styles from '@/components/base/newsList/newsList.module.scss'
 
 
-export default function NewsList({ posts }: any) {
+export default function NewsList({ posts }: { posts: News[] }) {
     /**
      * Render
      */
     return (
         <>
-            {posts.map((post: any) => {
-                const date = dayjs(post.publishedAt).format('YY.MM.DD');
-                const title = post.title;
+            {posts.map((post) => {
+                const date = formatDate(post.publishedAt);
+                const title = post.title ?? '';
                 const desc = post.outline;
 
                 return (
@@ -26,7 +27,7 @@ export default function NewsList({ posts }: any) {
                         <Link className={Styles.inner} href={`/news/${post.id}`}>
                             <div className={Styles.left}>
                                 <p className={Styles.date}>{date}
-                                    {post.categories.map((cate: any) => {
+                                    {post.categories.map((cate) => {
                                         return (
                                             <span key={cate.id}>{cate.name}</span>
                                         )
@@ -37,6 +38,7 @@ export default function NewsList({ posts }: any) {
                                     src={post.thumbnail?.url || '/ogp.jpg'}
                                     width={post.thumbnail?.width || 1200}
                                     height={post.thumbnail?.height || 630}
+                                    sizes="(max-width: 768px) 65vw, 16vw"
                                     alt={title}
                                 />
                             </div>
